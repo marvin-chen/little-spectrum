@@ -1,20 +1,30 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
-import { LogOut, MailCheck, ShieldCheck } from "lucide-react";
+import { KeyRound, LogOut, MailCheck, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import { Group, Row, RowButton } from "@/components/ui/Card";
 import { Feedback } from "@/components/ui/Feedback";
 import { Field, TextInput } from "@/components/ui/Field";
 import { Sheet } from "@/components/ui/Sheet";
-import { attachEmailAction, signOutAction, type AccountState } from "./accountActions";
+import { attachEmailAction, createRecoveryCodeAction, signOutAction, type AccountState } from "./accountActions";
 
-type Props = { gardenId: string; email: string | null; isAnonymous: boolean; justKept?: boolean };
+type Props = {
+  gardenId: string;
+  email: string | null;
+  isAnonymous: boolean;
+  hasRecoveryCode: boolean;
+  justKept?: boolean;
+};
 
-export function AccountSection({ gardenId, email, isAnonymous, justKept }: Props) {
+export function AccountSection({ gardenId, email, isAnonymous, hasRecoveryCode, justKept }: Props) {
   const [open, setOpen] = useState(false);
   const [signOutOpen, setSignOutOpen] = useState(false);
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
+  const [codeSaved, setCodeSaved] = useState(hasRecoveryCode);
+  const [creatingCode, startCreateCode] = useTransition();
   const [state, action, pending] = useActionState<AccountState, FormData>(async (prev, formData) => {
     const next = await attachEmailAction(gardenId, prev, formData);
     if (next.done) toast.success("Email attached to account");
@@ -53,6 +63,12 @@ export function AccountSection({ gardenId, email, isAnonymous, justKept }: Props
             detail="Attach an email so your gardens survive a new phone"
           />
         )}
+        <RowButton
+          onClick={() => setCodeOpen(true)}
+          icon={<KeyRound className="size-5 text-ink-2" aria-hidden />}
+          label={codeSaved ? "Recovery code saved" : "Save a recovery code"}
+          detail={codeSaved ? "Make a new one to replace it" : "Open your gardens on another device, no email needed"}
+        />
         {kept ? (
           <RowButton
             onClick={() => setSignOutOpen(true)}
@@ -67,8 +83,70 @@ export function AccountSection({ gardenId, email, isAnonymous, justKept }: Props
           ? "Sign in with that email on any device to find your gardens."
           : justKept
             ? "Your email is confirmed."
-            : "Guest accounts live in this browser. Clearing browsing data signs you out for good unless you keep the account."}
+            : "Guest accounts live in this browser. Clearing browsing data signs you out for good unless you keep the account or save a recovery code."}
       </p>
+
+      <Sheet
+        open={codeOpen}
+        onClose={() => {
+          setCodeOpen(false);
+          setRecoveryCode(null);
+        }}
+        title="Your recovery code"
+        description="Save it in a password manager or write it down. Anyone with this code can open your gardens, and it is shown only once."
+        footer={null}
+      >
+        {recoveryCode ? (
+          <div className="flex flex-col gap-4">
+            <p className="rounded-row bg-fill px-4 py-4 text-center font-mono text-title-2 font-bold tracking-wider text-ink">
+              {recoveryCode}
+            </p>
+            <Button
+              full
+              variant="glass"
+              onClick={async () => {
+                await navigator.clipboard.writeText(recoveryCode);
+                toast.success("Recovery code copied");
+              }}
+            >
+              Copy code
+            </Button>
+            <Button
+              full
+              onClick={() => {
+                setCodeOpen(false);
+                setRecoveryCode(null);
+              }}
+            >
+              Done
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4 pb-2">
+            <p className="text-callout text-ink-2">
+              {codeSaved
+                ? "Making a new code replaces the one you saved before, so the old code stops working."
+                : "Creating a code takes a moment. You will see it once."}
+            </p>
+            <Button
+              full
+              size="lg"
+              loading={creatingCode}
+              onClick={() =>
+                startCreateCode(async () => {
+                  const result = await createRecoveryCodeAction(gardenId);
+                  if (result.code) {
+                    setRecoveryCode(result.code);
+                    setCodeSaved(true);
+                  } else toast.error(result.error ?? "Could not create a code.");
+                })
+              }
+            >
+              {codeSaved ? "Make a new code" : "Create code"}
+            </Button>
+          </div>
+        )}
+      </Sheet>
 
       <Sheet
         open={open}
