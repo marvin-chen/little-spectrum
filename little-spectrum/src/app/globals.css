@@ -96,6 +96,7 @@
   --text-headline--letter-spacing: -0.008em;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.45;
+  --text-body--letter-spacing: -0.011em;
   --text-callout: 0.9375rem;
   --text-callout--line-height: 1.4;
   --text-footnote: 0.8125rem;
@@ -197,6 +198,7 @@
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    letter-spacing: var(--text-body--letter-spacing);
     font-feature-settings: "kern", "liga", "calt", "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

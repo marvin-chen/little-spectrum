@@ -30,7 +30,7 @@ export function SectionLabel({
         className={cn(
           muted
             ? "text-footnote font-semibold uppercase tracking-[0.06em] text-ink-3"
-            : "text-title-3 font-bold text-ink",
+            : "text-title-3 font-semibold text-ink",
         )}
       >
         {children}

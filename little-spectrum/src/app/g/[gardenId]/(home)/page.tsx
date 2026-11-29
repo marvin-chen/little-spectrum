@@ -134,7 +134,7 @@ export default async function HomePage({
 
       {solo && inviteUrl ? (
         <section className="anim-rise mb-7 rounded-group bg-surface p-5 shadow-card ring-1 ring-line">
-          <p className="text-title-3 font-bold">Invite a friend to start playing</p>
+          <p className="text-title-3 font-semibold">Invite a friend to start playing</p>
           <p className="mt-1 mb-3 text-callout text-ink-2">
             Every game needs two people. Your friend joins in ten seconds, no account needed.
           </p>
@@ -162,7 +162,7 @@ export default async function HomePage({
                 <GameMotif game={hero.game} size={64} />
               </ViewTransition>
               <span className="min-w-0 flex-1">
-                <span className="block text-title-3 font-bold text-ink">{GAMES[hero.game].name}</span>
+                <span className="block text-title-3 font-semibold text-ink">{GAMES[hero.game].name}</span>
                 <span className={cn("block text-callout font-medium", COLOR_CLASSES[GAMES[hero.game].color].ink)}>
                   {hero.turn.line}
                 </span>
