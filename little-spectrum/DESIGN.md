@@ -1,56 +1,140 @@
-# Designer handoff guide
+# Design System: Little Spectrum
 
-Start with the running `/styleguide`, then [UI.md](./UI.md) for component contracts and [ASSETS.md](./ASSETS.md) for artwork locations. This is a shared internal library: changes to a production component reach every screen that imports it. Some artwork has separate renderers, so use the inventory to identify all affected surfaces.
+> Warm, unhurried iOS-grade web craft for 2–8 friends playing short color games and growing a shared garden together.
 
-## Start without a backend
+Start with the running `/styleguide`, then [UI.md](./UI.md) for component contracts and [ASSETS.md](./ASSETS.md) for artwork locations. This document follows the 9-section Stitch `DESIGN.md` specification so both human designers and AI coding agents can reproduce Little Spectrum's visual language with zero guesswork.
 
-Follow the demo setup in the application [README](./README.md). `/styleguide` works without an account; `/demo` shows sample garden screens. A backend is needed to exercise real games, account settings, and invitation flows. Use local generated test data for screenshots, never friends’ private photos or messages.
+---
 
-## Agree on a small assignment
+## 1. Visual Theme & Atmosphere
 
-Write down the user problem, target component or asset family, included screens, exclusions, and reviewer. The maintainer reviews shared tokens and component APIs. Assign one implementer; a designer may hand off assets and specifications to that implementer rather than editing React directly.
+Little Spectrum feels like a **warm paper sketchbook with tactile iOS 26 liquid-glass controls**:
+- **Warm Parchment Over Clinical White**: The app canvas is warm ivory (`#f5f1ea`), never sterile `#ffffff`. Pure white (`#ffffff`) is reserved for elevated cards (`--color-surface`) resting on top of the parchment canvas.
+- **Tactile Liquid Glass Chrome**: Floating navigation bars, toolbars, segmented controls, and toasts use translucent frosted glass (`backdrop-filter: blur(24px) saturate(1.7)`) with a 1px inner top specular highlight.
+- **Six Coherent Game Identities**: Each of the six games owns a single hue (`coral`, `rose`, `violet`, `blue`, `amber`, `green`) with matched `-soft`, `-deep`, and WCAG-passing `-ink` tokens, while application chrome stays calm and neutral.
+- **Unhurried Motion**: Transitions stay under `300ms` using `cubic-bezier(0.32, 0.72, 0, 1)` (`--ease-out-soft`), with gentle spring growth (`--ease-spring`) for garden items and full `prefers-reduced-motion` support.
 
-A useful first design assignment is replacing one tab icon family, including active and inactive states, while preserving names and navigation. A useful component assignment is refining a button variant across its default, focus, disabled, and loading states.
+---
 
-## Deliver a reviewable design
+## 2. Color Palette & Roles
 
-Include these in the issue or PR:
+### Canvas, Surfaces & Ink (Light / Dark)
 
-- Component/asset name and inventory entry; list every affected rendering surface.
-- Editable source or a durable source link, export files, and authorship/license notes. Use original or appropriately licensed assets; do not introduce paid dependencies.
-- Before and after views at phone and desktop widths, in light and dark appearance.
-- Variants and states: selected/unselected, hover where relevant, keyboard focus, disabled, pending, and error. State explicitly when a variant does not apply.
-- Existing tokens to use, or a reason for a new semantic token. Give spacing, optical alignment, minimum display size, and crop/safe-area guidance.
-- Motion duration/easing and a reduced-motion alternative when animation changes.
-- Acceptance criteria describing visible behavior and any intended compatibility change.
+| Role | Token | Light Mode | Dark Mode | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| **App Canvas** | `--color-canvas` | `#f5f1ea` | `#15131d` | Page background (`html`, `body`) |
+| **Deep Canvas** | `--color-canvas-deep` | `#ece6dc` | `#1c1926` | Recessed wells and Wells |
+| **Primary Surface** | `--color-surface` | `#ffffff` | `#211e2c` | Elevated cards, grouped lists, inputs |
+| **Secondary Surface** | `--color-surface-2` | `#faf8f3` | `#262232` | Hover surfaces and secondary tiles |
+| **Tertiary Surface** | `--color-surface-3` | `#f1ede5` | `#2c2839` | Pressed or nested wells |
+| **Primary Ink** | `--color-ink` | `#141221` | `#f3efe8` | Headings, body text, primary icons |
+| **Secondary Ink** | `--color-ink-2` | `#5a5566` | `#bdb7c8` | Subtitles, supporting copy |
+| **Muted Ink** | `--color-ink-3` | `#716b7d` | `#948ea1` | Captions, metadata, placeholders |
+| **Hairline Border** | `--color-line` | `rgba(20, 18, 33, 0.08)` | `rgba(255, 255, 255, 0.08)` | Card rings and row dividers |
+| **Strong Border** | `--color-line-strong` | `rgba(20, 18, 33, 0.16)` | `rgba(255, 255, 255, 0.16)` | Unchecked radio/checkbox rings |
+| **Subtle Fill** | `--color-fill` | `rgba(20, 18, 33, 0.05)` | `rgba(255, 255, 255, 0.06)` | Row hover states, code/URL pills |
+| **Interactive Tint** | `--color-tint` | `#3b82f6` | `#7aa6ff` | Focus rings, text links, active toggles |
+| **Danger** | `--color-danger` | `#d4333b` | `#ff6b70` | Destructive actions and error alerts |
 
-Figma or another design tool can hold the editable source. The implemented tokens and React components remain the runtime source of truth. A design file alone does not update the application.
+### Six Game Identity Palettes
 
-## Replace artwork safely
+| Game | Accent Key | Base (`--color-<key>`) | Deep (`-deep`) | Soft Fill (`-soft` Light / Dark) | Accessible Ink (`-ink` Light / Dark) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Hue Knew?** | `coral` | `#ff7a59` | `#e2552f` | `#ffe6dd` / `#452219` | `#a0351a` / `#ffb59e` |
+| **True Colors** | `rose` | `#f26b8a` | `#d2446a` | `#fde3ea` / `#47202c` | `#9f2748` / `#ffb3c6` |
+| **Hue Clue** | `violet` | `#8b6cf0` | `#6a48d8` | `#ebe5fd` / `#2e2650` | `#5233b4` / `#c9b8ff` |
+| **Same Wavelength** | `blue` | `#4f8cff` | `#2f6ee6` | `#dfeaff` / `#1f2d4d` | `#1f53b8` / `#b3cbff` |
+| **Palette Picks** | `amber` | `#f2a93b` | `#d8880f` | `#fdecc9` / `#43301a` | `#845502` / `#ffd089` |
+| **Color Quest** | `green` | `#4fb37a` | `#2f8f59` | `#dcf3e5` / `#1b3a2a` | `#1e6b40` / `#9fe0b8` |
 
-Prefer SVG for symbols and existing vector illustrations. Preserve the current viewBox, proportions, component props, and stable keys unless the task explicitly includes changing consumers. Remove editor metadata and external dependencies. Keep SVG gradient/mask IDs unique when an asset appears more than once on a page; existing components use generated IDs for this reason.
+---
 
-Decorative icons should remain hidden from assistive technology. Their enclosing button/link supplies the accessible name. Keep a textual name or label alongside color identity. Do not bake a label into an image when it should remain selectable, accessible text.
+## 3. Typography Rules
 
-Garden reward keys and avatar identifiers are stored data. Replacing their appearance is different from renaming or removing them. Coordinate compatibility changes with the maintainer.
+- **Font Stack**:
+  - `--font-sans`: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
+  - `--font-display`: `-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`
+- **OpenType Features**: `"kern", "liga", "calt", "ss01"` with `tabular-nums` on scores and counters (`CountUp`).
+- **Type Scale & Weight Hierarchy**:
 
-For component styling, use semantic tokens and supported props. If a new look repeats across consumers, propose a shared variant rather than styling each screen independently. Preserve the component’s keyboard and pending/error behavior.
+| Token | Size | Line Height | Letter Spacing | Weight Rule |
+| :--- | :--- | :--- | :--- | :--- |
+| `text-large-title` | `2.125rem` (`34px`) | `1.12` | `-0.022em` | `700` (`font-bold`), `font-display` |
+| `text-title-1` | `1.75rem` (`28px`) | `1.15` | `-0.02em` | `700` (`font-bold`), `font-display` |
+| `text-title-2` | `1.375rem` (`22px`) | `1.2` | `-0.016em` | `700` (`font-bold`), `font-display` |
+| `text-title-3` | `1.25rem` (`20px`) | `1.25` | `-0.012em` | `600` (`font-semibold`) for `SectionLabel` and card titles |
+| `text-headline` | `1.0625rem` (`17px`) | `1.3` | `-0.008em` | `600` (`font-semibold`) |
+| `text-body` | `1.0625rem` (`17px`) | `1.45` | `-0.011em` | `400` (`font-normal`) or `600` for emphasis |
+| `text-callout` | `0.9375rem` (`15px`) | `1.4` | `0` | `400`–`600` |
+| `text-footnote` | `0.8125rem` (`13px`) | `1.35` | `0` | `400`–`600` (`0.06em` tracking when `uppercase` muted) |
+| `text-caption` | `0.75rem` (`12px`) | `1.3` | `0` | `400`–`700` |
 
-## Preview and acceptance
+---
 
-1. Add or update a `/styleguide` example using the actual production component.
-2. Inspect the component in context, including at least one real consuming screen. Check the inventory for separate image-rendering paths.
-3. Check phone and desktop, light/dark, enlarged text, long labels, keyboard focus, and reduced motion. Aim for 44px interaction targets; decorative art can be smaller inside that target.
-4. Run the checks in [TESTING.md](./TESTING.md). Review screenshot changes deliberately; the archive is a reference, not an automated visual oracle.
-5. For visible implementation changes, run `pnpm shots <unique-label>` with the app and local backend running. Review viewport captures for fixed navigation and sheets.
-6. Include the design source, changed paths, screenshots, validation results, and remaining limitations in the PR. The reviewer checks both the isolated component and its consumers.
+## 4. Component Stylings
 
-## Handoff example
+- **Concentric Corner Radius Ladder**:
+  - `--radius-control`: `14px` (text inputs, small icon tiles)
+  - `--radius-row`: `16px` (banners, inline callouts)
+  - `--radius-tile` / `--radius-card`: `20px` (`Card`, keepsake tiles)
+  - `--radius-group`: `26px` (`Group` inset lists, featured game cards)
+  - `--radius-sheet`: `32px` (modal bottom/center `Sheet`)
+  - `--radius-capsule`: `999px` (`Button`, `Badge`, `TabBar`, `SegmentedControl`)
+- **Buttons (`src/components/ui/Button.tsx`)**:
+  - Capsule-shaped (`rounded-capsule`), tactile press scale (`active:scale(0.97)` via `.pressable`).
+  - Variants: `prominent` (`.lit` top highlight + `--color-ink` or `--color-<accent>-deep`), `glass` (`.glass text-ink hover:bg-surface/80`), `tinted` (`bg-<accent>-soft text-<accent>-ink`), `plain` (`hover:bg-fill`), `danger` (`bg-danger-soft text-danger`).
+- **Cards & Pastel Feature Cards**:
+  - Neutral `Card` / `Group`: `bg-surface shadow-card ring-1 ring-line`.
+  - Pastel Feature Cards (`bg-<accent>-soft`): Use a top specular inner highlight and hue-tinted hairline (`shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-current/12`) instead of stacking dark gray `shadow-card` and neutral `ring-line`.
 
-Task: replace the Home tab symbol.
+---
 
-Own: the Home icon paths in `src/components/icons/TabIcons.tsx`, its style-guide presentation, and screenshots.
+## 5. Layout, Spatial Architecture & Focal Point Design
 
-Preserve: the `active` and `className` props, 24×24 viewBox, currentColor behavior, link label, touch target, and navigation destination.
+- **Single-Column Mobile-First Reading Width**: `--content-max: 42rem` (`672px`), centered with `16px` (`px-4`) horizontal padding on mobile and `32px` (`md:px-8`) on desktop.
+- **Sky Header Bleed**: Garden pages project a `288px` (`h-72`) vertical gradient (`linear-gradient(180deg, sky.top 0%, transparent 100%)`) behind the top title that dissolves seamlessly into `--color-canvas`.
+- **Safe-Area & Floating TabBar Clearance**: Bottom padding reserves `--tabbar-space: calc(60px + 1.5rem + env(safe-area-inset-bottom))` so the floating glass `TabBar` never obscures the last interactive row or CTA.
 
-Deliver: inactive and active variants, previews at the actual tab size in both appearances, editable source, and implementation evidence. Check `src/components/shell/TabBar.tsx` and `/styleguide`; changing the tab icon does not change the app icon or brand mark.
+---
+
+## 6. Depth, Elevation & Materiality
+
+- **`--shadow-hairline`**: `0 0 0 1px rgba(20, 18, 33, 0.06)` (inputs and subtle wells)
+- **`--shadow-card`**: `0 1px 2px rgba(20, 18, 33, 0.04), 0 8px 24px -12px rgba(20, 18, 33, 0.18)` (elevated white surfaces)
+- **`--shadow-float`**: `0 12px 32px -8px rgba(20, 18, 33, 0.22), 0 2px 6px rgba(20, 18, 33, 0.06)` (dialogs and sheets)
+- **`--shadow-glass`**: `inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 10px 30px -10px rgba(20, 18, 33, 0.25)` (liquid glass floating bars and toasts)
+
+---
+
+## 7. Do's & Don'ts
+
+### Do
+- **Do** use semantic CSS variables (`bg-canvas`, `bg-surface`, `text-ink`, `text-ink-2`, `ring-line`) so light and dark mode stay in lockstep.
+- **Do** pair every pastel surface (`bg-coral-soft`) with its accessible ink token (`text-coral-ink`) and keep text labels alongside color swatches.
+- **Do** keep touch targets at least `44×44px` (`h-11` / `size-11`) and use `IconButton` with an explicit `label` for icon-only actions.
+- **Do** generate unique SVG `<defs>` IDs via `useId()` whenever an SVG component (`GardenScene`, `GameMotif`) can appear multiple times on a page.
+
+### Don't
+- **Don't** hardcode `hover:bg-white/*` or `white` in `color-mix()` focus rings—always mix with `var(--color-surface)` so dark mode never flashes white.
+- **Don't** stack gray `shadow-card` and neutral `ring-line` on pastel `bg-<accent>-soft` cards.
+- **Don't** make every heading level `font-bold` (`700`); reserve `700` for page/hero display titles and use `600` (`font-semibold`) for `SectionLabel` and `text-title-3`.
+- **Don't** introduce streak-loss guilt, countdown timers, or dark-pattern urgency copy.
+
+---
+
+## 8. Responsive Behavior & Safe Artwork Replacement
+
+- **Breakpoints**: Mobile-first (`375px`–`430px` primary viewport), expanding cleanly to tablet/desktop (`md: 768px`) where the edge-to-edge garden scene gains `md:rounded-group` corners.
+- **Replacing Artwork Safely**:
+  - Prefer SVG for symbols and vector illustrations. Preserve current `viewBox`, proportions, component props, and stable reward/avatar keys (`src/components/garden/items`, `src/lib/avatars.ts`).
+  - Check `/styleguide` and run `pnpm test`, `pnpm lint`, and `pnpm typecheck` after any visual change. For visible UI updates with a local backend running, capture viewport screenshots via `pnpm shots <unique-label>`.
+
+---
+
+## 9. Agent Prompt Guide
+
+When prompting an AI agent or contributor to build or modify a Little Spectrum screen, include this checklist:
+1. **Surface & Tokens**: Use `bg-canvas` (`#f5f1ea` / `#15131d`) for the page, `bg-surface` for cards, and `COLOR_CLASSES[accent]` from `@/lib/colors` for game accents. Never hardcode light-only hexes or `hover:bg-white/*`.
+2. **Primitives First**: Compose screens from `@/components/ui/Card` (`Card`, `Group`, `Row`, `SectionLabel`), `@/components/ui/Button` (`Button`, `ButtonLink`, `IconButton`), `@/components/ui/Field`, `@/components/ui/Sheet`, and `@/components/ui/Badge`.
+3. **Typography & Hierarchy**: Use `PageTitle` (`text-large-title font-bold`) for the screen header, `SectionLabel` (`text-title-3 font-semibold`) for section headers, and `17px` `text-body` (`-0.011em` tracking) for primary copy.
+4. **Motion & Accessibility**: Use `.pressable`, `.anim-rise`, or `.anim-pop` (all under `300ms` and disabled automatically under `prefers-reduced-motion: reduce`), and verify keyboard focus (`:focus-visible`) in both light and dark appearances.
