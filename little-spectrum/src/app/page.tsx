@@ -45,8 +45,17 @@ export default async function LandingPage() {
             together.
           </p>
         </div>
-        <div className="anim-rise overflow-hidden rounded-group bg-surface shadow-card ring-1 ring-line" style={{ "--i": 1 } as React.CSSProperties}>
-          <GardenScene theme={DEMO_GARDEN.theme} items={DEMO_GROWTH.rewards} compact className="block h-44 w-full" animate />
+        <div
+          className="anim-rise overflow-hidden rounded-group bg-surface shadow-card ring-1 ring-line"
+          style={{ "--i": 1 } as React.CSSProperties}
+        >
+          <GardenScene
+            theme={DEMO_GARDEN.theme}
+            items={DEMO_GROWTH.rewards}
+            compact
+            className="block h-44 w-full"
+            animate
+          />
           <div className="flex items-center justify-between gap-2 border-t border-line px-3.5 py-3">
             {GAME_KEYS.map((game) => (
               <GameMotif key={game} game={game} size={42} className="shrink-0" />
