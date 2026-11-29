@@ -127,6 +127,12 @@ Sizes are rough: S is an afternoon, M is a day or two, L is a week.
 - Design polish from the founder evaluation: dark-mode glass hover and focus ring fix, specular edges on pastel cards, softer secondary heading weights, a live garden and game motif showcase on the landing page, and `DESIGN.md` in the nine-section format.
 - Tooling and hardening: oxfmt formatting with pre-commit and pre-push hooks, Next.js 16.4.6, Node 24 Actions runtimes, a single Fast checks run per pull request, atomic photo delete, and garden-timezone reveal dates.
 
+## Decisions made
+
+- Keep the free-only rule in `SPEC.md`, so the app adds no SMS provider, phone sign-in, or phone collection.
+  Invites use `sms:` links that open the inviter's own messaging app, so the app never sends a text.
+  Contact matching and SMS notifications stay out until that rule changes.
+
 ## Decisions pending
 
 - Games filter: replace the color filter with play-style groups (All, Clue games, Everyone answers, Photos) or remove the row. The six game colors stay fixed as identities either way.
@@ -152,6 +158,9 @@ Capabilities that change what the product can do. All stay within free tiers.
 
 - Install as an app (M). Service worker, offline shell, and optional web push with free VAPID keys for "your turn" nudges. Web push is PR 12 in the next milestone, after email notices.
 - Nudge a friend (S). A one-tap "your move" that becomes a push once the app is installable, and a quiet in-app badge until then.
+- Text invites (S). An `sms:` link on the invite screen opens the inviter's own messaging app with the invite prefilled.
+  It needs no provider, phone collection, or stored contacts.
+  Picking a friend from device contacts on Android Chrome is a later step.
 - Invite card refinements (S). Draw the sticker as the real motif glyph in the preview image, show more of the garden scene behind the card, add a "copy image" action that works inside chat apps, and let the creator pick a keepsake as the sticker.
 - Member management (S). Leave a garden, remove a member, hand over the creator role.
 - More games on the same engine (M each). "Caption This" (everyone captions one photo), "Two Truths" (spot the made-up answer), a small drawing game, and team variants of Hue Knew?.

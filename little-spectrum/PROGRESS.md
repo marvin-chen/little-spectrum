@@ -24,6 +24,9 @@
   - PRs 4 to 6, activation: not started.
   - PRs 7 to 9, sharing: not started.
   - PRs 10 to 13, notifications: not started.
+- Decided to keep the free-only rule, so phone sign-in and SMS notifications stay out.
+ Invites will use `sms:` links that open the inviter's own messaging app.
+ Recorded under "Decisions made" in `ROADMAP.md` and added as a stretch goal.
 - Documentation only, so no screenshots and no application checks.
  Formatting checked with oxfmt.
 - Next: merge #9 first, then #10 to #12 in any order, then start PR 1.
