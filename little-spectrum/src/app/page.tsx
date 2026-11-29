@@ -39,7 +39,9 @@ export default async function LandingPage() {
       <div className="flex flex-1 flex-col justify-center gap-8 py-8">
         <Wordmark />
         <div className="anim-rise">
-          <h1 className="font-display text-large-title font-bold text-ink">A little color. A little closer.</h1>
+          <h1 className="font-display text-large-title font-bold lowercase text-ink">
+            A little color. A little closer.
+          </h1>
           <p className="mt-3 text-body text-ink-2">
             A private place for far-apart friends to play short games, swap moments from the day, and grow a garden
             together.

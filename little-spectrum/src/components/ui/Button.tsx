@@ -27,7 +27,7 @@ const PROMINENT: Record<ColorKey, string> = {
 };
 
 const buttonBaseVariants = cva(
-  "pressable inline-flex shrink-0 items-center justify-center rounded-capsule select-none whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed",
+  "pressable inline-flex shrink-0 items-center justify-center rounded-capsule lowercase select-none whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed",
   {
     variants: {
       variant: {
