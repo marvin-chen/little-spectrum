@@ -21,6 +21,7 @@ export default async function SignInPage({
   const next = safeNextPath(params.next, "/");
   const user = await getCurrentUser();
   if (user && !user.isAnonymous) redirect(next);
+  const emailSignIn = process.env.EMAIL_SIGN_IN_ENABLED === "1";
 
   return (
     <PlainShell narrow>
@@ -29,18 +30,22 @@ export default async function SignInPage({
         <div className="anim-rise">
           <h1 className="font-display text-large-title font-bold text-ink">Welcome back</h1>
           <p className="mt-2 text-callout text-ink-2">
-            Enter the email you attached to your account and we will send a sign-in link. Your gardens come with it.
+            {emailSignIn
+              ? "Enter the email you attached to your account and we will send a sign-in link. Your gardens come with it."
+              : "Sign back in to your gardens with the recovery code you saved in Settings."}
           </p>
         </div>
-        <SignInForm
-          next={next}
-          initialError={
-            params.error === "link" ? "That link has expired or was already used. Request a new one." : undefined
-          }
-        />
+        {emailSignIn ? (
+          <SignInForm
+            next={next}
+            initialError={
+              params.error === "link" ? "That link has expired or was already used. Request a new one." : undefined
+            }
+          />
+        ) : null}
         <div className="flex flex-col gap-4 border-t border-line pt-6">
           <div>
-            <p className="text-title-3 font-bold">Have a recovery code instead?</p>
+            <p className="text-title-3 font-bold">Have a recovery code?</p>
             <p className="mt-1 text-callout text-ink-2">
               Enter it to open your gardens on this device. This replaces any guest gardens already on it.
             </p>

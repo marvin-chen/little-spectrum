@@ -9,7 +9,7 @@
  It shows only when `EMAIL_SIGN_IN_ENABLED=1`, which the local `.env.local` and the Full verification workflow set.
  The hosted project leaves it unset.
 - Shortened the recovery row detail to "Get back in on a new phone" because the old text truncated at phone width.
-- Known gap: the sign-in page still leads with the email form, which cannot send on the hosted project until SMTP exists.
+- Hid the sign-in email form behind the same flag, so the page leads with the recovery code until SMTP works.
 - Checks: `pnpm check:full` passed, with the production build, database tests, unit tests, and 55 browser journeys.
  The screenshot archive is skipped unless `E2E_SHOTS` is set.
  Reviewed the changed Settings, welcome, landing, and sign-in frames at 390px.
