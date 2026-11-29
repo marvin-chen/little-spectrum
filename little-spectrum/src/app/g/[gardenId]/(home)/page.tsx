@@ -152,8 +152,9 @@ export default async function HomePage({
             href={`/g/${gardenId}/play/${hero.id}`}
             transitionTypes={["nav-forward"]}
             className={cn(
-              "pressable anim-rise block overflow-hidden rounded-group p-5 shadow-card ring-1 ring-line",
+              "pressable anim-rise block overflow-hidden rounded-group p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-current/12",
               COLOR_CLASSES[GAMES[hero.game].color].soft,
+              COLOR_CLASSES[GAMES[hero.game].color].ink,
             )}
           >
             <span className="flex items-center gap-4">

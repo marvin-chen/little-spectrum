@@ -97,8 +97,9 @@ export function GamesCatalog({
             type="button"
             onClick={() => setSelected(featured)}
             className={cn(
-              "pressable anim-rise relative block w-full overflow-hidden rounded-group text-left shadow-card ring-1 ring-line",
+              "pressable anim-rise relative block w-full overflow-hidden rounded-group text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-current/12",
               COLOR_CLASSES[featuredDef.color].soft,
+              COLOR_CLASSES[featuredDef.color].ink,
             )}
           >
             <GameStageArt
