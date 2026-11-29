@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fast gate: formatting and lint. Skip once with `git commit --no-verify`.
+set -e
+cd "$(git rev-parse --show-toplevel)/little-spectrum"
+pnpm format:check || { echo "Formatting issues. Run: (cd little-spectrum && pnpm format)"; exit 1; }
+pnpm lint

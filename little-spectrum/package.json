@@ -16,7 +16,8 @@
     "check": "pnpm format:check && pnpm typecheck && pnpm lint && pnpm test",
     "check:full": "node scripts/check-full.mjs",
     "test:smoke": "playwright test tests/e2e/smoke.spec.ts",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
