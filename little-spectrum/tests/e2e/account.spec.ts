@@ -39,7 +39,7 @@ async function keepAccount(browser: Browser, email: string) {
   return gardenId;
 }
 
-test("a sign-in link never sends the person to another site", async ({ browser, baseURL }) => {
+test("a sign-in link never sends the person to another site", { tag: "@critical" }, async ({ browser, baseURL }) => {
   const email = `redirect-${Date.now()}@example.com`;
   await keepAccount(browser, email);
 
@@ -59,32 +59,36 @@ test("a sign-in link never sends the person to another site", async ({ browser, 
   expect(new URL(phone.page.url()).origin).toBe(new URL(baseURL!).origin);
 });
 
-test("a guest keeps the account with an email and signs in again on a new device", async ({ browser }) => {
-  const email = `keeper-${Date.now()}@example.com`;
-  const gardenId = await keepAccount(browser, email);
+test(
+  "a guest keeps the account with an email and signs in again on a new device",
+  { tag: "@critical" },
+  async ({ browser }) => {
+    const email = `keeper-${Date.now()}@example.com`;
+    const gardenId = await keepAccount(browser, email);
 
-  // A brand new browser asks for a link and lands back in the garden.
-  const phone = await newPlayer(browser, "Ada on a new phone");
-  await phone.page.goto("/signin");
-  await phone.page.getByLabel("Email").fill(email);
-  await phone.page.getByRole("button", { name: "Email me a sign-in link" }).click();
-  await expect(phone.page.getByText("Check your email")).toBeVisible();
-  const link = await latestLinkFor(email);
-  await phone.page.goto(link);
-  await phone.page.waitForURL(`**/g/${gardenId}`);
-  await expect(phone.page.getByRole("heading", { name: "Kept garden" })).toBeVisible();
+    // A brand new browser asks for a link and lands back in the garden.
+    const phone = await newPlayer(browser, "Ada on a new phone");
+    await phone.page.goto("/signin");
+    await phone.page.getByLabel("Email").fill(email);
+    await phone.page.getByRole("button", { name: "Email me a sign-in link" }).click();
+    await expect(phone.page.getByText("Check your email")).toBeVisible();
+    const link = await latestLinkFor(email);
+    await phone.page.goto(link);
+    await phone.page.waitForURL(`**/g/${gardenId}`);
+    await expect(phone.page.getByRole("heading", { name: "Kept garden" })).toBeVisible();
 
-  // Unknown emails get a clear message instead of a silent no-op.
-  const stranger = await newPlayer(browser, "Stranger");
-  await stranger.page.goto("/signin");
-  await stranger.page.getByLabel("Email").fill(`nobody-${Date.now()}@example.com`);
-  await stranger.page.getByRole("button", { name: "Email me a sign-in link" }).click();
-  await expect(stranger.page.getByText(/No account uses that email\. Have a recovery code\?/)).toBeVisible();
+    // Unknown emails get a clear message instead of a silent no-op.
+    const stranger = await newPlayer(browser, "Stranger");
+    await stranger.page.goto("/signin");
+    await stranger.page.getByLabel("Email").fill(`nobody-${Date.now()}@example.com`);
+    await stranger.page.getByRole("button", { name: "Email me a sign-in link" }).click();
+    await expect(stranger.page.getByText(/No account uses that email\. Have a recovery code\?/)).toBeVisible();
 
-  // Signing out keeps the data.
-  await phone.page.goto(`/g/${gardenId}/settings`);
-  await phone.page.getByRole("button", { name: "Sign out on this device" }).click();
-  await phone.page.getByRole("button", { name: "Sign out", exact: true }).click();
-  await phone.page.waitForURL("**/");
-  await expect(phone.page.getByRole("link", { name: "Get started" })).toBeVisible();
-});
+    // Signing out keeps the data.
+    await phone.page.goto(`/g/${gardenId}/settings`);
+    await phone.page.getByRole("button", { name: "Sign out on this device" }).click();
+    await phone.page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await phone.page.waitForURL("**/");
+    await expect(phone.page.getByRole("link", { name: "Get started" })).toBeVisible();
+  },
+);

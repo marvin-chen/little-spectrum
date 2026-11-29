@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Complete pre-push verification: fast checks, production build, database and policy tests,
 // then browser journeys against the production build. Every step must pass, nothing is skipped.
+// E2E_GREP limits the browser journeys, for example to "@critical" on pull requests.
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -101,7 +102,9 @@ try {
     console.log(`\n▶ Starting production server on port ${PORT}`);
     server = spawn("pnpm", ["exec", "next", "start", "-p", String(PORT)], { stdio: ["ignore", "inherit", "inherit"] });
     await waitForServer(`http://localhost:${PORT}/welcome`);
-    const ok = await run("Browser journeys against the build", "pnpm", ["exec", "playwright", "test"], {
+    const grep = process.env.E2E_GREP ? ["--grep", process.env.E2E_GREP] : [];
+    const label = grep.length ? "Critical browser journeys against the build" : "Browser journeys against the build";
+    const ok = await run(label, "pnpm", ["exec", "playwright", "test", ...grep], {
       env: { ...process.env, E2E_BASE_URL: `http://localhost:${PORT}`, E2E_PROD: "1" },
     });
     if (!ok) failed = true;
