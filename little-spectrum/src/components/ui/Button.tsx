@@ -32,7 +32,7 @@ const buttonBaseVariants = cva(
     variants: {
       variant: {
         prominent: "lit",
-        glass: "glass text-ink hover:bg-white/80",
+        glass: "glass text-ink hover:bg-surface/80",
         tinted: "",
         plain: "bg-transparent hover:bg-fill",
         danger: "bg-danger-soft text-danger",

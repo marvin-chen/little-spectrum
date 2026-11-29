@@ -26,7 +26,10 @@ describe("shared control semantics", () => {
     expect(html).toContain("number-flow-react");
   });
   it("preserves iOS glass classes across Button, Badge, and SegmentedControl variants", () => {
-    expect(render(h(Button, { variant: "glass" }, "Glass"))).toContain("glass");
+    const glassBtn = render(h(Button, { variant: "glass" }, "Glass"));
+    expect(glassBtn).toContain("glass");
+    expect(glassBtn).toContain("hover:bg-surface/80");
+    expect(glassBtn).not.toContain("hover:bg-white/80");
     expect(render(h(Badge, { tone: "glass", children: "Glass" }))).toContain("glass");
     const seg = render(
       h(SegmentedControl, {
