@@ -57,12 +57,10 @@ Guests are tied to the browser they signed up in, which is explained inside the 
 
 ### 2b. Allow the sign-in link to return to your site
 
-Guests can keep their account by attaching an email in Settings, then sign in on another device with an emailed link.
 For that link to land back in the app, open **Authentication**, then **URL Configuration**, set **Site URL** to your deployed address, and add `https://<your-site>/auth/callback` to **Redirect URLs** (use `http://localhost:3000/auth/callback` for local work).
-Supabase sends these emails itself.
-Its built-in sender is rate limited to a few emails per hour, which is fine for a small group.
-If you need more, point **Authentication, SMTP settings** at a free provider such as Resend or Brevo.
-Optional: add `{{ .Token }}` to the magic link email template so people can type a code instead of opening the link.
+Email sign-in needs custom SMTP. Supabase's built-in sender only delivers to addresses on the project team, and it allows about two emails per hour, so it does not work for friends.
+Custom SMTP is not set up on the hosted project yet.
+Until it is, guests keep their account with a recovery code instead of an email.
 
 ### 3. Apply the migration and storage configuration
 
@@ -143,7 +141,7 @@ Read [UI.md](./UI.md) for component contracts, import conventions, and acceptanc
 
 ## Known limitations
 
-- Guest accounts live in one browser until an email is attached in Settings. After that, a sign-in link restores the gardens on any device.
+- Guest accounts live in one browser. A saved recovery code in Settings, or an email once custom SMTP is set up, restores the gardens on another device.
 - Live updates use Supabase Realtime (free tier: 200 concurrent connections, 2 million messages a month), with polling as the fallback. There is no push notification when the tab is closed.
 - Request throttling is in memory per server instance, which is fine for a personal project but not a hard guarantee on serverless hosting.
 - Appearance follows the device’s light or dark setting. A manual appearance switch is not implemented.
