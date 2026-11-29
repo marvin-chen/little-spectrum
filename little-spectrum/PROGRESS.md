@@ -8,6 +8,13 @@
 - Checks: `pnpm check` (185 unit tests, format, typecheck, lint), `pnpm test:db` (38 tests, including two new recovery tests), recovery e2e on the phone viewport (2 journeys). Mutation check: making a new code leave the old one valid fails the rotation journey, then reverted.
 - Known gap: "Keep this account" by email still needs custom SMTP. Changing a placeholder to a real email (PR 8) must be retested once SMTP exists.
 
+## November 28 email decision and roadmap reorder
+
+- Custom SMTP is not set up on the hosted project. Supabase's built-in sender only delivers to project team addresses and allows about two emails per hour, so it does not work for friends. The README said otherwise, and I corrected it.
+- A Vercel `*.vercel.app` address cannot host email records, and a domain costs money, so no email provider is set up for now. Decision: build recovery codes first, and keep them even after SMTP exists.
+- Reordered `ROADMAP.md` so recovery codes come first (PR 1), the Home nudge now asks for a code (PR 3), and email work moves to its own lane after SMTP (PRs 7 to 12).
+- Tracker now reads: recovery PRs 1 to 3 not started, sharing PRs 4 to 6 not started, email PRs 7 to 12 blocked on SMTP, activation deferred.
+
 ## November 28 roadmap for recovery, activation, and reveals
 
 - Checked the founder evaluation against `origin/main`.
@@ -25,6 +32,9 @@
   - PRs 4 to 6, activation: not started.
   - PRs 7 to 9, sharing: not started.
   - PRs 10 to 13, notifications: not started.
+- Decided to keep the free-only rule, so phone sign-in and SMS notifications stay out.
+ Invites will use `sms:` links that open the inviter's own messaging app.
+ Recorded under "Decisions made" in `ROADMAP.md` and added as a stretch goal.
 - Documentation only, so no screenshots and no application checks.
  Formatting checked with oxfmt.
 - Next: merge #9 first, then #10 to #12 in any order, then start PR 1.
@@ -162,7 +172,8 @@ These describe setup for a new environment; they do not establish whether this c
 
 ## Known limitations
 
-- Guest accounts live in one browser until an email is attached in Settings; email links or codes then allow sign-in on another device.
+- Guest accounts live in one browser. Until recovery codes ship, a guest who loses the browser cannot get the account back.
+- Custom SMTP is not set up on the hosted project. The built-in sender only delivers to project team addresses, so "Keep this account" by email should fail for friends. Verify before relying on it.
 - Realtime updates and presence use polling as a fallback. There are no notifications when the tab is closed.
 - In-memory throttling per server instance.
 - Appearance follows the device’s light or dark setting; there is no manual switch.
