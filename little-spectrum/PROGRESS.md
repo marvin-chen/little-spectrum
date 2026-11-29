@@ -1,5 +1,26 @@
 # Progress
 
+## November 28 roadmap for recovery, activation, and reveals
+
+- Checked the founder evaluation against `origin/main`.
+ The five design items and the landing showcase are already merged (`fe0769b`, `7672be9`, `48faf1f`, `1ebe76b`, `ff6e0bc`).
+ The three product moves are not started, and the code has no web push, payments, or reveal sharing yet.
+- Added the next milestone to `ROADMAP.md` with the dependency order, a 13 step pull request sequence, gates, and manual steps.
+ Reconciled it with existing items: the reveal card moves from server rendered to browser rendered for privacy, web push becomes PR 13, and the Garden Pass is deferred under "Not planned".
+- Open pull requests at this checkpoint: #9 sign-in redirect, #10 growth at scale, #11 memories paging, #12 creator rule tests.
+ #13 (single Fast checks run) merged.
+ #10 needs its SQL run on the hosted project before it deploys.
+- Roadmap tracker, updated at each checkpoint:
+  - PR 0, open fixes: in review.
+  - PRs 1 to 3, recovery: not started.
+  - Baseline gate: not run.
+  - PRs 4 to 6, activation: not started.
+  - PRs 7 to 9, sharing: not started.
+  - PRs 10 to 13, notifications: not started.
+- Documentation only, so no screenshots and no application checks.
+ Formatting checked with oxfmt.
+- Next: merge #9 first, then #10 to #12 in any order, then start PR 1.
+
 ## November 11 CI follow-up and recent commit review
 
 - Investigated failed run `42968418110` at `43dc04d`. Palette Picks preview tests failed on phone and desktop because `f47c472` introduced dnd-kit’s screen-reader status region; the page-wide `getByRole("status")` selector became ambiguous. Reproduced both failures locally before the fix.
@@ -142,5 +163,6 @@ These describe setup for a new environment; they do not establish whether this c
 ## Next steps
 
 - Deploy: create the Supabase project, apply all migrations in filename order, set the variables on Vercel with Root Directory `little-spectrum`, and play a round from two phones.
+- Work the next milestone in `ROADMAP.md` in pull request order, starting once #9 is merged.
 - Follow `ROADMAP.md` for refinements and future capabilities, including member management and a manual appearance switch.
 
