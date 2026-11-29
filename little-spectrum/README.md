@@ -54,13 +54,15 @@ Wait for the project to finish provisioning.
 In the Supabase dashboard open **Authentication**, then **Sign In / Providers**, and turn on **Anonymous sign-ins**.
 No email provider is needed.
 Guests are tied to the browser they signed up in, which is explained inside the app.
+A guest without a saved recovery code or a kept email cannot be restored.
 
 ### 2b. Allow the sign-in link to return to your site
 
 For that link to land back in the app, open **Authentication**, then **URL Configuration**, set **Site URL** to your deployed address, and add `https://<your-site>/auth/callback` to **Redirect URLs** (use `http://localhost:3000/auth/callback` for local work).
 Email sign-in needs custom SMTP. Supabase's built-in sender only delivers to addresses on the project team, and it allows about two emails per hour, so it does not work for friends.
 Custom SMTP is not set up on the hosted project yet.
-Until it is, guests keep their account with a recovery code instead of an email.
+Until it is, guests keep their account with a recovery code instead of an email, and the Settings option to keep an account by email stays hidden.
+Once custom SMTP sends sign-in links, set `EMAIL_SIGN_IN_ENABLED=1` in your environment variables to show that option.
 
 ### 3. Apply the migration and storage configuration
 

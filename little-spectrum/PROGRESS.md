@@ -1,5 +1,20 @@
 # Progress
 
+## November 28 recovery copy pass (PR 2)
+
+- Rewrote the landing, welcome, Settings, and sign-in copy around "your gardens" and the two ways back in: a recovery code or a kept email.
+ Without either, a guest cannot be restored, and the copy now says so.
+ Restoring with a code is described as replacing any guest gardens already on the device.
+- Hid "Keep this account" in Settings until custom SMTP sends sign-in links.
+ It shows only when `EMAIL_SIGN_IN_ENABLED=1`, which the local `.env.local` and the Full verification workflow set.
+ The hosted project leaves it unset.
+- Shortened the recovery row detail to "Get back in on a new phone" because the old text truncated at phone width.
+- Known gap: the sign-in page still leads with the email form, which cannot send on the hosted project until SMTP exists.
+- Checks: `pnpm check:full` passed, with the production build, database tests, unit tests, and 55 browser journeys.
+ The screenshot archive is skipped unless `E2E_SHOTS` is set.
+ Reviewed the changed Settings, welcome, landing, and sign-in frames at 390px.
+ No archive was committed because `pnpm shots` recaptures unchanged pages.
+
 ## November 28 recovery codes (PR 1)
 
 - Spike against the local stack: `admin.updateUserById` with a placeholder email (`<id>@guest.invalid`) keeps the same user, and `generateLink` followed by `verifyOtp` signs that user in without sending mail. A used token is rejected.

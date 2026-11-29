@@ -49,6 +49,7 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(grep '^PUBLISHABLE_KEY=' status.env | cut -d= -f2- | tr -d '"')"
             echo "SUPABASE_SECRET_KEY=$(grep '^SECRET_KEY=' status.env | cut -d= -f2- | tr -d '"')"
             echo "NEXT_PUBLIC_SITE_URL=http://localhost:3100"
+            echo "EMAIL_SIGN_IN_ENABLED=1"
             echo "MAILPIT_URL=$(grep '^MAILPIT_URL=' status.env | cut -d= -f2- | tr -d '"')"
           } > .env.local
           rm status.env

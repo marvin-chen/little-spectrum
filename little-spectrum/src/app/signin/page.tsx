@@ -42,7 +42,7 @@ export default async function SignInPage({
           <div>
             <p className="text-title-3 font-bold">Have a recovery code instead?</p>
             <p className="mt-1 text-callout text-ink-2">
-              Enter it to open your gardens on this device. No email needed.
+              Enter it to open your gardens on this device. This replaces any guest gardens already on it.
             </p>
           </div>
           <RecoveryCodeForm next={next} />

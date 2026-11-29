@@ -29,6 +29,7 @@ test("a guest restores the garden on a new device with a recovery code", async (
   const phone = await newPlayer(browser, "Ada on a new phone");
   await restoreWith(phone.page, gardenId, "abcd-efgh-jkmn-pqrs");
   await expect(phone.page.getByText("That code did not match")).toBeVisible();
+  await expect(phone.page.getByText("This replaces any guest gardens already on it.")).toBeVisible();
   await shot(phone.page, "recovery-restore-error");
 
   await restoreWith(phone.page, gardenId, code);

@@ -79,7 +79,7 @@ test("a guest keeps the account with an email and signs in again on a new device
   await stranger.page.goto("/signin");
   await stranger.page.getByLabel("Email").fill(`nobody-${Date.now()}@example.com`);
   await stranger.page.getByRole("button", { name: "Email me a sign-in link" }).click();
-  await expect(stranger.page.getByText(/No account uses that email yet/)).toBeVisible();
+  await expect(stranger.page.getByText(/No account uses that email\. Have a recovery code\?/)).toBeVisible();
 
   // Signing out keeps the data.
   await phone.page.goto(`/g/${gardenId}/settings`);
