@@ -1,5 +1,17 @@
 # Progress
 
+## November 29 Home prompt to save a recovery code (PR 3, part 2)
+
+- Added a dismissible card on Home for guests who have no recovery code.
+ A garden's creator sees it right away with a stronger message, and a member sees it after their first revealed round.
+ "Not now" snoozes it for three days with a cookie, and kept accounts and people who saved a code never see it.
+ The card opens the same sheet as Settings.
+- The new journey caught a real bug before it shipped.
+ Creating a code made the server re-render Home, which removed the card and tore down the sheet that was showing the code.
+ The card now stays mounted and only hides itself.
+- Tests: four unit tests for the visibility rules, two new journeys (save a code, snooze and return), and checks added to the Hue Knew journey (member prompt after the first reveal only) and the account journey (a kept account never sees it).
+- Reviewed the creator and member views at 390px. The archive is in `screenshots/home-recovery-nudge`.
+
 ## November 29 shared recovery code sheet (PR 3, part 1)
 
 - Moved the "Your recovery code" sheet out of the Settings account section into `RecoveryCodeSheet`, so Home can open the same sheet in the next change.

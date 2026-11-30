@@ -11,11 +11,14 @@ test(
     await createProfile(ada.page, "Ada");
     const gardenId = await createGarden(ada.page, "Our little patch", "two");
     await expect(ada.page.getByText("Invite a friend to start playing")).toBeVisible();
+    await expect(ada.page.getByRole("region", { name: "Save a recovery code for this garden" })).toBeVisible();
     await shot(ada.page, "home-solo");
 
     const invite = await inviteUrlFor(ada.page, gardenId);
     await joinGarden(bo.page, invite, "Bo");
     await expect(bo.page.getByText("Welcome to Our little patch. You are in.")).toBeVisible();
+    // A member is not prompted before their first reveal.
+    await expect(bo.page.getByRole("region", { name: "Keep your gardens with you" })).toHaveCount(0);
 
     // A third person is rejected because the garden is full.
     const cy = await newPlayer(browser, "Cy");
@@ -93,6 +96,7 @@ test(
     await expect(bo.page.getByText("Shared score")).toBeVisible();
     await bo.page.goto(`/g/${gardenId}`);
     await expect(bo.page.getByText("Recently revealed")).toBeVisible();
+    await expect(bo.page.getByRole("region", { name: "Keep your gardens with you" })).toBeVisible();
     await expect(bo.page.getByText("1 of 3 little moments this week.")).toBeVisible();
     await shot(bo.page, "home-after");
 
