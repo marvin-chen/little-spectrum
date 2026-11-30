@@ -32,7 +32,10 @@ export default async function LandingPage() {
       <div
         aria-hidden
         className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[46vh]"
-        style={{ background: "linear-gradient(180deg, #dbeeff 0%, rgba(245,241,234,0) 100%)" }}
+        style={{
+          background:
+            "linear-gradient(180deg, color-mix(in srgb, var(--color-blue-soft) 70%, transparent) 0%, transparent 100%)",
+        }}
       />
       <div className="flex flex-1 flex-col justify-center gap-8 py-8 lg:gap-10">
         <Wordmark />
@@ -82,7 +85,7 @@ export default async function LandingPage() {
               { Icon: Images, title: "Private memories", body: "Only the people in a round can see it." },
             ].map(({ Icon, title, body }) => (
               <li key={title} className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-amber-soft text-amber-ink">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-fill text-ink-2">
                   <Icon className="size-5" strokeWidth={1.6} aria-hidden />
                 </span>
                 <span>
