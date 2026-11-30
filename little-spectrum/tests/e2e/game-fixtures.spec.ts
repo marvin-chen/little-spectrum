@@ -11,7 +11,7 @@ test("clue-giver errors retry locally and completed games restart in the fixture
   await expect(page.getByRole("region", { name: "Play preview" }).getByRole("alert")).toContainText(
     "Simulated request failed",
   );
-  await page.getByPlaceholder("Your clue").fill("Warm breeze");
+  await page.getByPlaceholder("e.g. Sunday pancakes").fill("Warm breeze");
   await page.getByRole("button", { name: "Send clue", exact: true }).click();
   await expect(
     page.getByRole("region", { name: "Play preview" }).getByText("Warm breeze", { exact: false }),
@@ -60,7 +60,7 @@ for (const game of ["hue-knew", "hue-clue", "true-colors", "same-wavelength", "p
       await play
         .getByLabel("Choose a photo", { exact: true })
         .setInputFiles({ name: "fixture.png", mimeType: "image/png", buffer });
-      await page.getByPlaceholder("A few words about it").fill("Local only");
+      await page.getByPlaceholder("e.g. Morning light on the kitchen table").fill("Local only");
       action = page.getByRole("button", { name: "Share photo", exact: true });
     }
     await action.click();
@@ -73,7 +73,8 @@ for (const game of ["hue-knew", "hue-clue", "true-colors", "same-wavelength", "p
     await expect(page.getByRole("alert").filter({ hasText: "Simulated request failed" })).toBeVisible();
     await shot(page, `interactive-${game}-error`);
     if (game === "same-wavelength") await expect(play.getByRole("textbox")).toHaveValue("Moon");
-    if (game === "color-quest") await expect(page.getByPlaceholder("A few words about it")).toHaveValue("Local only");
+    if (game === "color-quest")
+      await expect(page.getByPlaceholder("e.g. Morning light on the kitchen table")).toHaveValue("Local only");
     await action.click();
     await expect(page.getByRole("status", { name: "Preview action status", exact: true })).toContainText(
       "Your preview submission is in",

@@ -80,7 +80,7 @@ for (const game of GAME_KEYS) {
 test("resizing preserves keyboard input, focus and instruction access", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
   await page.goto("/styleguide/games?game=hue-knew&scenario=initial&players=8");
-  const clue = page.getByPlaceholder("Your clue", { exact: true });
+  const clue = page.getByPlaceholder("e.g. Sunday pancakes", { exact: true });
   await clue.focus();
   await page.keyboard.type("A long summer evening with friends");
   for (const width of [1280, 820, 390]) {

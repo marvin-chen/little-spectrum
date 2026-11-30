@@ -67,7 +67,7 @@ test(
         .getByText("Pending · Here now", { exact: true }),
     ).toBeVisible({ timeout: 15_000 });
 
-    await ada.page.getByPlaceholder("Your clue").fill("Sunday pancakes");
+    await ada.page.getByPlaceholder("e.g. Sunday pancakes").fill("Sunday pancakes");
     await ada.page.getByRole("button", { name: "Send clue" }).click();
     await expect(ada.page.getByText(/Waiting for Bo to guess/)).toBeVisible();
 

@@ -227,7 +227,7 @@ function UploadCard({ sessionId }: { gardenId: string; sessionId: string }) {
                 onChange={(e) => setCaption(e.target.value.slice(0, MAX_CAPTION))}
                 maxLength={MAX_CAPTION}
                 rows={2}
-                placeholder="A few words about it"
+                placeholder="e.g. Morning light on the kitchen table"
                 className={cn(inputClass, "h-auto resize-none py-3")}
               />
               <span className="mt-1 block text-right text-caption text-ink-3 tabular-nums">

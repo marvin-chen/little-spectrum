@@ -176,7 +176,7 @@ export function AccountSection({ gardenId, email, isAnonymous, hasRecoveryCode, 
                 autoComplete="email"
                 inputMode="email"
                 required
-                placeholder="you@example.com"
+                placeholder="jamie@sunday.garden"
               />
             </Field>
             {state.error ? <Feedback tone="error">{state.error}</Feedback> : null}

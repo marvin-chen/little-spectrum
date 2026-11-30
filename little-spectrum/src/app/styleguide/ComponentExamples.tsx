@@ -53,7 +53,7 @@ export function ComponentExamples() {
     // Demo-only latency; production callers use their action's pending state.
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setPending(false);
-    if (fail) setConfirmationError("Example request failed. Try again or cancel.");
+    if (fail) setConfirmationError("Could not pause invites. Try again or cancel.");
     else {
       setOpen(false);
       setConfirmed(true);
@@ -93,7 +93,7 @@ export function ComponentExamples() {
           <Button loading>Saving</Button>
           <Button disabled>Unavailable</Button>
           <IconButton
-            label="Example settings"
+            label="Garden settings"
             variant="glass"
             icon={<Settings className="size-5" aria-hidden />}
             onClick={() => {
@@ -124,24 +124,25 @@ export function ComponentExamples() {
             }
           }}
         >
-          <Field label="Example garden name" hint="Up to 40 characters." error={error}>
+          <Field label="Garden name" hint="Up to 40 characters." error={error}>
             <TextInput
               value={name}
               maxLength={40}
+              placeholder="Sunday Sprouts"
               onChange={(event) => {
                 setName(event.target.value);
                 setSaved(false);
               }}
             />
           </Field>
-          <Field label="Read-only example">
-            <TextInput readOnly value="Our garden" />
+          <Field label="Invite link">
+            <TextInput readOnly value="https://huelet.app/join/sunday-sprouts" />
           </Field>
-          <Field label="Disabled example">
-            <TextInput disabled value="Not available yet" />
+          <Field label="Garden timezone">
+            <TextInput disabled value="America/Los_Angeles" />
           </Field>
-          <Button type="submit">Save example</Button>
-          {saved ? <Feedback tone="success">Example saved.</Feedback> : null}
+          <Button type="submit">Save garden name</Button>
+          {saved ? <Feedback tone="success">Garden name saved.</Feedback> : null}
         </form>
       </Example>
       <Example
@@ -153,7 +154,7 @@ export function ComponentExamples() {
         }
       >
         <ChoiceGroup
-          label="Example activity"
+          label="Weekend plan"
           value={choice}
           onChange={setChoice}
           options={[
@@ -162,7 +163,7 @@ export function ComponentExamples() {
             { value: "film", label: "A film with friends and a very long conversation afterward" },
           ]}
         />
-        <Button disabled={choice === null}>Lock in example</Button>
+        <Button disabled={choice === null}>Lock in pick</Button>
       </Example>
       <Example
         id="confirmation"
@@ -183,16 +184,16 @@ export function ComponentExamples() {
             setOpen(true);
           }}
         >
-          Open confirmation example
+          Pause garden invites
         </Button>
-        {confirmed ? <Feedback tone="success">Example confirmed.</Feedback> : null}
+        {confirmed ? <Feedback tone="success">Invites paused.</Feedback> : null}
         <ConfirmationSheet
           open={open}
           onClose={() => setOpen(false)}
           onConfirm={confirm}
-          title="Confirm example?"
+          title="Pause garden invites?"
           description="This only changes the preview. No garden data is saved."
-          confirmLabel="Confirm example"
+          confirmLabel="Pause invites"
           pending={pending}
           error={confirmationError}
         >

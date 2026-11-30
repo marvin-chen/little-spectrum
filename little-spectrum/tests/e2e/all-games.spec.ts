@@ -58,7 +58,7 @@ test(
     url = await startGame(ada.page, gardenId, /Hue Clue/, 2, ["Cy"]);
     await expect(ada.page.getByText(/Your secret square is/)).toBeVisible();
     await shot(ada.page, "hue-clue-giver");
-    await ada.page.getByPlaceholder("Your clue").fill("ripe mango");
+    await ada.page.getByPlaceholder("e.g. Ripe mango").fill("ripe mango");
     await ada.page.getByRole("button", { name: "Send clue" }).click();
     await bo.page.goto(url);
     await expect(bo.page.getByText("ripe mango")).toBeVisible({ timeout: 20_000 });
@@ -138,7 +138,7 @@ test(
       await p.page.goto(url);
       await p.page.getByLabel("Choose a photo").setInputFiles({ name: "test.img", mimeType: mime, buffer });
       await expect(p.page.getByText("Ready to share?")).toBeVisible();
-      await p.page.getByPlaceholder("A few words about it").fill(`From ${p.name}`);
+      await p.page.getByPlaceholder("e.g. Morning light on the kitchen table").fill(`From ${p.name}`);
       if (p === cy) await shot(p.page, "color-quest-sheet");
       await p.page.getByRole("button", { name: "Share photo" }).click();
       if (p === cy) await expect(p.page.getByText("Your photo is in")).toBeVisible({ timeout: 20_000 });

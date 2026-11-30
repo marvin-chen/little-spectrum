@@ -107,7 +107,7 @@ function AnswerPanel({ gardenId, sessionId, game }: { gardenId: string; sessionI
           value={word}
           onChange={(e) => setWord(e.target.value.slice(0, MAX_WORD_LENGTH))}
           maxLength={MAX_WORD_LENGTH}
-          placeholder="Your answer"
+          placeholder="e.g. Pancakes"
           autoComplete="off"
           autoCapitalize="none"
           enterKeyHint="done"

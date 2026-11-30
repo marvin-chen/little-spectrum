@@ -31,7 +31,7 @@ export function SignInForm({ next, initialError }: { next: string; initialError?
               name="code"
               inputMode="numeric"
               autoComplete="one-time-code"
-              placeholder="123456"
+              placeholder="482910"
               maxLength={8}
             />
           </Field>
@@ -58,7 +58,7 @@ export function SignInForm({ next, initialError }: { next: string; initialError?
           autoComplete="email"
           inputMode="email"
           required
-          placeholder="you@example.com"
+          placeholder="jamie@sunday.garden"
         />
       </Field>
       {state.error ? (

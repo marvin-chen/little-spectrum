@@ -114,7 +114,7 @@ function ClueGiverPanel({ gardenId, session, game }: { gardenId: string; session
               value={clue}
               onChange={(e) => setClue(e.target.value.slice(0, MAX_CLUE_CHARS))}
               maxLength={MAX_CLUE_CHARS}
-              placeholder="Your clue"
+              placeholder="e.g. Ripe mango"
               autoComplete="off"
               enterKeyHint="send"
               onKeyDown={(e) => {

@@ -35,7 +35,7 @@ test("memories feed shows rounds, reactions, notes, filters, and garden activity
 
   // Hue Knew with Ada and Bo only.
   let url = await startGame(ada.page, gardenId, /Hue Knew\?/, 2, ["Cy"]);
-  await ada.page.getByPlaceholder("Your clue").fill("Sunday pancakes");
+  await ada.page.getByPlaceholder("e.g. Sunday pancakes").fill("Sunday pancakes");
   await ada.page.getByRole("button", { name: "Send clue" }).click();
   await bo.page.goto(url);
   await expect(bo.page.getByText("Sunday pancakes")).toBeVisible({ timeout: 20_000 });
