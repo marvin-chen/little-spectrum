@@ -45,10 +45,10 @@ export default async function WelcomePage({
         />
         {!editing ? (
           <p className="text-footnote text-ink-3">
-            No email or password to start. Your guest account belongs to this browser until you keep it with an email in
-            Settings.{" "}
+            No email or password to start. Your gardens stay in this browser. Save a recovery code in Settings to get
+            back in on a new phone. Without one, clearing browsing data loses them.{" "}
             <Link href={`/signin?next=${encodeURIComponent(next)}`} className="font-semibold text-tint">
-              Already kept one? Sign in
+              Already saved a code or kept an email? Sign in
             </Link>
           </p>
         ) : null}

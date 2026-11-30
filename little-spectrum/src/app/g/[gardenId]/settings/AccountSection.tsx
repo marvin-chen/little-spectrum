@@ -15,10 +15,11 @@ type Props = {
   email: string | null;
   isAnonymous: boolean;
   hasRecoveryCode: boolean;
+  canKeepByEmail: boolean;
   justKept?: boolean;
 };
 
-export function AccountSection({ gardenId, email, isAnonymous, hasRecoveryCode, justKept }: Props) {
+export function AccountSection({ gardenId, email, isAnonymous, hasRecoveryCode, canKeepByEmail, justKept }: Props) {
   const [open, setOpen] = useState(false);
   const [signOutOpen, setSignOutOpen] = useState(false);
   const [codeOpen, setCodeOpen] = useState(false);
@@ -55,19 +56,19 @@ export function AccountSection({ gardenId, email, isAnonymous, hasRecoveryCode, 
             label="Confirm your email"
             detail={`We sent a link to ${state.pending}`}
           />
-        ) : (
+        ) : canKeepByEmail ? (
           <RowButton
             onClick={() => setOpen(true)}
             icon={<ShieldCheck className="size-5 text-ink-2" aria-hidden />}
             label="Keep this account"
             detail="Attach an email so your gardens survive a new phone"
           />
-        )}
+        ) : null}
         <RowButton
           onClick={() => setCodeOpen(true)}
           icon={<KeyRound className="size-5 text-ink-2" aria-hidden />}
           label={codeSaved ? "Recovery code saved" : "Save a recovery code"}
-          detail={codeSaved ? "Make a new one to replace it" : "Open your gardens on another device, no email needed"}
+          detail={codeSaved ? "Make a new one to replace it" : "Get back in on a new phone"}
         />
         {kept ? (
           <RowButton
@@ -83,7 +84,7 @@ export function AccountSection({ gardenId, email, isAnonymous, hasRecoveryCode, 
           ? "Sign in with that email on any device to find your gardens."
           : justKept
             ? "Your email is confirmed."
-            : "Guest accounts live in this browser. Clearing browsing data signs you out for good unless you keep the account or save a recovery code."}
+            : "Your gardens live in this browser. If you clear browsing data or switch phones without a recovery code, they can't be recovered."}
       </p>
 
       <Sheet

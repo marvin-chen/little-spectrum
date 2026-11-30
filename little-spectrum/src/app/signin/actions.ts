@@ -32,7 +32,10 @@ export async function requestMagicLink(_prev: SignInState, formData: FormData): 
   if (error) {
     const text = error.message.toLowerCase();
     if (text.includes("signups not allowed") || text.includes("not found")) {
-      return { error: "No account uses that email yet. Keep a guest account from its Settings page first." };
+      return {
+        error:
+          "No account uses that email. Have a recovery code? Enter it below. A guest with neither can't be restored.",
+      };
     }
     if (text.includes("rate limit") || text.includes("security purposes")) {
       return { error: "Email sending is rate limited right now. Try again in a minute." };

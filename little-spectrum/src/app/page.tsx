@@ -72,10 +72,10 @@ export default async function LandingPage() {
                 Get started
               </ButtonLink>
               <p className="text-center text-footnote text-ink-3">
-                No email needed. Your guest account lives in this browser.
+                No email needed. Your gardens live in this browser until you save a recovery code.
               </p>
               <Link href="/signin" className="text-center text-footnote font-semibold text-tint">
-                Already kept an account? Sign in with email
+                Been here before? Sign in
               </Link>
             </div>
           ) : (

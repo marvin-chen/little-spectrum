@@ -74,7 +74,7 @@ Sizes follow the backlog scale: S is an afternoon, M is a day or two, L is a wee
 ### Gates and manual steps
 
 - Run the SQL from PR 0 (#10) on the hosted project before deploying it.
-- Custom SMTP (PR 7) is required before any email feature ships. It is not set up on the hosted project as of November 28, so "Keep this account" by email should fail for friends until then.
+- Custom SMTP (PR 7) is required before any email feature ships. It is not set up on the hosted project as of November 28, so the email options (keeping an account and signing in by email) stay hidden behind `EMAIL_SIGN_IN_ENABLED` until then.
 - Success measures need no analytics service. Kept accounts come from `auth.users.is_anonymous`, recovery code saves from the `recovery_codes` table, share visits from the `ref` value, and seen reveals from the PR 9 signal.
 
 ### Later, after real users

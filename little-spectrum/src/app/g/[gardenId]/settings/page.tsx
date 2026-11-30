@@ -143,6 +143,7 @@ export default async function SettingsPage({
           email={user.email}
           isAnonymous={user.isAnonymous}
           hasRecoveryCode={await hasRecoveryCode(user.id)}
+          canKeepByEmail={process.env.EMAIL_SIGN_IN_ENABLED === "1"}
           justKept={query.kept === "1"}
         />
       </section>
