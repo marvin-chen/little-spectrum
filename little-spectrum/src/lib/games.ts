@@ -70,7 +70,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
   },
   "same-wavelength": {
     key: "same-wavelength",
-    name: "Same Wavelength",
+    name: "Deja Hue",
     descriptor: "Match your minds",
     color: "blue",
     colorLabel: "Blue",
@@ -100,7 +100,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
   },
   "color-quest": {
     key: "color-quest",
-    name: "Color Quest",
+    name: "Point of Hue",
     descriptor: "Share your world",
     color: "green",
     colorLabel: "Green",

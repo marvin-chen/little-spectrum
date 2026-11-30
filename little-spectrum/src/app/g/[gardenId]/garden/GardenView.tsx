@@ -121,7 +121,9 @@ export function GardenView({
                     <>
                       <GameMotif game={a.game} size={36} />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-callout font-semibold text-ink">{game.name}</span>
+                        <span className="block truncate text-callout font-semibold lowercase text-ink">
+                          {game.name}
+                        </span>
                         <span className="block truncate text-footnote text-ink-3">
                           {a.isParticipant ? a.participantNames.join(", ") : `${a.participantCount} players`}
                           {date ? ` · ${date}` : ""}

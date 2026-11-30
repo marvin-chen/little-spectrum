@@ -63,8 +63,8 @@ test("memories feed shows rounds, reactions, notes, filters, and garden activity
   }
   await expect(cy.page.getByText(/Correct predictions/)).toBeVisible({ timeout: 20_000 });
 
-  // Same Wavelength with everyone, instant match.
-  url = await startGame(bo.page, gardenId, /Same Wavelength/, 3);
+  // Deja Hue with everyone, instant match.
+  url = await startGame(bo.page, gardenId, /Deja Hue/, 3);
   for (const p of [ada, bo, cy]) {
     await p.page.goto(url);
     await p.page.getByRole("textbox").fill("towel");
@@ -97,9 +97,9 @@ test("memories feed shows rounds, reactions, notes, filters, and garden activity
   await shot(cy.page, "memories-cy-top");
   await shot(cy.page, "memories-cy-full");
 
-  // Bo reacts and leaves a note on the Same Wavelength memory.
+  // Bo reacts and leaves a note on the Deja Hue memory.
   await bo.page.goto(memories);
-  const boCard = bo.page.getByRole("article", { name: /Same Wavelength/ });
+  const boCard = bo.page.getByRole("article", { name: /Deja Hue/ });
   await boCard.getByRole("button", { name: "Love it" }).click();
   await expect(boCard.getByRole("button", { name: "Love it, 1" })).toHaveAttribute("aria-pressed", "true");
   await boCard.getByRole("button", { name: "Add a note" }).click();
@@ -109,13 +109,13 @@ test("memories feed shows rounds, reactions, notes, filters, and garden activity
   await expect(boCard.getByText("Towel. Obviously.")).toBeVisible();
   await expect(boCard.getByRole("button", { name: "Edit your note" })).toBeVisible();
   await bo.page.reload();
-  const boAgain = bo.page.getByRole("article", { name: /Same Wavelength/ });
+  const boAgain = bo.page.getByRole("article", { name: /Deja Hue/ });
   await expect(boAgain.getByRole("button", { name: "Love it, 1" })).toHaveAttribute("aria-pressed", "true");
   await expect(boAgain.getByText("Towel. Obviously.")).toBeVisible();
 
   // Ada sees Bo's reaction and note, adds her own heart and a wow.
   await ada.page.goto(memories);
-  const adaCard = ada.page.getByRole("article", { name: /Same Wavelength/ });
+  const adaCard = ada.page.getByRole("article", { name: /Deja Hue/ });
   await expect(adaCard.getByRole("button", { name: "Love it, 1" })).toHaveAttribute("aria-pressed", "false");
   await expect(adaCard.getByText("Towel. Obviously.")).toBeVisible();
   await adaCard.getByRole("button", { name: "Love it, 1" }).click();
@@ -129,13 +129,13 @@ test("memories feed shows rounds, reactions, notes, filters, and garden activity
   await expect(adaCard.getByText("We are one brain.")).toBeVisible();
   await ada.page.reload();
   await expect(
-    ada.page.getByRole("article", { name: /Same Wavelength/ }).getByRole("button", { name: "Love it, 2" }),
+    ada.page.getByRole("article", { name: /Deja Hue/ }).getByRole("button", { name: "Love it, 2" }),
   ).toHaveAttribute("aria-pressed", "true");
   await shot(ada.page, "memories-ada-top");
   await shot(ada.page, "memories-ada-full");
 
   // Removing a note.
-  const adaCard2 = ada.page.getByRole("article", { name: /Same Wavelength/ });
+  const adaCard2 = ada.page.getByRole("article", { name: /Deja Hue/ });
   await adaCard2.getByRole("button", { name: "Edit your note" }).click();
   await adaCard2.getByLabel("Your note").fill("");
   await adaCard2.getByRole("button", { name: "Remove note" }).click();
