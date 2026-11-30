@@ -97,7 +97,8 @@ export const hueClue: GameEngine<HueClueView> = {
 
   isRoundComplete(state) {
     if (!clueOf(state)) return false;
-    return guessers(state).every((p) => findSubmission(state, p.userId, "answer"));
+    const g = guessers(state);
+    return g.length > 0 && g.every((p) => findSubmission(state, p.userId, "answer"));
   },
 
   earlyRevealCheck(state) {
@@ -163,7 +164,9 @@ export const hueClue: GameEngine<HueClueView> = {
         ? { needsYou: true, line: "Your clue is needed." }
         : { needsYou: false, line: `Waiting for ${possessive(clueGiverName)} clue.` };
     }
-    const pending = guessers(state).filter((p) => !findSubmission(state, p.userId, "answer"));
+    const g = guessers(state);
+    if (g.length === 0) return { needsYou: false, line: "Your clue is locked in. Invite a friend to guess." };
+    const pending = g.filter((p) => !findSubmission(state, p.userId, "answer"));
     if (userId !== state.clueGiverId && !findSubmission(state, userId, "answer")) {
       return { needsYou: true, line: "Your clue is ready." };
     }

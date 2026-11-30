@@ -71,6 +71,9 @@ export function simultaneousTurnStatus(state: SessionState, userId: string, noun
     const prefix = state.round > 1 ? `Attempt ${state.round}. ` : "";
     return { needsYou: true, line: `${prefix}Your ${subject} ${verb} needed.` };
   }
+  if (state.participants.length < 2) {
+    return { needsYou: false, line: "Locked in. Invite a friend to join." };
+  }
   const pending = state.participants.filter((p) => !submitted.has(p.userId));
   if (pending.length === 1) {
     return { needsYou: false, line: `Waiting for ${possessive(pending[0].name)} ${subject}.` };
@@ -90,7 +93,7 @@ export function simultaneousEarlyRevealCheck(state: SessionState): EarlyRevealCh
 }
 
 export function allSubmitted(state: SessionState): boolean {
-  return pendingParticipants(state).length === 0;
+  return state.participants.length >= 2 && pendingParticipants(state).length === 0;
 }
 
 export function pendingParticipants(state: SessionState): Participant[] {

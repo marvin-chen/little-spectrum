@@ -128,7 +128,7 @@ export async function viewFor(state: SessionState, userId: string): Promise<Sess
 
 // Reveals the current round when every required submission is in. Safe to call repeatedly.
 export async function ensureRevealed(state: SessionState): Promise<SessionState> {
-  if (state.status !== "active") return state;
+  if (state.status !== "active" || state.participants.length < 2) return state;
   const engine = getEngine(state.game);
   if (!engine.isRoundComplete(state)) return state;
   const outcome = await revealRound(state, false);
@@ -174,7 +174,10 @@ export async function createSession(
 ): Promise<Result<string>> {
   if (!isGameKey(game) || !isGameAvailable(game)) return { ok: false, error: "That game is not available." };
   const unique = [...new Set(participantIds)];
-  if (unique.length < 2) return { ok: false, error: "Pick at least two people." };
+  const minParticipants = GAMES[game].soloReady ? 1 : 2;
+  if (unique.length < minParticipants) {
+    return { ok: false, error: minParticipants === 1 ? "Pick at least one person." : "Pick at least two people." };
+  }
   if (!unique.includes(userId)) return { ok: false, error: "You need to be in the game you start." };
   const db = createServiceClient();
   const [{ data: profiles }, { data: recent }] = await Promise.all([
