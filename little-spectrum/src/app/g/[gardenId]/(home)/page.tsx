@@ -143,7 +143,7 @@ export default async function HomePage({
           </p>
           <div className="flex flex-col gap-2">
             <ShareButton url={inviteUrl} size="lg" full />
-            <ButtonLink href={`/g/${gardenId}/games`} variant="tinted" accent="coral" size="lg" full>
+            <ButtonLink href={`/g/${gardenId}/games`} variant="plain" size="md" full>
               Play turn 1 first
             </ButtonLink>
           </div>

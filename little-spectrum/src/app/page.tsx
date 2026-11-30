@@ -37,61 +37,61 @@ export default async function LandingPage() {
       <div className="flex flex-1 flex-col justify-center gap-8 py-8 lg:gap-10">
         <Wordmark />
         <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-14 lg:gap-y-6">
-          <div className="anim-rise lg:col-start-1">
-            <h1 className="font-display text-large-title font-bold lowercase text-ink">
-              A little color. A little closer.
-            </h1>
-            <p className="mt-3 text-body text-ink-2">
-              A private place for far-apart friends to play short games, swap moments from the day, and grow a garden
-              together.
-            </p>
+          <div className="anim-rise flex flex-col gap-6 lg:col-start-1">
+            <div>
+              <h1 className="font-display text-large-title font-bold lowercase text-ink">
+                A little color. A little closer.
+              </h1>
+              <p className="mt-3 text-body text-ink-2">
+                A private place for far-apart friends to play short games, swap moments from the day, and grow a garden
+                together.
+              </p>
+            </div>
+            {configured ? (
+              <div className="flex flex-col gap-3">
+                <ButtonLink href="/welcome" size="lg" full>
+                  Get started
+                </ButtonLink>
+                <p className="text-center text-footnote text-ink-3">
+                  No email needed. Your gardens live in this browser until you save a recovery code.
+                </p>
+                <Link href="/signin" className="text-center text-footnote font-semibold text-tint">
+                  Been here before? Sign in
+                </Link>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <ButtonLink href="/demo" size="lg" full>
+                  Explore the demo garden
+                </ButtonLink>
+                <Card className="p-4">
+                  <p className="text-callout font-semibold">Demo mode</p>
+                  <p className="mt-1 text-footnote text-ink-2">
+                    No backend is configured, so this copy runs as a read-only sample. Add Supabase keys to{" "}
+                    <code>.env.local</code> to play for real. The demo explains how.
+                  </p>
+                </Card>
+              </div>
+            )}
           </div>
           <LandingGardenPreview theme={DEMO_GARDEN.theme} items={DEMO_GROWTH.rewards} />
-          <ul className="anim-rise grid gap-2 lg:col-start-1" style={{ "--i": 2 } as React.CSSProperties}>
+          <ul className="anim-rise grid gap-4 pt-2 lg:col-start-1" style={{ "--i": 2 } as React.CSSProperties}>
             {[
               { Icon: Sparkles, title: "Six short games", body: "Play on your own time. Reveal together." },
               { Icon: Flower2, title: "A garden that grows", body: "Three moments a week unlock something new." },
               { Icon: Images, title: "Private memories", body: "Only the people in a round can see it." },
             ].map(({ Icon, title, body }) => (
-              <li key={title}>
-                <Card className="flex items-center gap-3 p-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-amber-soft text-amber-ink">
-                    <Icon className="size-5" strokeWidth={1.6} aria-hidden />
-                  </span>
-                  <span>
-                    <span className="block text-body font-semibold">{title}</span>
-                    <span className="block text-footnote text-ink-2">{body}</span>
-                  </span>
-                </Card>
+              <li key={title} className="flex items-center gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-amber-soft text-amber-ink">
+                  <Icon className="size-5" strokeWidth={1.6} aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-body font-semibold text-ink">{title}</span>
+                  <span className="block text-footnote text-ink-2">{body}</span>
+                </span>
               </li>
             ))}
           </ul>
-          {configured ? (
-            <div className="anim-rise flex flex-col gap-3 lg:col-start-1" style={{ "--i": 2 } as React.CSSProperties}>
-              <ButtonLink href="/welcome" size="lg" full>
-                Get started
-              </ButtonLink>
-              <p className="text-center text-footnote text-ink-3">
-                No email needed. Your gardens live in this browser until you save a recovery code.
-              </p>
-              <Link href="/signin" className="text-center text-footnote font-semibold text-tint">
-                Been here before? Sign in
-              </Link>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-3 lg:col-start-1">
-              <ButtonLink href="/demo" size="lg" full>
-                Explore the demo garden
-              </ButtonLink>
-              <Card className="p-4">
-                <p className="text-callout font-semibold">Demo mode</p>
-                <p className="mt-1 text-footnote text-ink-2">
-                  No backend is configured, so this copy runs as a read-only sample. Add Supabase keys to{" "}
-                  <code>.env.local</code> to play for real. The demo explains how.
-                </p>
-              </Card>
-            </div>
-          )}
         </div>
       </div>
     </PlainShell>
