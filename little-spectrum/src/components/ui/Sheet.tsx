@@ -21,12 +21,20 @@ export function Sheet({ open, onClose, title, description, children, footer, ton
   const titleId = useId();
   const descriptionId = useId();
   const dragStartY = useRef<number | null>(null);
+  const lastSample = useRef<{ y: number; t: number } | null>(null);
+  const velocityRef = useRef(0);
+  const exitTimer = useRef<number | null>(null);
   const [dragY, setDragY] = useState(0);
+  const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) {
+      if (exitTimer.current !== null) {
+        window.clearTimeout(exitTimer.current);
+        exitTimer.current = null;
+      }
       dialog.showModal();
       document.body.style.overflow = "hidden";
     } else if (!open && dialog.open) {
@@ -34,27 +42,56 @@ export function Sheet({ open, onClose, title, description, children, footer, ton
     }
     return () => {
       document.body.style.overflow = "";
+      if (exitTimer.current !== null) {
+        window.clearTimeout(exitTimer.current);
+        exitTimer.current = null;
+      }
     };
   }, [open]);
 
   function startSwipe(event: ReactPointerEvent<HTMLDivElement>) {
-    if (!dismissible) return;
+    if (!dismissible || exiting) return;
     dragStartY.current = event.clientY;
+    lastSample.current = { y: event.clientY, t: event.timeStamp };
+    velocityRef.current = 0;
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
   function moveSwipe(event: ReactPointerEvent<HTMLDivElement>) {
     if (dragStartY.current === null) return;
+    const prev = lastSample.current;
+    if (prev) {
+      const dt = event.timeStamp - prev.t;
+      if (dt > 0) velocityRef.current = (event.clientY - prev.y) / dt;
+    }
+    lastSample.current = { y: event.clientY, t: event.timeStamp };
     const delta = event.clientY - dragStartY.current;
     setDragY(delta > 0 ? delta : delta * 0.15);
   }
 
   function endSwipe() {
     if (dragStartY.current === null) return;
-    const shouldClose = dragY > 88;
+    const shouldClose = dragY > 88 || (dragY > 24 && velocityRef.current > 0.5);
     dragStartY.current = null;
+    lastSample.current = null;
+    velocityRef.current = 0;
+    if (shouldClose && dismissible) {
+      const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        setDragY(0);
+        onClose();
+        return;
+      }
+      setExiting(true);
+      exitTimer.current = window.setTimeout(() => {
+        exitTimer.current = null;
+        setExiting(false);
+        setDragY(0);
+        onClose();
+      }, 180);
+      return;
+    }
     setDragY(0);
-    if (shouldClose && dismissible) onClose();
   }
 
   return (
@@ -90,18 +127,27 @@ export function Sheet({ open, onClose, title, description, children, footer, ton
       }}
       onClose={() => {
         document.body.style.overflow = "";
+        setExiting(false);
         setDragY(0);
         if (open) onClose();
       }}
       onClick={(event) => {
         if (dismissible && event.target === event.currentTarget) onClose();
       }}
-      style={dragY !== 0 ? { transform: `translateY(${dragY}px)` } : undefined}
+      style={
+        exiting
+          ? { transform: "translateY(100%)", opacity: 0 }
+          : dragY !== 0
+            ? { transform: `translateY(${dragY}px)` }
+            : undefined
+      }
       className={cn(
         "fixed inset-x-2 top-auto bottom-2 m-0 w-auto max-w-none max-h-[92dvh] overflow-hidden",
         "glass-strong rounded-sheet text-ink outline-none",
         "sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-[min(30rem,calc(100%-2rem))] sm:-translate-x-1/2 sm:-translate-y-1/2",
-        dragY === 0 && "transition-transform duration-300 ease-[var(--ease-spring)]",
+        exiting
+          ? "transition-[transform,opacity] duration-200 ease-[var(--ease-out-soft)]"
+          : dragY === 0 && "transition-transform duration-300 ease-[var(--ease-spring)]",
         "open:anim-sheet",
       )}
     >
