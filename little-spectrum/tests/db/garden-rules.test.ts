@@ -58,15 +58,15 @@ describe("creator only garden functions", () => {
 });
 
 describe("starting a session", () => {
-  async function create(gardenId: string, user: TestUser, participants: string[]) {
+  async function create(gardenId: string, user: TestUser, participants: string[], game = "hue-knew") {
     return service().rpc("create_session", {
       p_user: user.id,
       p_garden: gardenId,
-      p_game: "hue-knew",
+      p_game: game,
       p_participants: participants,
       p_prompt: { id: "cozy-chaotic", left: "Cozy", right: "Chaotic" },
       p_secret: { target: 42 },
-      p_clue_giver: user.id,
+      p_clue_giver: game === "true-colors" ? null : user.id,
       p_predictions: {},
     });
   }
@@ -76,15 +76,16 @@ describe("starting a session", () => {
     const [bo, cy] = others;
     const outsider = await anonymousUser("Dee");
 
-    const cases: Array<[string, TestUser, string[], string]> = [
+    const cases: Array<[string, TestUser, string[], string, string?]> = [
       ["someone outside the garden starts it", outsider, [outsider.id, ada.id], "not_member"],
-      ["only one player", ada, [ada.id], "too_few_participants"],
+      ["no players", ada, [], "too_few_participants"],
+      ["only one player in true-colors", ada, [ada.id], "too_few_participants", "true-colors"],
       ["the starter is not playing", ada, [bo.id, cy.id], "creator_not_participant"],
       ["a player is not a member", ada, [ada.id, outsider.id], "participants_not_members"],
       ["a player is listed twice", ada, [ada.id, ada.id], "participants_not_members"],
     ];
-    for (const [, user, participants, message] of cases) {
-      expect((await create(gardenId, user, participants)).error?.message).toContain(message);
+    for (const [, user, participants, message, game] of cases) {
+      expect((await create(gardenId, user, participants, game)).error?.message).toContain(message);
     }
     const { count } = await service()
       .from("sessions")
@@ -92,6 +93,7 @@ describe("starting a session", () => {
       .eq("garden_id", gardenId);
     expect(count).toBe(0);
 
+    expect((await create(gardenId, ada, [ada.id])).error).toBeNull();
     expect((await create(gardenId, ada, [ada.id, bo.id])).error).toBeNull();
   });
 });
