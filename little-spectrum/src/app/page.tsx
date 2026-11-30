@@ -56,7 +56,7 @@ export default async function LandingPage() {
               <li key={title}>
                 <Card className="flex items-center gap-3 p-4">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-amber-soft text-amber-ink">
-                    <Icon className="size-5" aria-hidden />
+                    <Icon className="size-5" strokeWidth={1.6} aria-hidden />
                   </span>
                   <span>
                     <span className="block text-body font-semibold">{title}</span>

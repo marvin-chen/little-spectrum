@@ -226,16 +226,15 @@ export default async function Image({ params }: { params: Promise<{ token: strin
             ) : null}
           </div>
           <div style={{ display: "flex", alignItems: "center", fontSize: 26, fontWeight: 700, color: INK_2 }}>
-            <div
-              style={{
-                display: "flex",
-                width: 28,
-                height: 28,
-                borderRadius: 14,
-                marginRight: 12,
-                background: `linear-gradient(135deg, ${COLOR_HEX.coral} 0%, ${COLOR_HEX.amber} 25%, ${COLOR_HEX.green} 50%, ${COLOR_HEX.blue} 75%, ${COLOR_HEX.violet} 100%)`,
-              }}
-            />
+            <svg viewBox="0 0 40 40" width={30} height={30} style={{ marginRight: 12 }}>
+              <circle cx="20" cy="11.5" r="7.5" fill={COLOR_HEX.coral} opacity="0.92" />
+              <circle cx="27.4" cy="15.8" r="7.5" fill={COLOR_HEX.amber} opacity="0.92" />
+              <circle cx="27.4" cy="24.2" r="7.5" fill={COLOR_HEX.green} opacity="0.92" />
+              <circle cx="20" cy="28.5" r="7.5" fill={COLOR_HEX.blue} opacity="0.92" />
+              <circle cx="12.6" cy="24.2" r="7.5" fill={COLOR_HEX.violet} opacity="0.92" />
+              <circle cx="12.6" cy="15.8" r="7.5" fill={COLOR_HEX.rose} opacity="0.92" />
+              <circle cx="20" cy="20" r="5" fill="#ffffff" />
+            </svg>
             {spotsLeft === 0 ? "Full" : `${spotsLeft} ${spotsLeft === 1 ? "spot" : "spots"} left`} · huelet
           </div>
         </div>

@@ -34,7 +34,12 @@ export function ShareButton({ url, label = "Copy invite link", className, ...sty
     setTimeout(() => setState("idle"), 2200);
   }
 
-  const icon = state === "copied" ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />;
+  const icon =
+    state === "copied" ? (
+      <Check className="size-4" strokeWidth={1.8} aria-hidden />
+    ) : (
+      <Copy className="size-4" strokeWidth={1.6} aria-hidden />
+    );
 
   return (
     <>

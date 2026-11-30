@@ -84,7 +84,7 @@ export default async function HomePage({
             aria-label="Garden settings"
             className="pressable flex size-9 items-center justify-center rounded-capsule text-ink hover:bg-fill"
           >
-            <Settings className="size-[18px]" aria-hidden />
+            <Settings className="size-[18px]" strokeWidth={1.6} aria-hidden />
           </Link>
         </ToolbarGroup>
       </header>
@@ -198,7 +198,7 @@ export default async function HomePage({
       ) : !solo ? (
         <section className="anim-rise mb-7 flex items-center gap-4 rounded-group bg-surface p-5 shadow-card ring-1 ring-line">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-tile bg-amber-soft text-amber-ink">
-            <Sparkles className="size-6" aria-hidden />
+            <Sparkles className="size-6" strokeWidth={1.6} aria-hidden />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-headline font-semibold">
@@ -235,7 +235,7 @@ export default async function HomePage({
                 href={`/g/${gardenId}/memories`}
                 className="flex items-center gap-1 text-footnote font-semibold text-tint"
               >
-                Memories <ArrowRight className="size-3.5" aria-hidden />
+                Memories <ArrowRight className="size-3.5" strokeWidth={1.6} aria-hidden />
               </Link>
             }
           >

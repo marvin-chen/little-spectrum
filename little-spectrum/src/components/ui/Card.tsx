@@ -66,7 +66,7 @@ function RowInner({ icon, label, detail, trailing, chevron }: RowBaseProps & { c
         {detail ? <span className="block truncate text-footnote text-ink-3">{detail}</span> : null}
       </span>
       {trailing ? <span className="shrink-0 text-callout text-ink-3">{trailing}</span> : null}
-      {chevron ? <ChevronRight className="size-5 shrink-0 text-ink-3/70" aria-hidden /> : null}
+      {chevron ? <ChevronRight className="size-5 shrink-0 text-ink-3/70" strokeWidth={1.6} aria-hidden /> : null}
     </>
   );
 }

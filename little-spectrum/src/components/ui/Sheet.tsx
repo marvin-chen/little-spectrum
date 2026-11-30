@@ -135,7 +135,7 @@ export function Sheet({ open, onClose, title, description, children, footer, ton
                 onClick={onClose}
                 variant="plain"
                 className="-mt-1 -mr-1 bg-fill text-ink-2 hover:bg-fill-2"
-                icon={<X className="size-5" aria-hidden />}
+                icon={<X className="size-5" strokeWidth={1.6} aria-hidden />}
               />
             ) : null}
           </div>
