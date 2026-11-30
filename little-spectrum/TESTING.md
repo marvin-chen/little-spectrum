@@ -36,6 +36,9 @@ The account journey reads the sign-in email from the local Mailpit inbox at `htt
 
 - `check` workflow: every push and pull request, about two minutes. Runs `pnpm check`.
 - `check-full` workflow: pull requests, pushes to `main`, manual runs from the Actions tab, and a weekly scheduled run on Mondays to catch drift in dependencies and Supabase images. Starts a local Supabase on the runner with the Supabase CLI, writes `.env.local` from it, runs `pnpm check:full`, uploads Playwright traces and screenshots on failure, and stops the stack.
+ On pull requests it runs only the journeys tagged `@critical` (`E2E_GREP=@critical`), about 30 seconds of browser time instead of about two minutes.
+ Pushes to `main`, manual runs, and the weekly run cover every journey.
+ Unit and database tests always run in full.
 
 Superseded runs for the same commit are cancelled, and a pull request plus its push to `main` share one concurrency key so the same commit is not verified twice.
 No production credentials are needed, and nothing deploys.
@@ -89,6 +92,7 @@ Every feature lands with its checks, in the same change, so the pipeline keeps d
 1. Pure logic (scoring, parsing, formatting) gets a unit test in `src/**/*.test.ts`. It runs in `pnpm check` on every push.
 2. Anything that touches tables, policies, or the SECURITY DEFINER functions gets a database test in `tests/db`, written with ordinary user credentials where visibility matters.
 3. Each new screen or flow gets one browser journey in `tests/e2e`, and the smoke spec gets a line if it adds primary navigation.
+   Tag it `{ tag: "@critical" }` only when a failure would stop someone from playing, keeping their gardens, or joining, so the pull request check stays short.
 4. Add the new row to the "What protects what" table above, and a capture to `tests/e2e/screenshots.spec.ts` if the journeys do not already photograph it.
 5. Run `pnpm check:full` once locally before pushing, then let the `check-full` workflow confirm it on a clean runner.
 

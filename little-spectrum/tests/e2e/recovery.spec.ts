@@ -20,7 +20,7 @@ async function restoreWith(page: Page, gardenId: string, code: string) {
   await page.getByRole("button", { name: "Restore my gardens" }).click();
 }
 
-test("a guest restores the garden on a new device with a recovery code", async ({ browser }) => {
+test("a guest restores the garden on a new device with a recovery code", { tag: "@critical" }, async ({ browser }) => {
   const ada = await newPlayer(browser, "Ada");
   await createProfile(ada.page, "Ada");
   const gardenId = await createGarden(ada.page, "Recovery garden", "two");
@@ -43,7 +43,7 @@ test("a guest restores the garden on a new device with a recovery code", async (
   await shot(phone.page, "recovery-restored-settings");
 });
 
-test("making a new recovery code stops the old one from working", async ({ browser }) => {
+test("making a new recovery code stops the old one from working", { tag: "@critical" }, async ({ browser }) => {
   const ada = await newPlayer(browser, "Ada");
   await createProfile(ada.page, "Ada");
   const gardenId = await createGarden(ada.page, "Rotated garden", "two");

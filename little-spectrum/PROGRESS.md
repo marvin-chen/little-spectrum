@@ -1,5 +1,14 @@
 # Progress
 
+## November 28 critical journeys on pull requests
+
+- Tagged 9 browser journeys `@critical`, which run as 11 tests across the phone and desktop projects.
+ They cover core play and invites, recovery restore and rotation, keeping an account, the sign-in redirect check, and settings confirmations.
+ Pull requests run only those, through `E2E_GREP=@critical` set in the `check-full` workflow.
+ Pushes to `main` and the weekly run keep the full suite.
+- Measured locally: the critical browser step takes 29 seconds, against about 2 minutes for all 56 journeys.
+ Unit and database tests still run in full on every PR.
+
 ## November 28 recovery copy pass (PR 2)
 
 - Rewrote the landing, welcome, Settings, and sign-in copy around "your gardens" and the two ways back in: a recovery code or a kept email.

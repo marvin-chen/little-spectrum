@@ -8,22 +8,26 @@ test("fields expose help text as an accessible description", async ({ page }) =>
   );
 });
 
-test("settings confirmations cancel safely, return focus, and perform the selected action", async ({ page }) => {
-  await createProfile(page, "UI reviewer");
-  const gardenId = await createGarden(page, "UI garden", "two");
-  await page.goto(`/g/${gardenId}/settings`);
-  const opener = page.getByRole("button", { name: "Pause invites", exact: true });
-  await opener.click();
-  const dialog = page.getByRole("dialog", { name: "Pause invites?" });
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
-  await expect(opener).toBeFocused();
-  await opener.click();
-  await dialog.getByRole("button", { name: "Pause invites", exact: true }).click();
-  await expect(dialog).not.toBeVisible();
-  await expect(page.getByText(/Invites are paused/)).toBeVisible();
-});
+test(
+  "settings confirmations cancel safely, return focus, and perform the selected action",
+  { tag: "@critical" },
+  async ({ page }) => {
+    await createProfile(page, "UI reviewer");
+    const gardenId = await createGarden(page, "UI garden", "two");
+    await page.goto(`/g/${gardenId}/settings`);
+    const opener = page.getByRole("button", { name: "Pause invites", exact: true });
+    await opener.click();
+    const dialog = page.getByRole("dialog", { name: "Pause invites?" });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toBeVisible();
+    await expect(opener).toBeFocused();
+    await opener.click();
+    await dialog.getByRole("button", { name: "Pause invites", exact: true }).click();
+    await expect(dialog).not.toBeVisible();
+    await expect(page.getByText(/Invites are paused/)).toBeVisible();
+  },
+);
 
 for (const appearance of ["light", "dark"] as const) {
   test(`component examples work in ${appearance} appearance with reduced motion`, async ({ page }) => {

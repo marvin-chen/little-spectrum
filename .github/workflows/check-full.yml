@@ -54,6 +54,9 @@ jobs:
           } > .env.local
           rm status.env
       - run: pnpm check:full
+        env:
+          # Pull requests run the critical journeys. Pushes to main and the weekly run cover everything.
+          E2E_GREP: ${{ github.event_name == 'pull_request' && '@critical' || '' }}
       - name: Upload failure artifacts
         if: failure()
         uses: actions/upload-artifact@v7
