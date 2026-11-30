@@ -1,5 +1,11 @@
 # Progress
 
+## November 29 shared recovery code sheet (PR 3, part 1)
+
+- Moved the "Your recovery code" sheet out of the Settings account section into `RecoveryCodeSheet`, so Home can open the same sheet in the next change.
+ Behavior and wording are unchanged.
+- No new test, because the two recovery journeys already create, rotate, and restore through this sheet, and both passed unchanged.
+
 ## November 28 critical journeys on pull requests
 
 - Tagged 9 browser journeys `@critical`, which run as 11 tests across the phone and desktop projects.
