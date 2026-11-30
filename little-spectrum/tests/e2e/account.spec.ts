@@ -76,6 +76,8 @@ test(
     await phone.page.goto(link);
     await phone.page.waitForURL(`**/g/${gardenId}`);
     await expect(phone.page.getByRole("heading", { name: "Kept garden" })).toBeVisible();
+    // A kept account never sees the recovery code prompt, even as the garden's creator.
+    await expect(phone.page.getByRole("region", { name: "Save a recovery code for this garden" })).toHaveCount(0);
 
     // Unknown emails get a clear message instead of a silent no-op.
     const stranger = await newPlayer(browser, "Stranger");

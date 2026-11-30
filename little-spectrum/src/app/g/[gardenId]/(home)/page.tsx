@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { ArrowRight, Play, Settings, Sparkles } from "lucide-react";
@@ -16,12 +17,15 @@ import { cn } from "@/lib/cn";
 import { COLOR_CLASSES } from "@/lib/colors";
 import { getGardenContext, listGardens } from "@/lib/data/gardens";
 import { getGrowthSummary } from "@/lib/data/growth";
+import { hasRecoveryCode } from "@/lib/data/recovery";
 import { listSessionCards } from "@/lib/data/sessions";
 import { GAMES } from "@/lib/games";
+import { NUDGE_SNOOZE_COOKIE, recoveryNudgeVariant } from "@/lib/recoveryNudge";
 import { getSiteUrl } from "@/lib/supabase/env";
 import { hourIn, skyFor, themeFor } from "@/lib/themes";
 import { GardenSwitcher } from "../GardenSwitcher";
 import { WeeklyProgress } from "../WeeklyProgress";
+import { RecoveryNudge } from "./RecoveryNudge";
 
 export const metadata = { title: "Home" };
 
@@ -59,6 +63,13 @@ export default async function HomePage({
   const sky = skyFor(theme, hour);
   const hero = yourTurn[0];
   const moreTurns = yourTurn.slice(1);
+  const variant = recoveryNudgeVariant({
+    isGuest: user.isAnonymous,
+    snoozed: (await cookies()).has(NUDGE_SNOOZE_COOKIE),
+    isCreator: garden.role === "creator",
+    hasReveal: recent.length > 0,
+  });
+  const hasCode = variant ? await hasRecoveryCode(user.id) : false;
 
   return (
     <>
@@ -231,6 +242,8 @@ export default async function HomePage({
           </Group>
         </section>
       ) : null}
+
+      {variant ? <RecoveryNudge gardenId={gardenId} variant={variant} hasCode={hasCode} /> : null}
 
       {recent.length > 0 ? (
         <section className="mb-7">
