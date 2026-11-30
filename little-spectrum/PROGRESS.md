@@ -1,5 +1,25 @@
 # Progress
 
+## November 29 reveal card renderer (PR 4)
+
+- Wrote the sharing rule in `DESIGN.md`.
+ Sharing starts only from a person's own action, a card is text only, and it is drawn in the browser, never posted or uploaded.
+ A card never carries names, anything a person typed, photos, or an invite link, and its link points at the landing page with `ref=share`.
+- Added `src/lib/shareCard.ts`, which builds the card content and draws it on a canvas.
+ The content builder copies only the shared score, so a clue, a name, or a user id cannot reach a card.
+ Nothing uses it yet, the Share action in PR 5 is the first caller.
+- Unit tests feed a result that includes a clue and user ids and check none of them appear.
+ They also check the landing link, the text drawn, the wrapping, and that no image is ever drawn.
+- Rendered the card in the browser with the real fonts and checked alignment at full size (`screenshots/share-card/`).
+- Open question still on the roadmap: the card shows no clue or names, which is the safest reading of "text only".
+ Adding the clue later means changing the rule first.
+- Roadmap tracker, updated at this checkpoint:
+  - PR 2, honest copy: merged (#17).
+  - PR 3, Home nudge: in review, split into the shared sheet (#20) and the prompt (#21).
+  - PR 4, reveal card renderer: in review.
+  - PR 5, Share action: not started.
+  - Off roadmap: critical-only browser journeys merged (#18), a check that requires a test on code PRs in review (#19).
+
 ## November 28 critical journeys on pull requests
 
 - Tagged 9 browser journeys `@critical`, which run as 11 tests across the phone and desktop projects.
