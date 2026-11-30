@@ -124,7 +124,7 @@ export function ComponentExamples() {
             }
           }}
         >
-          <Field label="Garden name" hint="Up to 40 characters." error={error}>
+          <Field label="New garden name" hint="Up to 40 characters." error={error}>
             <TextInput
               value={name}
               maxLength={40}

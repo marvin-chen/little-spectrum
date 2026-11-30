@@ -36,7 +36,7 @@ for (const appearance of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: appearance, reducedMotion: "reduce" });
     await page.goto("/styleguide");
     await page.getByRole("button", { name: "Save garden name", exact: true }).click();
-    const name = page.getByRole("textbox", { name: "Garden name", exact: true });
+    const name = page.getByRole("textbox", { name: "New garden name", exact: true });
     await expect(name).toHaveAttribute("aria-invalid", "true");
     await expect(name).toHaveAccessibleDescription("Up to 40 characters. Enter a garden name.");
     await name.fill("A garden with a longer name");
