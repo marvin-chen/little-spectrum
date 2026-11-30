@@ -9,6 +9,7 @@ export type GameDefinition = {
   color: ColorKey;
   colorLabel: string;
   kind: "clue" | "simultaneous";
+  soloReady: boolean;
   blurb: string;
   howTo: string[];
 };
@@ -30,6 +31,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
     color: "coral",
     colorLabel: "Coral",
     kind: "clue",
+    soloReady: true,
     blurb: "One of you gets a secret spot on a scale and drops a clue. Everyone else guesses where it lands.",
     howTo: [
       "The clue giver sees a secret target on a scale between two opposites.",
@@ -45,6 +47,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
     color: "rose",
     colorLabel: "Rose",
     kind: "simultaneous",
+    soloReady: false,
     blurb: "Answer a quick question for yourself, then predict what a friend picked.",
     howTo: [
       "Everyone gets the same four-option question.",
@@ -60,6 +63,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
     color: "violet",
     colorLabel: "Violet",
     kind: "clue",
+    soloReady: true,
     blurb: "A secret square on a color grid, a clue of three words or fewer, and a hunt for the exact shade.",
     howTo: [
       "The clue giver gets a secret square on the color grid.",
@@ -75,6 +79,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
     color: "blue",
     colorLabel: "Blue",
     kind: "simultaneous",
+    soloReady: true,
     blurb: "Same category, one answer each. Try to say the exact same thing without talking.",
     howTo: [
       "Everyone sees the same category.",
@@ -90,6 +95,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
     color: "amber",
     colorLabel: "Amber",
     kind: "simultaneous",
+    soloReady: true,
     blurb: "Rank five things from best to least best, then see how your tastes line up.",
     howTo: [
       "Everyone gets the same five items.",
@@ -105,6 +111,7 @@ export const GAMES: Record<GameKey, GameDefinition> = {
     color: "green",
     colorLabel: "Green",
     kind: "simultaneous",
+    soloReady: true,
     blurb: "One photo prompt for everyone. Snap something from your day and swap views.",
     howTo: [
       "Everyone gets the same photo prompt.",

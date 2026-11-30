@@ -1,10 +1,12 @@
 # Progress
 
-## November 29 shared recovery code sheet (PR 3, part 1)
+## November 29 tests required on feature pull requests
 
-- Moved the "Your recovery code" sheet out of the Settings account section into `RecoveryCodeSheet`, so Home can open the same sheet in the next change.
- Behavior and wording are unchanged.
-- No new test, because the two recovery journeys already create, rotate, and restore through this sheet, and both passed unchanged.
+- Added a `require-tests` workflow that fails a pull request when it changes application code or a migration and adds or changes no test.
+ A test means a unit test, a database test, or a browser journey. Test helpers do not count.
+ The `no-tests-needed` label skips the check for changes that cannot affect behavior.
+- The decision is a small function with seven unit tests, and vitest now also picks up `scripts/**/*.test.mjs`.
+- To make it block merging, add "Tests added" as a required check in the branch protection settings.
 
 ## November 28 critical journeys on pull requests
 

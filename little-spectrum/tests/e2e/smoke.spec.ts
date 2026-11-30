@@ -42,7 +42,7 @@ test(
     await expect(page.getByRole("dialog")).toBeVisible();
     // The dialog traps focus and closes with Escape.
     await expect(
-      page.getByRole("dialog").getByRole("button", { name: /Invite a friend first|Start with/ }),
+      page.getByRole("dialog").getByRole("button", { name: /Invite a friend|Start with|Start turn 1/ }),
     ).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();

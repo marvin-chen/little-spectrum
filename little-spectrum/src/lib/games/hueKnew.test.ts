@@ -103,4 +103,17 @@ describe("hueKnew engine", () => {
     expect(hueKnew.turnStatus(withClue, "c")).toEqual({ needsYou: true, line: "Your clue is ready." });
     expect(hueKnew.turnStatus(withClue, "b")).toEqual({ needsYou: false, line: "Waiting for Cy's guess." });
   });
+
+  it("never auto-reveals a solo Turn 1 session before a friend joins", () => {
+    const solo = state({
+      participants: [{ userId: "a", name: "Ada", avatar: "sun:amber", predictsUserId: null }],
+      submissions: [{ userId: "a", round: 1, kind: "clue", payload: { clue: "blanket" }, createdAt: "" }],
+    });
+    expect(hueKnew.isRoundComplete(solo)).toBe(false);
+    expect(hueKnew.earlyRevealCheck(solo).ok).toBe(false);
+    expect(hueKnew.turnStatus(solo, "a")).toEqual({
+      needsYou: false,
+      line: "Your clue is locked in. Invite a friend to guess.",
+    });
+  });
 });
