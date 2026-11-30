@@ -30,7 +30,15 @@
   - PR 3, Home nudge: in review, split into the shared sheet (#20) and the prompt (#21).
   - PR 4, reveal card renderer: in review.
   - PR 5, Share action: not started.
-  - Off roadmap: critical-only browser journeys merged (#18), a check that requires a test on code PRs in review (#19).
+  - Off roadmap: critical-only browser journeys merged (#18), a check that requires a test on code PRs merged (#19).
+
+## November 29 tests required on feature pull requests
+
+- Added a `require-tests` workflow that fails a pull request when it changes application code or a migration and adds or changes no test.
+ A test means a unit test, a database test, or a browser journey. Test helpers do not count.
+ The `no-tests-needed` label skips the check for changes that cannot affect behavior.
+- The decision is a small function with seven unit tests, and vitest now also picks up `scripts/**/*.test.mjs`.
+- To make it block merging, add "Tests added" as a required check in the branch protection settings.
 
 ## November 28 critical journeys on pull requests
 

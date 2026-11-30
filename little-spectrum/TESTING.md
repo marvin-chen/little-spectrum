@@ -39,6 +39,9 @@ The account journey reads the sign-in email from the local Mailpit inbox at `htt
  On pull requests it runs only the journeys tagged `@critical` (`E2E_GREP=@critical`), about 30 seconds of browser time instead of about two minutes.
  Pushes to `main`, manual runs, and the weekly run cover every journey.
  Unit and database tests always run in full.
+- `require-tests` workflow: pull requests only, a few seconds. Fails when the change touches `src/**/*.ts`, `src/**/*.tsx`, or `supabase/migrations` and adds or changes no test in `src/**/*.test.ts`, `tests/db`, or `tests/e2e`.
+ Add the `no-tests-needed` label for a change that cannot affect behavior, such as a rename or a copy edit.
+ Run it locally with `node scripts/require-tests.mjs origin/main`.
 
 Superseded runs for the same commit are cancelled, and a pull request plus its push to `main` share one concurrency key so the same commit is not verified twice.
 No production credentials are needed, and nothing deploys.
