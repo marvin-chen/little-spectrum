@@ -312,6 +312,20 @@
     animation: grow-in 380ms var(--ease-spring) both;
     animation-delay: calc(var(--i, 0) * 60ms);
   }
+  /* Landing-hero storytelling exception: deliberate botanical sprout cadence. */
+  .anim-grow-story {
+    transform-origin: 50% 100%;
+    animation: grow-in-story 560ms var(--ease-spring) both;
+    animation-delay: calc(220ms + var(--i, 0) * 200ms);
+  }
+  .anim-drift-down {
+    animation: drift-down var(--dur, 9s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  .anim-drift-up {
+    animation: drift-up var(--dur, 8s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
   .anim-count {
     animation: fade-in 260ms var(--ease-out-soft) both;
   }
@@ -375,6 +389,48 @@
     opacity: 1;
   }
 }
+@keyframes grow-in-story {
+  from {
+    transform: translateY(8px) scale(0.55);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes drift-down {
+  0% {
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--dx, 18px), 180px, 0) rotate(var(--rot, 120deg));
+    opacity: 0;
+  }
+}
+@keyframes drift-up {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--dx, 10px), -70px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
 @keyframes mask-circle {
   from {
     clip-path: circle(0% at 50% 50%);
@@ -416,6 +472,10 @@ dialog::backdrop {
   }
   .pressable:active:not(:disabled) {
     transform: none;
+  }
+  .anim-drift-down,
+  .anim-drift-up {
+    display: none;
   }
   .sway,
   .anim-mask-circle {

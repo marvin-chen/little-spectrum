@@ -48,7 +48,7 @@ type Props = {
   selectable?: boolean;
   onSelect?: (id: string) => void;
   selectedId?: string | null;
-  animate?: boolean;
+  animate?: boolean | "story";
   hour?: number;
 };
 
@@ -145,9 +145,10 @@ export function GardenScene({
         const y = slot.baseline - height * (112 / 120);
         const Item = def.Component;
         const selected = selectedId === item.id;
+        const growClass = animate === "story" ? "anim-grow-story" : animate ? "anim-grow" : undefined;
         const content = (
           <g
-            className={animate ? "anim-grow" : undefined}
+            className={growClass}
             style={
               animate
                 ? ({ "--i": index, transformOrigin: `${slot.x}px ${slot.baseline}px` } as React.CSSProperties)

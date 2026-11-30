@@ -2,8 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Flower2, Images, Sparkles } from "lucide-react";
-import { GardenScene } from "@/components/garden/GardenScene";
-import { GameMotif } from "@/components/games/motifs/GameMotif";
+import { LandingGardenPreview } from "@/components/garden/LandingGardenPreview";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PlainShell } from "@/components/shell/AppShell";
@@ -11,7 +10,6 @@ import { Wordmark } from "@/components/shell/Brand";
 import { getCurrentUser } from "@/lib/auth";
 import { listGardens } from "@/lib/data/gardens";
 import { DEMO_GARDEN, DEMO_GROWTH } from "@/lib/demo";
-import { GAME_KEYS } from "@/lib/games";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 export const dynamic = "force-dynamic";
@@ -48,22 +46,7 @@ export default async function LandingPage() {
               together.
             </p>
           </div>
-          <div
-            data-testid="landing-garden"
-            className="anim-mask-circle overflow-hidden rounded-group bg-surface shadow-card ring-1 ring-line lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center"
-          >
-            <GardenScene
-              theme={DEMO_GARDEN.theme}
-              items={DEMO_GROWTH.rewards}
-              compact
-              className="block h-44 w-full sm:aspect-[2/1] sm:h-auto"
-            />
-            <div className="flex items-center justify-between gap-2 border-t border-line px-3.5 py-3">
-              {GAME_KEYS.map((game) => (
-                <GameMotif key={game} game={game} size={42} className="shrink-0" />
-              ))}
-            </div>
-          </div>
+          <LandingGardenPreview theme={DEMO_GARDEN.theme} items={DEMO_GROWTH.rewards} />
           <ul className="anim-rise grid gap-2 lg:col-start-1" style={{ "--i": 2 } as React.CSSProperties}>
             {[
               { Icon: Sparkles, title: "Six short games", body: "Play on your own time. Reveal together." },

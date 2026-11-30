@@ -10,6 +10,7 @@ import { Feedback } from "./Feedback";
 import { SegmentedControl } from "./SegmentedControl";
 import { ShareButton } from "./ShareButton";
 import { Toaster } from "./Toaster";
+import { seasonForMonth } from "../garden/LandingGardenPreview";
 
 describe("shared control semantics", () => {
   it("renders the iOS glass Toaster container", () => {
@@ -80,6 +81,13 @@ describe("shared control semantics", () => {
   it("announces errors urgently and ordinary updates politely", () => {
     expect(render(h(Feedback, { tone: "error", children: "Try again" }))).toContain('role="alert"');
     expect(render(h(Feedback, { tone: "success", children: "Saved" }))).toContain('role="status"');
+  });
+  it("maps calendar months to seasons for the landing garden preview", () => {
+    expect(seasonForMonth(0)).toBe("winter");
+    expect(seasonForMonth(3)).toBe("spring");
+    expect(seasonForMonth(6)).toBe("summer");
+    expect(seasonForMonth(10)).toBe("autumn");
+    expect(seasonForMonth(11)).toBe("winter");
   });
 });
 
