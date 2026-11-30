@@ -11,6 +11,7 @@ import type { SessionView } from "@/lib/games/sessionView";
 import { joinNames } from "@/lib/games/engine";
 import { MAX_CLUE_LENGTH, type HueKnewView } from "@/lib/games/hueKnew";
 import { HueKnewReveal } from "./HueKnewReveal";
+import { ShareRevealButton } from "./ShareRevealButton";
 import { SpectrumScale } from "./SpectrumScale";
 
 type Props = { gardenId: string; session: SessionView; game: HueKnewView; userId: string };
@@ -35,6 +36,7 @@ export function HueKnewPlay({ gardenId, session, game, userId }: Props) {
           }
           primary={suggestedIsMe}
         />
+        <ShareRevealButton shared={result.shared} left={game.left} right={game.right} />
       </div>
     );
   }
