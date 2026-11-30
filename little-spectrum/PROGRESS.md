@@ -1,5 +1,13 @@
 # Progress
 
+## November 29 tests required on feature pull requests
+
+- Added a `require-tests` workflow that fails a pull request when it changes application code or a migration and adds or changes no test.
+ A test means a unit test, a database test, or a browser journey. Test helpers do not count.
+ The `no-tests-needed` label skips the check for changes that cannot affect behavior.
+- The decision is a small function with seven unit tests, and vitest now also picks up `scripts/**/*.test.mjs`.
+- To make it block merging, add "Tests added" as a required check in the branch protection settings.
+
 ## November 28 critical journeys on pull requests
 
 - Tagged 9 browser journeys `@critical`, which run as 11 tests across the phone and desktop projects.
