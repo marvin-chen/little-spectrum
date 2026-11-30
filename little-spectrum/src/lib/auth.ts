@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { raiseIfUnavailable } from "./backend";
 import { createServiceClient, createUserClient } from "./supabase/server";
 import { isSupabaseConfigured } from "./supabase/env";
+import { isGuestEmail } from "./recoveryCode";
 
 export type CurrentUser = {
   id: string;
@@ -29,12 +30,14 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   raiseIfUnavailable(profileError);
   if (!profile) return null;
   const claims = data?.claims as { email?: string; is_anonymous?: boolean } | undefined;
+  // A recovery code gives a guest a placeholder email, which must not count as a kept account.
+  const guest = claims?.is_anonymous !== false || isGuestEmail(claims?.email);
   return {
     id: profile.id,
     displayName: profile.display_name,
     avatar: profile.avatar,
-    email: claims?.email ? claims.email : null,
-    isAnonymous: claims?.is_anonymous !== false,
+    email: claims?.email && !isGuestEmail(claims.email) ? claims.email : null,
+    isAnonymous: guest,
   };
 });
 

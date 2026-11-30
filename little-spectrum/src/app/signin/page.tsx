@@ -5,6 +5,7 @@ import { Wordmark } from "@/components/shell/Brand";
 import { getCurrentUser } from "@/lib/auth";
 import { safeNextPath } from "@/lib/paths";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { RecoveryCodeForm } from "./RecoveryCodeForm";
 import { SignInForm } from "./SignInForm";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +38,15 @@ export default async function SignInPage({
             params.error === "link" ? "That link has expired or was already used. Request a new one." : undefined
           }
         />
+        <div className="flex flex-col gap-4 border-t border-line pt-6">
+          <div>
+            <p className="text-title-3 font-bold">Have a recovery code instead?</p>
+            <p className="mt-1 text-callout text-ink-2">
+              Enter it to open your gardens on this device. No email needed.
+            </p>
+          </div>
+          <RecoveryCodeForm next={next} />
+        </div>
         <p className="text-footnote text-ink-3">
           New here?{" "}
           <Link href="/welcome" className="font-semibold text-tint">

@@ -6,6 +6,7 @@ import { Group, Row, RowLink, SectionLabel } from "@/components/ui/Card";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { requireUser } from "@/lib/auth";
 import { getGardenContext, listGardens } from "@/lib/data/gardens";
+import { hasRecoveryCode } from "@/lib/data/recovery";
 import { getSiteUrl } from "@/lib/supabase/env";
 import { themeFor } from "@/lib/themes";
 import { AccountSection } from "./AccountSection";
@@ -141,6 +142,7 @@ export default async function SettingsPage({
           gardenId={gardenId}
           email={user.email}
           isAnonymous={user.isAnonymous}
+          hasRecoveryCode={await hasRecoveryCode(user.id)}
           justKept={query.kept === "1"}
         />
       </section>

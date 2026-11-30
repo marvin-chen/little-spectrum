@@ -1,5 +1,13 @@
 # Progress
 
+## November 28 recovery codes (PR 1)
+
+- Spike against the local stack: `admin.updateUserById` with a placeholder email (`<id>@guest.invalid`) keeps the same user, and `generateLink` followed by `verifyOtp` signs that user in without sending mail. A used token is rejected.
+- Finding: setting an email through the admin API flips `is_anonymous` to `false`. The app maps placeholder addresses back to guests in `getCurrentUser`, so they never show as kept accounts. Changing the auth flag directly in SQL was rejected as fragile.
+- Added `recovery_codes` (hash only, RLS on, no grants to `anon` or `authenticated`), code generation and normalization, a Settings "Save a recovery code" sheet with rotation, and a restore form on `/signin`. Restore uses a 20-per-IP per 15-minute throttle.
+- Checks: `pnpm check` (185 unit tests, format, typecheck, lint), `pnpm test:db` (38 tests, including two new recovery tests), recovery e2e on the phone viewport (2 journeys). Mutation check: making a new code leave the old one valid fails the rotation journey, then reverted.
+- Known gap: "Keep this account" by email still needs custom SMTP. Changing a placeholder to a real email (PR 8) must be retested once SMTP exists.
+
 ## November 28 email decision and roadmap reorder
 
 - Custom SMTP is not set up on the hosted project. Supabase's built-in sender only delivers to project team addresses and allows about two emails per hour, so it does not work for friends. The README said otherwise, and I corrected it.

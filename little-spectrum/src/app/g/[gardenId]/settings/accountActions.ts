@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { saveRecoveryCode } from "@/lib/data/recovery";
 import { throttle } from "@/lib/ratelimit";
 import { getSiteUrl } from "@/lib/supabase/env";
 import { createUserClient } from "@/lib/supabase/server";
@@ -40,6 +41,19 @@ export async function attachEmailAction(
   revalidatePath(`/g/${gardenId}/settings`);
   const confirmed = data.user?.email === email && !data.user?.new_email;
   return confirmed ? { done: email } : { pending: email };
+}
+
+export type RecoveryCodeState = { code?: string; error?: string };
+
+export async function createRecoveryCodeAction(gardenId: string): Promise<RecoveryCodeState> {
+  const user = await requireUser(`/g/${gardenId}/settings`);
+  if (!throttle(`recovery-code:${user.id}`, 10, 60 * 60 * 1000))
+    return { error: "Too many new codes. Try again later." };
+  try {
+    return { code: await saveRecoveryCode(user.id, Boolean(user.email)) };
+  } catch {
+    return { error: "Could not create a code. Please try again." };
+  }
 }
 
 export async function signOutAction(): Promise<void> {
