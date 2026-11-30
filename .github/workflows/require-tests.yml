@@ -1,0 +1,26 @@
+name: require-tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: require-tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: little-spectrum
+
+jobs:
+  tests-added:
+    name: Tests added
+    # Add the no-tests-needed label to skip this for changes that cannot affect behavior.
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-tests-needed') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: node scripts/require-tests.mjs origin/${{ github.base_ref }}
