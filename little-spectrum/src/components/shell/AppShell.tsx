@@ -48,13 +48,15 @@ export function AppShell({ base, children, sidebarExtra, action, wide }: AppShel
   );
 }
 
-export function PlainShell({ children, narrow }: { children: ReactNode; narrow?: boolean }) {
+export function PlainShell({ children, narrow, wide }: { children: ReactNode; narrow?: boolean; wide?: boolean }) {
   return (
     <main
       className={
-        narrow
-          ? "mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1rem,var(--safe-top))] pb-[max(1.5rem,var(--safe-bottom))]"
-          : "mx-auto flex min-h-dvh w-full max-w-[var(--content-max)] flex-col px-5 pt-[max(1rem,var(--safe-top))] pb-[max(1.5rem,var(--safe-bottom))]"
+        wide
+          ? "mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1rem,var(--safe-top))] pb-[max(1.5rem,var(--safe-bottom))] lg:max-w-5xl lg:px-8"
+          : narrow
+            ? "mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-[max(1rem,var(--safe-top))] pb-[max(1.5rem,var(--safe-bottom))]"
+            : "mx-auto flex min-h-dvh w-full max-w-[var(--content-max)] flex-col px-5 pt-[max(1rem,var(--safe-top))] pb-[max(1.5rem,var(--safe-bottom))]"
       }
     >
       {children}

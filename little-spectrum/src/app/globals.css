@@ -315,6 +315,11 @@
   .anim-count {
     animation: fade-in 260ms var(--ease-out-soft) both;
   }
+  /* Landing-only exception to the 300ms budget (DESIGN.md): the element stays still while a
+     circle uncovers it. `backwards` drops the clip when done so the card shadow is not cut. */
+  .anim-mask-circle {
+    animation: mask-circle 700ms var(--ease-out-soft) backwards;
+  }
   .sway {
     transform-origin: 50% 100%;
     animation: sway 5s ease-in-out infinite;
@@ -370,6 +375,15 @@
     opacity: 1;
   }
 }
+@keyframes mask-circle {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    /* 71% of the reference radius reaches the corners of any rectangle. */
+    clip-path: circle(71% at 50% 50%);
+  }
+}
 @keyframes sway {
   0%,
   100% {
@@ -403,7 +417,8 @@ dialog::backdrop {
   .pressable:active:not(:disabled) {
     transform: none;
   }
-  .sway {
+  .sway,
+  .anim-mask-circle {
     animation: none;
   }
 }
