@@ -62,7 +62,7 @@ export function ComponentExamples() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="rounded-group bg-surface p-5">
+      <div className="rounded-group bg-surface p-6">
         <h2 className="text-title-2 font-bold">Build with shared components</h2>
         <p className="mt-2 text-callout text-ink-2">
           These examples use the same controls as the app. Import by component module. Keep data access in the feature;

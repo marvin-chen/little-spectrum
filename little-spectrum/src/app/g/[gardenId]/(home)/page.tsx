@@ -109,7 +109,7 @@ export default async function HomePage({
       ) : null}
 
       {/* The garden, edge to edge, with the weekly indicator resting on the ground. */}
-      <section className="relative -mx-4 mb-7 md:mx-0">
+      <section className="relative -mx-4 mb-6 md:mx-0">
         <Link
           href={`/g/${gardenId}/garden`}
           aria-label="Open the garden"
@@ -133,7 +133,7 @@ export default async function HomePage({
       </section>
 
       {solo && inviteUrl ? (
-        <section className="anim-rise mb-7 rounded-group bg-surface p-5 shadow-card ring-1 ring-line">
+        <section className="anim-rise mb-6 rounded-group bg-surface p-6 shadow-card ring-1 ring-line">
           <p className="text-title-3 font-semibold">Invite a friend or play Turn 1 first</p>
           <p className="mt-1 mb-3 text-callout text-ink-2">
             Lock in a clue or answer now—your friend joins in ten seconds and lands straight on your round.
@@ -151,13 +151,13 @@ export default async function HomePage({
       ) : null}
 
       {hero ? (
-        <section className="mb-7">
+        <section className="mb-6">
           <SectionLabel>Up next</SectionLabel>
           <Link
             href={`/g/${gardenId}/play/${hero.id}`}
             transitionTypes={["nav-forward"]}
             className={cn(
-              "pressable anim-rise block overflow-hidden rounded-group p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-current/12",
+              "pressable anim-rise block overflow-hidden rounded-group p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-current/12",
               COLOR_CLASSES[GAMES[hero.game].color].soft,
               COLOR_CLASSES[GAMES[hero.game].color].ink,
             )}
@@ -201,7 +201,7 @@ export default async function HomePage({
           ) : null}
         </section>
       ) : !solo ? (
-        <section className="anim-rise mb-7 flex items-center gap-4 rounded-group bg-surface p-5 shadow-card ring-1 ring-line">
+        <section className="anim-rise mb-6 flex items-center gap-4 rounded-group bg-surface p-6 shadow-card ring-1 ring-line">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-tile bg-amber-soft text-amber-ink">
             <Sparkles className="size-6" strokeWidth={1.6} aria-hidden />
           </span>
@@ -222,7 +222,7 @@ export default async function HomePage({
       ) : null}
 
       {waiting.length > 0 ? (
-        <section className="mb-7">
+        <section className="mb-6">
           <SectionLabel>Waiting on friends</SectionLabel>
           <Group>
             {waiting.map((card, i) => (
@@ -233,7 +233,7 @@ export default async function HomePage({
       ) : null}
 
       {recent.length > 0 ? (
-        <section className="mb-7">
+        <section className="mb-6">
           <SectionLabel
             action={
               <Link

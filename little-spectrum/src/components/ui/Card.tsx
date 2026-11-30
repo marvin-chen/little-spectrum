@@ -72,7 +72,7 @@ function RowInner({ icon, label, detail, trailing, chevron }: RowBaseProps & { c
 }
 
 const rowClass =
-  "flex min-h-[52px] w-full items-center gap-3 px-4 py-2.5 text-left not-last:border-b not-last:border-line";
+  "flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-left not-last:border-b not-last:border-line";
 
 export function Row(props: RowBaseProps) {
   return (

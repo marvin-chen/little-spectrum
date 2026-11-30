@@ -18,7 +18,7 @@ import { formatRevealedDate } from "@/lib/week";
 export const metadata = { title: "Memories" };
 
 const CHIP =
-  "pressable flex h-9 shrink-0 items-center gap-1.5 rounded-capsule px-3.5 text-footnote font-semibold lowercase";
+  "pressable flex h-9 shrink-0 items-center gap-2 rounded-capsule px-4 text-footnote font-semibold lowercase";
 
 export default async function MemoriesPage({
   params,
@@ -45,7 +45,7 @@ export default async function MemoriesPage({
     <>
       <PageTitle title="Memories" subtitle="Every finished round you were part of." />
 
-      <nav aria-label="Filter by game" className="hide-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1">
+      <nav aria-label="Filter by game" className="hide-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1">
         <Link
           href={base}
           aria-current={filter === null ? "page" : undefined}

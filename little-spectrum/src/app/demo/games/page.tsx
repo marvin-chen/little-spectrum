@@ -22,7 +22,7 @@ export default async function DemoGamesPage({
   return (
     <>
       <PageTitle title="Games" subtitle="Six short games. Everyone plays on their own time and reveals together." />
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6">
         <nav aria-label="Filter by color" className="hide-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           <Link
             href="/demo/games"

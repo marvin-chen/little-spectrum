@@ -57,7 +57,7 @@ export default async function GardenPage({ params }: { params: Promise<{ gardenI
         hour={hour}
         canEditTheme={garden.role === "creator"}
       />
-      <section className={cn("mt-5 rounded-group bg-surface p-4 shadow-card ring-1 ring-line")}>
+      <section className={cn("mt-6 rounded-group bg-surface p-4 shadow-card ring-1 ring-line")}>
         <WeeklyProgress growth={growth} />
         <p className="mt-2 text-footnote text-ink-3">
           {contributors ? `${contributors} ` : ""}

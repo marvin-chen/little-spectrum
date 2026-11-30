@@ -24,7 +24,7 @@ export function SessionCardRow({
     <Link
       href={`/g/${gardenId}/play/${card.id}`}
       transitionTypes={["nav-forward"]}
-      className="pressable anim-rise flex min-h-[64px] items-center gap-3 px-4 py-2.5 not-last:border-b not-last:border-line hover:bg-fill"
+      className="pressable anim-rise flex min-h-[64px] items-center gap-3 px-4 py-3 not-last:border-b not-last:border-line hover:bg-fill"
       style={{ "--i": index } as React.CSSProperties}
     >
       <ViewTransition name={`session-${card.id}`} share="morph" default="none">
@@ -34,7 +34,7 @@ export function SessionCardRow({
         <span className="block truncate text-headline font-semibold lowercase text-ink">{game.name}</span>
         <span
           className={cn(
-            "flex items-center gap-1.5 truncate text-footnote",
+            "flex items-center gap-2 truncate text-footnote",
             emphasize ? COLOR_CLASSES[game.color].ink : "text-ink-2",
           )}
         >

@@ -13,7 +13,7 @@ export default function GardenLoading() {
         <div className="h-8 w-24 rounded-capsule bg-fill" />
         <div className="h-4 w-32 rounded-capsule bg-fill" />
       </div>
-      <div className="-mx-4 mb-7 md:mx-0">
+      <div className="-mx-4 mb-6 md:mx-0">
         <div className="h-56 w-full bg-fill-2 md:h-64 md:rounded-group" />
         <div className="mx-4 -mt-4 h-12 rounded-row bg-surface shadow-card" />
       </div>

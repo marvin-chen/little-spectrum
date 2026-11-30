@@ -47,7 +47,7 @@ export function GamesCatalog({
   return (
     <div className="flex flex-col gap-6">
       {!canPlay && inviteUrl ? (
-        <div className="anim-rise rounded-group bg-surface p-5 shadow-card ring-1 ring-line">
+        <div className="anim-rise rounded-group bg-surface p-6 shadow-card ring-1 ring-line">
           <p className="text-headline font-semibold">Play Turn 1 now, then invite a friend</p>
           <p className="mt-1 mb-3 text-footnote text-ink-2">
             Pick any game below to lock in your turn first—when your friend opens the link, they can jump straight in.
@@ -62,14 +62,14 @@ export function GamesCatalog({
       <div
         role="group"
         aria-label="Filter by color"
-        className="hide-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+        className="hide-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
       >
         <button
           type="button"
           aria-pressed={filter === "all"}
           onClick={() => setFilter("all")}
           className={cn(
-            "pressable flex h-9 shrink-0 items-center rounded-capsule px-3.5 text-footnote font-semibold",
+            "pressable flex h-9 shrink-0 items-center rounded-capsule px-4 text-footnote font-semibold",
             filter === "all" ? "bg-ink text-canvas" : "glass text-ink-2",
           )}
         >
@@ -82,7 +82,7 @@ export function GamesCatalog({
             aria-pressed={filter === key}
             onClick={() => setFilter(key)}
             className={cn(
-              "pressable flex h-9 shrink-0 items-center gap-1.5 rounded-capsule pr-3.5 pl-2.5 text-footnote font-semibold",
+              "pressable flex h-9 shrink-0 items-center gap-2 rounded-capsule pr-4 pl-3 text-footnote font-semibold",
               filter === key ? `${COLOR_CLASSES[key].soft} ${COLOR_CLASSES[key].ink}` : "glass text-ink-2",
             )}
           >
@@ -108,14 +108,14 @@ export function GamesCatalog({
               game={featured}
               className="pointer-events-none absolute -top-2 right-0 h-32 w-auto opacity-90"
             />
-            <span className="relative flex flex-col gap-4 p-5">
+            <span className="relative flex flex-col gap-4 p-6">
               <GameMotif game={featured} size={72} />
               <span>
                 <span className="block font-display text-title-2 font-bold lowercase text-ink">{featuredDef.name}</span>
                 <span className={cn("block text-callout font-semibold", COLOR_CLASSES[featuredDef.color].ink)}>
                   {featuredDef.descriptor}
                 </span>
-                <span className="mt-1.5 block max-w-md text-callout text-ink-2">{featuredDef.blurb}</span>
+                <span className="mt-2 block max-w-md text-callout text-ink-2">{featuredDef.blurb}</span>
               </span>
               <span className="flex items-center gap-2 text-footnote font-semibold text-ink-2">
                 <Users className="size-4" aria-hidden />
@@ -139,7 +139,7 @@ export function GamesCatalog({
                   type="button"
                   disabled={!availability[key]}
                   onClick={() => setSelected(key)}
-                  className="pressable anim-rise flex min-h-[72px] w-full items-center gap-3.5 px-4 py-3 text-left not-last:border-b not-last:border-line hover:bg-fill disabled:opacity-60"
+                  className="pressable anim-rise flex min-h-[72px] w-full items-center gap-4 px-4 py-3 text-left not-last:border-b not-last:border-line hover:bg-fill disabled:opacity-60"
                   style={{ "--i": i } as React.CSSProperties}
                 >
                   <GameMotif game={key} size={52} />

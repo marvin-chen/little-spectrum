@@ -59,7 +59,7 @@ export function GardenView({
       {items.length > 0 ? (
         <section className="mt-6">
           <SectionLabel muted>Keepsakes</SectionLabel>
-          <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
             {items.map((item, i) => {
               const itemDef = getGardenItem(item.itemKey);
               if (!itemDef) return null;
@@ -71,7 +71,7 @@ export function GardenView({
                     onClick={() => setSelectedId(item.id)}
                     aria-pressed={selectedId === item.id}
                     className={cn(
-                      "pressable flex w-full flex-col items-center gap-1.5 rounded-tile bg-surface px-2 pt-3 pb-2.5 shadow-card ring-1 ring-line hover:bg-surface-2",
+                      "pressable flex w-full flex-col items-center gap-2 rounded-tile bg-surface px-2 py-3 shadow-card ring-1 ring-line hover:bg-surface-2",
                       selectedId === item.id && "ring-2 ring-ink",
                     )}
                   >

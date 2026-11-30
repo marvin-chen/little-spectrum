@@ -41,7 +41,7 @@ export function GardenSwitcher({ gardens, currentId, variant }: Props) {
               key={g.id}
               href={`/g/${g.id}`}
               onClick={() => setOpen(false)}
-              className="pressable flex min-h-[52px] items-center gap-3 px-4 py-2.5 not-last:border-b not-last:border-line hover:bg-fill"
+              className="pressable flex min-h-[52px] items-center gap-3 px-4 py-3 not-last:border-b not-last:border-line hover:bg-fill"
             >
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-body text-ink">{g.name}</span>

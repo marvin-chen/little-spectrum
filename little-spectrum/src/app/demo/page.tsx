@@ -30,13 +30,13 @@ export default function DemoHomePage() {
 
   return (
     <>
-      <header className="pt-2 pb-5">
+      <header className="pt-2 pb-4">
         <p className="text-footnote font-semibold text-ink-2">{greeting(DEMO_GARDEN.timezone, viewer.name)}</p>
         <h1 className="truncate font-display text-title-1 font-bold text-ink">{DEMO_GARDEN.name}</h1>
         <p className="mt-1 text-callout text-ink-2">{context}</p>
       </header>
 
-      <div className="mb-5 flex items-center gap-3">
+      <div className="mb-6 flex items-center gap-3">
         <AvatarStack
           people={DEMO_GARDEN.members.map((m) => ({ id: m.userId, name: m.name, avatar: m.avatar }))}
           size="md"
