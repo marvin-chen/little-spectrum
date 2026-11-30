@@ -146,7 +146,7 @@ export function GamesCatalog({
                   <span className="min-w-0 flex-1">
                     <span className="block text-headline font-semibold lowercase text-ink">{game.name}</span>
                     <span className="block truncate text-footnote text-ink-2">{game.descriptor}</span>
-                    <span className="mt-0.5 block truncate text-caption text-ink-3">
+                    <span className="mt-0.5 block truncate text-footnote text-ink-3">
                       {game.kind === "clue" ? "Clue game" : "Everyone answers"} · 2 to 8
                     </span>
                   </span>

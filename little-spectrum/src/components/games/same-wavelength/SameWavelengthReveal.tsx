@@ -154,7 +154,7 @@ export function SameWavelengthReveal({ session, result, userId, compact }: Props
           <Sparkles className={compact ? "size-5" : "size-6"} />
         </span>
         <div className="min-w-0">
-          <p className={cn("font-display font-bold", compact ? "text-title-3" : "text-title-2")}>
+          <p className={cn("font-display", compact ? "text-title-3 font-semibold" : "text-title-2 font-bold")}>
             Everyone on the same wavelength!
           </p>
           {!compact ? (

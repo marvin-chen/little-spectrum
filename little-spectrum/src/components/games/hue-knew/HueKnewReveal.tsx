@@ -37,7 +37,7 @@ export function HueKnewReveal({ session, result, left, right, userId, compact }:
         <p className="text-footnote font-semibold uppercase tracking-[0.06em] text-ink-3">
           {clueGiverName}&apos;s clue
         </p>
-        <p className={cn("mt-1 font-display font-bold", compact ? "text-title-3" : "text-title-2")}>
+        <p className={cn("mt-1 font-display", compact ? "text-title-3 font-semibold" : "text-title-2 font-bold")}>
           &ldquo;{result.clue}&rdquo;
         </p>
         <div className={compact ? "mt-4" : "mt-6"}>

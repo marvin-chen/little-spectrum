@@ -15,7 +15,7 @@ export function SignInForm({ next, initialError }: { next: string; initialError?
     return (
       <Card className="anim-pop p-5">
         <MailCheck className="size-8 text-green-ink" aria-hidden />
-        <p className="mt-3 text-title-3 font-bold">Check your email</p>
+        <p className="mt-3 text-title-3 font-semibold">Check your email</p>
         <p className="mt-1 text-callout text-ink-2">
           A sign-in link is on its way to <span className="font-semibold text-ink">{state.sent}</span>. Open it on this
           device and you are back in your gardens.

@@ -45,7 +45,7 @@ export default async function SignInPage({
         ) : null}
         <div className="flex flex-col gap-4 border-t border-line pt-6">
           <div>
-            <p className="text-title-3 font-bold">Have a recovery code?</p>
+            <p className="text-title-3 font-semibold">Have a recovery code?</p>
             <p className="mt-1 text-callout text-ink-2">
               Enter it to open your gardens on this device. This replaces any guest gardens already on it.
             </p>

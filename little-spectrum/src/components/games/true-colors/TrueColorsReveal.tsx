@@ -24,7 +24,9 @@ export function TrueColorsReveal({ session, prompt, result, userId, compact = fa
     <div className={cn("flex flex-col", compact ? "gap-3" : "gap-4")}>
       <Card className={pad}>
         <p className="text-footnote font-semibold uppercase tracking-[0.06em] text-ink-3">The question</p>
-        <p className={cn("mt-1 font-display font-bold", compact ? "text-title-3" : "text-title-2")}>{prompt.text}</p>
+        <p className={cn("mt-1 font-display", compact ? "text-title-3 font-semibold" : "text-title-2 font-bold")}>
+          {prompt.text}
+        </p>
       </Card>
 
       <Card className={pad}>

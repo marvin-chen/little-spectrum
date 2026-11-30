@@ -24,7 +24,7 @@ const TYPE = [
   ["text-large-title font-bold font-display", "Large title", "34 / 700 / -0.022em"],
   ["text-title-1 font-bold font-display", "Title 1", "28 / 700"],
   ["text-title-2 font-bold font-display", "Title 2", "22 / 700"],
-  ["text-title-3 font-bold", "Title 3, section headers", "20 / 700"],
+  ["text-title-3 font-semibold", "Title 3, section headers", "20 / 600"],
   ["text-headline font-semibold", "Headline, row titles", "17 / 600"],
   ["text-body", "Body", "17 / 400"],
   ["text-callout", "Callout, supporting copy", "15 / 400"],
