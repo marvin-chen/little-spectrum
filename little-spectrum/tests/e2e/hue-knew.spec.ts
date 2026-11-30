@@ -88,6 +88,54 @@ test(
     await expect(ada.page.getByText(`Target ${target}`)).toBeVisible();
     await shot(ada.page, "reveal");
 
+    // Sharing draws a text card in the browser and sends it nowhere.
+    const sent: Array<{ url: string; body: string }> = [];
+    ada.page.on("request", (request) =>
+      sent.push({ url: request.url(), body: request.postDataBuffer()?.toString("latin1") ?? "" }),
+    );
+    await ada.page.evaluate(() => {
+      Object.defineProperty(navigator, "canShare", { configurable: true, value: () => true });
+      Object.defineProperty(navigator, "share", {
+        configurable: true,
+        value: async (data: ShareData) => {
+          const file = data.files![0];
+          const view = new DataView(await file.arrayBuffer());
+          (window as unknown as { shared: unknown }).shared = {
+            name: file.name,
+            type: file.type,
+            text: data.text,
+            width: view.getUint32(16),
+            height: view.getUint32(20),
+          };
+        },
+      });
+    });
+    await ada.page.getByRole("button", { name: "Share this reveal" }).click();
+    await expect
+      .poll(() => ada.page.evaluate(() => (window as unknown as { shared?: unknown }).shared))
+      .toEqual({
+        name: "huelet-hue-knew.png",
+        type: "image/png",
+        text: `${new URL(ada.page.url()).origin}/?ref=share`,
+        width: 1080,
+        height: 1350,
+      });
+
+    // Without a native share sheet, the card downloads instead.
+    await ada.page.evaluate(() =>
+      Object.defineProperty(navigator, "canShare", { configurable: true, value: () => false }),
+    );
+    const download = ada.page.waitForEvent("download");
+    await ada.page.getByRole("button", { name: "Share this reveal" }).click();
+    expect((await download).suggestedFilename()).toBe("huelet-hue-knew.png");
+
+    const origin = new URL(ada.page.url()).origin;
+    for (const request of sent.filter((r) => r.url.startsWith("http"))) {
+      expect(new URL(request.url).origin).toBe(origin);
+      expect(request.body).not.toContain("PNG");
+      expect(request.body).not.toContain("iVBORw0KGgo");
+    }
+
     // Refreshing keeps the result, and home lists it as revealed.
     await bo.page.reload();
     await expect(bo.page.getByText("Shared score")).toBeVisible();

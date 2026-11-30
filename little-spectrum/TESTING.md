@@ -80,6 +80,7 @@ If you turn on branch protection for `main`, require these two checks: `Fast che
 | Photo validation, resizing, metadata removal, storage errors, upload and reveal, invalid files, access restrictions, deletion | `src/lib/photos/server.test.ts`, `tests/db/sessions.test.ts`, `tests/e2e/all-games.spec.ts` |
 | Account portability with email links | `tests/e2e/account.spec.ts` |
 | Recovery codes: creating and rotating, restoring on another device, refusing wrong and replaced codes, placeholder address hidden, code hashes hidden from users | `src/lib/recoveryCode.test.ts`, `tests/db/recovery.test.ts`, `tests/e2e/recovery.spec.ts` |
+| Sharing a Hue Knew? reveal: the card content never holds a clue, name, photo, or invite link, the share sheet gets a 1080 by 1350 PNG, the download fallback works, and nothing is uploaded | `src/lib/shareCard.test.ts`, `tests/e2e/hue-knew.spec.ts` |
 | Invite card design, join landing, link preview image, dead links | `src/lib/inviteCard.test.ts`, `tests/e2e/invite.spec.ts` |
 | Memories visibility, reactions, notes, filters | `tests/e2e/memories.spec.ts` |
 | Navigation, dialogs, controls not hidden by the tab bar, no unhandled errors, phone and desktop | `tests/e2e/smoke.spec.ts` |
