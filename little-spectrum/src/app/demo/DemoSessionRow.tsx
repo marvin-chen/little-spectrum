@@ -12,7 +12,7 @@ export function DemoSessionRow({ card, emphasize }: { card: SessionCard; emphasi
       <GameIcon game={card.game} />
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="text-body font-semibold text-ink">{game.name}</span>
+          <span className="text-body font-semibold lowercase text-ink">{game.name}</span>
           {emphasize ? <Badge tone={game.color}>Your turn</Badge> : <Badge>Demo</Badge>}
         </span>
         <span className="block truncate text-footnote text-ink-2">{card.turn.line}</span>

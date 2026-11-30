@@ -31,7 +31,7 @@ export function SessionCardRow({
         <GameMotif game={card.game} size={44} />
       </ViewTransition>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-headline font-semibold text-ink">{game.name}</span>
+        <span className="block truncate text-headline font-semibold lowercase text-ink">{game.name}</span>
         <span
           className={cn(
             "flex items-center gap-1.5 truncate text-footnote",

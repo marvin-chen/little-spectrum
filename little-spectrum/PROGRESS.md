@@ -23,6 +23,15 @@
  The screenshot archive is skipped unless `E2E_SHOTS` is set.
  Reviewed the changed Settings, welcome, landing, and sign-in frames at 390px.
  No archive was committed because `pnpm shots` recaptures unchanged pages.
+- Roadmap tracker, updated at this checkpoint:
+  - PR 0, open fixes: merged (#9 to #12).
+  - PR 1, recovery codes: merged (#16).
+  - PR 2, honest copy: in review (#17).
+  - PR 3, Home nudge: not started.
+  - PRs 4 to 6, sharing: not started.
+  - PRs 7 to 12, email and notifications: blocked on SMTP.
+  - Activation: deferred until there is real play data.
+  - Off roadmap: critical-only browser journeys on pull requests, in review (#18).
 
 ## November 28 recovery codes (PR 1)
 

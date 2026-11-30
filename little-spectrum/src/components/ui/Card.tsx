@@ -29,8 +29,8 @@ export function SectionLabel({
       <h2
         className={cn(
           muted
-            ? "text-footnote font-semibold uppercase tracking-[0.06em] text-ink-3"
-            : "text-title-3 font-semibold text-ink",
+            ? "text-footnote font-semibold lowercase tracking-[0.04em] text-ink-3"
+            : "font-display text-title-3 font-semibold lowercase text-ink",
         )}
       >
         {children}

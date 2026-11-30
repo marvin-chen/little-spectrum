@@ -109,7 +109,7 @@ export function GamesCatalog({
             <span className="relative flex flex-col gap-4 p-5">
               <GameMotif game={featured} size={72} />
               <span>
-                <span className="block font-display text-title-2 font-bold text-ink">{featuredDef.name}</span>
+                <span className="block font-display text-title-2 font-bold lowercase text-ink">{featuredDef.name}</span>
                 <span className={cn("block text-callout font-semibold", COLOR_CLASSES[featuredDef.color].ink)}>
                   {featuredDef.descriptor}
                 </span>
@@ -142,7 +142,7 @@ export function GamesCatalog({
                 >
                   <GameMotif game={key} size={52} />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-headline font-semibold text-ink">{game.name}</span>
+                    <span className="block text-headline font-semibold lowercase text-ink">{game.name}</span>
                     <span className="block truncate text-footnote text-ink-2">{game.descriptor}</span>
                     <span className="mt-0.5 block truncate text-caption text-ink-3">
                       {game.kind === "clue" ? "Clue game" : "Everyone answers"} · 2 to 8

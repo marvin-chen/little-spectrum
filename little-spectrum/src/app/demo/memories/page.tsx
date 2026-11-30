@@ -91,7 +91,7 @@ export default function DemoMemoriesPage() {
             <Camera className="size-5" aria-hidden />
           </span>
           <div className="min-w-0">
-            <p className="text-body font-semibold text-ink">Color Quest photos live here too</p>
+            <p className="text-body font-semibold text-ink">Point of Hue photos live here too</p>
             <p className="mt-1 text-footnote text-ink-2">
               Photo memories need somewhere private to live, so they appear once the backend is configured. The demo
               keeps its camera roll to itself.

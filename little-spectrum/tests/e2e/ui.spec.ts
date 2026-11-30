@@ -100,3 +100,24 @@ for (const appearance of ["light", "dark"] as const) {
     }
   });
 }
+
+test("landing garden opens with a still circle mask and shows fully under reduced motion", async ({ page }) => {
+  const garden = page.getByTestId("landing-garden");
+  await page.goto("/");
+  // Only the visible area changes: no movement, fade or scale on the card itself.
+  const animation = await garden.evaluate((el) => {
+    const style = getComputedStyle(el);
+    return { name: style.animationName, duration: style.animationDuration, transform: style.transform };
+  });
+  expect(animation).toEqual({ name: "mask-circle", duration: "0.7s", transform: "none" });
+  // Clipped content stays in the accessibility tree during the reveal.
+  await expect(garden.locator("svg").first()).toBeAttached();
+  await expect(garden).not.toHaveAttribute("aria-hidden");
+  await expect.poll(() => garden.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  expect(await garden.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  expect(await garden.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
+});

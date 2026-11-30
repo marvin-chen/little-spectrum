@@ -6,7 +6,7 @@ import { GAMES } from "@/lib/games";
 import { hourIn, skyFor, themeFor } from "@/lib/themes";
 
 export const runtime = "nodejs";
-export const alt = "An invitation to a Little Spectrum garden";
+export const alt = "An invitation to a Huelet garden";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -236,7 +236,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
                 background: `linear-gradient(135deg, ${COLOR_HEX.coral} 0%, ${COLOR_HEX.amber} 25%, ${COLOR_HEX.green} 50%, ${COLOR_HEX.blue} 75%, ${COLOR_HEX.violet} 100%)`,
               }}
             />
-            {spotsLeft === 0 ? "Full" : `${spotsLeft} ${spotsLeft === 1 ? "spot" : "spots"} left`} · Little Spectrum
+            {spotsLeft === 0 ? "Full" : `${spotsLeft} ${spotsLeft === 1 ? "spot" : "spots"} left`} · huelet
           </div>
         </div>
       </div>

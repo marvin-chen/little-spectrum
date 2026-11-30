@@ -97,7 +97,7 @@ test("resizing preserves keyboard input, focus and instruction access", async ({
   }
 });
 
-test("Color Quest photo deletion reflows with enlarged desktop fallback text", async ({ page }) => {
+test("Point of Hue photo deletion reflows with enlarged desktop fallback text", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   for (const scenario of ["revealed", "waiting"]) {
     await page.goto(`/styleguide/games?game=color-quest&scenario=${scenario}&players=8&viewer=last`);

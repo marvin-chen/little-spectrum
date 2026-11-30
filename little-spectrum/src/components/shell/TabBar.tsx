@@ -103,7 +103,11 @@ export function TabBar({ base, action, hidden }: { base: string; action?: TabAct
                     compact && "scale-90",
                   )}
                 />
-                {!compact ? <span className="leading-none">{label}</span> : <span className="sr-only">{label}</span>}
+                {!compact ? (
+                  <span className="leading-none lowercase">{label}</span>
+                ) : (
+                  <span className="sr-only">{label}</span>
+                )}
               </Link>
             </li>
           );
@@ -153,7 +157,7 @@ export function SideNav({ base }: { base: string }) {
                 )}
               >
                 <Icon active={isActive} className="text-[20px]" />
-                <span>{label}</span>
+                <span className="lowercase">{label}</span>
               </Link>
             </li>
           );
