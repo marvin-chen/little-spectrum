@@ -20,7 +20,7 @@ const STEPS: Array<{ title: string; body: ReactNode }> = [
     body: (
       <>
         In the Supabase dashboard open <strong>Authentication</strong>, then <strong>Sign In / Providers</strong>, and
-        switch on <strong>Anonymous</strong>. Little Spectrum uses guest accounts, so nobody needs an email.
+        switch on <strong>Anonymous</strong>. Huelet uses guest accounts, so nobody needs an email.
       </>
     ),
   },

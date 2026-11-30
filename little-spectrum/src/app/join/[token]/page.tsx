@@ -17,15 +17,14 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
   const info = await getInviteInfo(token);
   if (info.status === "invalid") return { title: "This invite has wilted" };
   const image = `${getSiteUrl()}/join/${token}/opengraph-image?v=${info.cardVersion}`;
-  const description =
-    info.card.note || `Join ${info.creatorName} and friends in ${info.gardenName} on Little Spectrum.`;
+  const description = info.card.note || `Join ${info.creatorName} and friends in ${info.gardenName} on Huelet.`;
   return {
     title: `${info.card.headline} · ${info.gardenName}`,
     description,
     openGraph: {
       title: info.card.headline,
       description,
-      siteName: "Little Spectrum",
+      siteName: "Huelet",
       images: [{ url: image, width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", title: info.card.headline, description, images: [image] },

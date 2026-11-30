@@ -17,9 +17,7 @@ async function startGame(
   return new URL(page.url()).pathname;
 }
 
-test("three friends play True Colors, Hue Clue, Same Wavelength, Palette Picks, and Color Quest", async ({
-  browser,
-}) => {
+test("three friends play True Colors, Hue Clue, Deja Hue, Palette Picks, and Point of Hue", async ({ browser }) => {
   test.setTimeout(240_000);
   const ada = await newPlayer(browser, "Ada");
   const bo = await newPlayer(browser, "Bo");
@@ -71,8 +69,8 @@ test("three friends play True Colors, Hue Clue, Same Wavelength, Palette Picks, 
   await expect(cy.page).toHaveURL(/\/g\/.*\/play\//);
   await expect(cy.page.getByText("ripe mango")).toHaveCount(0);
 
-  // Same Wavelength with everyone: no match on attempt one, then a full match.
-  url = await startGame(bo.page, gardenId, /Same Wavelength/, 3);
+  // Deja Hue with everyone: no match on attempt one, then a full match.
+  url = await startGame(bo.page, gardenId, /Deja Hue/, 3);
   const words = { Ada: "towel", Bo: "sunscreen", Cy: "Towel!" };
   for (const p of [ada, bo, cy]) {
     await p.page.goto(url);
@@ -110,8 +108,8 @@ test("three friends play True Colors, Hue Clue, Same Wavelength, Palette Picks, 
   await expect(ada.page.getByText("Didn't play this round")).toBeVisible();
   await shot(ada.page, "palette-picks-reveal");
 
-  // Color Quest with Ada and Cy.
-  url = await startGame(cy.page, gardenId, /Color Quest/, 2, ["Bo"]);
+  // Point of Hue with Ada and Cy.
+  url = await startGame(cy.page, gardenId, /Point of Hue/, 2, ["Bo"]);
   const jpeg = await sharp({
     create: { width: 2400, height: 1600, channels: 3, background: { r: 79, g: 179, b: 122 } },
   })

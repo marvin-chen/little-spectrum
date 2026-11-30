@@ -19,13 +19,13 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: {
-    default: "Little Spectrum",
-    template: "%s | Little Spectrum",
+    default: "Huelet",
+    template: "%s | Huelet",
   },
   description:
     "A little color. A little closer. Short games, shared moments, and a garden that grows with your friends.",
-  applicationName: "Little Spectrum",
-  appleWebApp: { capable: true, title: "Little Spectrum", statusBarStyle: "default" },
+  applicationName: "Huelet",
+  appleWebApp: { capable: true, title: "Huelet", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

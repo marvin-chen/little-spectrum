@@ -80,7 +80,7 @@ export function InviteCardView({ data, className }: { data: InviteCardData; clas
           <span aria-hidden className="absolute -top-2.5 -left-2.5 size-5 rounded-full bg-canvas" />
           <span aria-hidden className="absolute -top-2.5 -right-2.5 size-5 rounded-full bg-canvas" />
           <p className="flex items-center gap-2 text-caption font-semibold text-ink-3">
-            <BrandMark size={16} /> From {data.creatorName} on Little Spectrum
+            <BrandMark size={16} /> From {data.creatorName} on Huelet
           </p>
         </div>
       </div>
@@ -144,8 +144,8 @@ export function InviteCardView({ data, className }: { data: InviteCardData; clas
         )}
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface to-transparent" aria-hidden />
         {sticker ? <div className="absolute top-4 right-4">{sticker}</div> : null}
-        <p className="absolute top-4 left-5 flex items-center gap-2 text-footnote font-semibold text-ink/80">
-          <BrandMark size={18} /> Little Spectrum
+        <p className="absolute top-4 left-5 flex items-center gap-2 text-footnote font-semibold lowercase text-ink/80">
+          <BrandMark size={18} /> Huelet
         </p>
       </div>
       <div className="-mt-6 bg-surface px-5 pt-0 pb-5">
