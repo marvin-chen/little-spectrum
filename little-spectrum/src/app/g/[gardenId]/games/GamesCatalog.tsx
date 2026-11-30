@@ -48,8 +48,10 @@ export function GamesCatalog({
     <div className="flex flex-col gap-6">
       {!canPlay && inviteUrl ? (
         <div className="anim-rise rounded-group bg-surface p-5 shadow-card ring-1 ring-line">
-          <p className="text-headline font-semibold">Invite a friend to unlock games</p>
-          <p className="mt-1 mb-3 text-footnote text-ink-2">Every game needs at least two people.</p>
+          <p className="text-headline font-semibold">Play Turn 1 now, then invite a friend</p>
+          <p className="mt-1 mb-3 text-footnote text-ink-2">
+            Pick any game below to lock in your turn first—when your friend opens the link, they can jump straight in.
+          </p>
           <p className="mb-3 break-all rounded-row bg-fill px-3 py-2 text-footnote text-ink-2 select-all">
             {inviteUrl}
           </p>
@@ -228,9 +230,13 @@ function StartSheet({
             accent={def.color}
             onClick={start}
             loading={pending}
-            disabled={!canPlay || picked.size < 2}
+            disabled={canPlay ? picked.size < 2 : !def.soloReady}
           >
-            {canPlay ? `Start with ${picked.size} ${picked.size === 1 ? "person" : "people"}` : "Invite a friend first"}
+            {canPlay
+              ? `Start with ${picked.size} ${picked.size === 1 ? "person" : "people"}`
+              : def.soloReady
+                ? "Start turn 1 & invite"
+                : "Invite a friend to predict"}
           </Button>
         </div>
       }

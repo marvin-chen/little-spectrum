@@ -107,7 +107,7 @@ export const sameWavelength: GameEngine<SameWavelengthView> = {
   },
 
   isRoundComplete(state) {
-    return state.participants.every((p) => findSubmission(state, p.userId, "answer"));
+    return state.participants.length >= 2 && state.participants.every((p) => findSubmission(state, p.userId, "answer"));
   },
 
   earlyRevealCheck(state) {
