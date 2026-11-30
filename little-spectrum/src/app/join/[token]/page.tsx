@@ -3,7 +3,10 @@ import { PlainShell } from "@/components/shell/AppShell";
 import { Wordmark } from "@/components/shell/Brand";
 import { ButtonLink } from "@/components/ui/Button";
 import { getCurrentUser } from "@/lib/auth";
+import { COLOR_CLASSES } from "@/lib/colors";
+import { cn } from "@/lib/cn";
 import { getInviteInfo, listGardens } from "@/lib/data/gardens";
+import { GAMES } from "@/lib/games";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { themeFor } from "@/lib/themes";
 import { InviteCardView } from "@/components/invite/InviteCardView";
@@ -62,6 +65,7 @@ export default async function JoinPage({ params }: { params: Promise<{ token: st
   }
 
   const theme = themeFor(info.theme);
+  const pendingGame = info.pendingTurn?.creatorSubmitted ? GAMES[info.pendingTurn.game] : null;
 
   return (
     <PlainShell narrow>
@@ -73,6 +77,20 @@ export default async function JoinPage({ params }: { params: Promise<{ token: st
       <div className="flex flex-1 flex-col justify-center gap-6 py-8">
         <Wordmark />
         <h1 className="sr-only">{info.card.headline}</h1>
+        {pendingGame ? (
+          <p
+            role="status"
+            className={cn(
+              "anim-pop rounded-row px-4 py-3 text-callout font-medium",
+              COLOR_CLASSES[pendingGame.color].soft,
+              COLOR_CLASSES[pendingGame.color].ink,
+            )}
+          >
+            {info.creatorName} already locked in {pendingGame.kind === "clue" ? "a clue" : "a turn"} in{" "}
+            <span className="font-semibold lowercase">{pendingGame.name}</span> — tap to{" "}
+            {pendingGame.kind === "clue" ? "guess" : "play"}.
+          </p>
+        ) : null}
         <div className="anim-pop">
           <InviteCardView
             data={{

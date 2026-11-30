@@ -160,6 +160,19 @@ describe("sameWavelength engine", () => {
     });
   });
 
+  it("never auto-reveals a solo Turn 1 session before a friend joins", () => {
+    const solo = state({
+      participants: [{ userId: "a", name: "Ada", avatar: "sun:amber", predictsUserId: null }],
+      submissions: [answer("a", "towel")],
+    });
+    expect(sameWavelength.isRoundComplete(solo)).toBe(false);
+    expect(sameWavelength.earlyRevealCheck(solo).ok).toBe(false);
+    expect(sameWavelength.turnStatus(solo, "a")).toEqual({
+      needsYou: false,
+      line: "Locked in. Invite a friend to join.",
+    });
+  });
+
   it("ends the whole session on an early reveal and lists who was missing", () => {
     const s = state({ submissions: [answer("a", "towel"), answer("b", "towel")] });
     const outcome = sameWavelength.computeReveal(s, true);

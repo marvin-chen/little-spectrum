@@ -18,5 +18,8 @@ export async function joinAction(token: string): Promise<JoinState> {
   }
   if (result.status === "invalid") return { error: "This invite link is no longer valid." };
   if (result.status === "full") return { full: true };
+  if (result.status === "joined" && result.sessionId) {
+    redirect(`/g/${result.gardenId}/play/${result.sessionId}`);
+  }
   redirect(`/g/${result.gardenId}${result.status === "joined" ? "?joined=1" : ""}`);
 }

@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { raiseIfUnavailable } from "@/lib/backend";
 import type { GardenRow, MembershipRow, ProfileRow } from "@/lib/db";
+import { isGameKey, type GameKey } from "@/lib/games";
 import { createServiceClient } from "@/lib/supabase/server";
 import { newInviteToken } from "@/lib/tokens";
 import { parseInviteCard, type InviteCard } from "@/lib/inviteCard";
@@ -152,15 +153,17 @@ export async function createGarden(
   return data as string;
 }
 
-export type JoinResult = { status: "joined" | "member" | "full"; gardenId: string } | { status: "invalid" };
+export type JoinResult =
+  | { status: "joined" | "member" | "full"; gardenId: string; sessionId?: string | null }
+  | { status: "invalid" };
 
 export async function joinGarden(userId: string, token: string): Promise<JoinResult> {
   const db = createServiceClient();
   const { data, error } = await db.rpc("join_garden", { p_user: userId, p_token: token });
   if (error) throw new Error(error.message);
-  const result = data as { status: JoinResult["status"]; garden_id?: string };
+  const result = data as { status: JoinResult["status"]; garden_id?: string; session_id?: string | null };
   if (result.status === "invalid") return { status: "invalid" };
-  return { status: result.status, gardenId: result.garden_id as string };
+  return { status: result.status, gardenId: result.garden_id as string, sessionId: result.session_id ?? null };
 }
 
 export type InviteInfo =
@@ -177,6 +180,7 @@ export type InviteInfo =
       timezone: string;
       card: InviteCard;
       cardVersion: string;
+      pendingTurn: { game: GameKey; creatorSubmitted: boolean } | null;
     };
 
 export async function getInviteInfo(token: string): Promise<InviteInfo> {
@@ -188,7 +192,7 @@ export async function getInviteInfo(token: string): Promise<InviteInfo> {
     .eq("token", token)
     .maybeSingle();
   if (!invitation || invitation.revoked_at) return { status: "invalid" };
-  const [{ data: garden }, { data: memberships }] = await Promise.all([
+  const [{ data: garden }, { data: memberships }, { data: openSession }] = await Promise.all([
     db
       .from("gardens")
       .select("id, name, theme, capacity, timezone, created_by, invite_card, invite_card_updated_at")
@@ -199,12 +203,36 @@ export async function getInviteInfo(token: string): Promise<InviteInfo> {
       .select("user_id")
       .eq("garden_id", invitation.garden_id)
       .order("joined_at", { ascending: true }),
+    db
+      .from("sessions")
+      .select("id, game, created_by")
+      .eq("garden_id", invitation.garden_id)
+      .eq("status", "active")
+      .eq("open_to_join", true)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
   ]);
   if (!garden) return { status: "invalid" };
   const ids = (memberships ?? []).map((m) => m.user_id as string);
-  const { data: profiles } = await db.from("profiles").select("id, display_name, avatar").in("id", ids);
+  const [{ data: profiles }, { data: creatorSub }] = await Promise.all([
+    db.from("profiles").select("id, display_name, avatar").in("id", ids),
+    openSession
+      ? db
+          .from("submissions")
+          .select("id")
+          .eq("session_id", openSession.id as string)
+          .eq("user_id", openSession.created_by as string)
+          .limit(1)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ]);
   const rows = (profiles ?? []) as ProfileRow[];
   const byId = new Map(rows.map((p) => [p.id, p]));
+  const pendingTurn =
+    openSession && isGameKey(openSession.game as string)
+      ? { game: openSession.game as GameKey, creatorSubmitted: Boolean(creatorSub) }
+      : null;
   return {
     status: ids.length >= garden.capacity ? "full" : "open",
     gardenId: garden.id,
@@ -221,6 +249,7 @@ export async function getInviteInfo(token: string): Promise<InviteInfo> {
     timezone: garden.timezone as string,
     card: parseInviteCard(garden.invite_card),
     cardVersion: String(new Date((garden.invite_card_updated_at as string) ?? 0).getTime()),
+    pendingTurn,
   };
 }
 

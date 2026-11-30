@@ -10,7 +10,7 @@ test(
 
     await createProfile(ada.page, "Ada");
     const gardenId = await createGarden(ada.page, "Our little patch", "two");
-    await expect(ada.page.getByText("Invite a friend to start playing")).toBeVisible();
+    await expect(ada.page.getByText("Invite a friend or play Turn 1 first")).toBeVisible();
     await expect(ada.page.getByRole("region", { name: "Save a recovery code for this garden" })).toBeVisible();
     await shot(ada.page, "home-solo");
 
