@@ -134,14 +134,19 @@ export default async function HomePage({
 
       {solo && inviteUrl ? (
         <section className="anim-rise mb-7 rounded-group bg-surface p-5 shadow-card ring-1 ring-line">
-          <p className="text-title-3 font-semibold">Invite a friend to start playing</p>
+          <p className="text-title-3 font-semibold">Invite a friend or play Turn 1 first</p>
           <p className="mt-1 mb-3 text-callout text-ink-2">
-            Every game needs two people. Your friend joins in ten seconds, no account needed.
+            Lock in a clue or answer now—your friend joins in ten seconds and lands straight on your round.
           </p>
           <p className="mb-3 break-all rounded-row bg-fill px-3 py-2 text-footnote text-ink-2 select-all">
             {inviteUrl}
           </p>
-          <ShareButton url={inviteUrl} size="lg" full />
+          <div className="flex flex-col gap-2">
+            <ShareButton url={inviteUrl} size="lg" full />
+            <ButtonLink href={`/g/${gardenId}/games`} variant="tinted" accent="coral" size="lg" full>
+              Play turn 1 first
+            </ButtonLink>
+          </div>
         </section>
       ) : null}
 
