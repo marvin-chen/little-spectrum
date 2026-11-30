@@ -118,9 +118,9 @@ export function GamesCatalog({
                 <span className="mt-2 block max-w-md text-callout text-ink-2">{featuredDef.blurb}</span>
               </span>
               <span className="flex items-center gap-2 text-footnote font-semibold text-ink-2">
-                <Users className="size-4" aria-hidden />
+                <Users className="size-4" strokeWidth={1.6} aria-hidden />
                 {featuredDef.kind === "clue" ? "2 to 8 players, you give the clue" : "2 to 8 players"}
-                <ChevronRight className="ml-auto size-5 text-ink-3/70" aria-hidden />
+                <ChevronRight className="ml-auto size-5 text-ink-3/70" strokeWidth={1.6} aria-hidden />
               </span>
             </span>
           </button>
@@ -150,7 +150,7 @@ export function GamesCatalog({
                       {game.kind === "clue" ? "Clue game" : "Everyone answers"} · 2 to 8
                     </span>
                   </span>
-                  <ChevronRight className="size-5 shrink-0 text-ink-3/70" aria-hidden />
+                  <ChevronRight className="size-5 shrink-0 text-ink-3/70" strokeWidth={1.6} aria-hidden />
                 </button>
               );
             })}
@@ -303,7 +303,7 @@ function StartSheet({
                   )}
                   aria-hidden
                 >
-                  {on ? <Check className="size-4" strokeWidth={3} /> : null}
+                  {on ? <Check className="size-4" strokeWidth={1.6} /> : null}
                 </span>
               </button>
             </li>

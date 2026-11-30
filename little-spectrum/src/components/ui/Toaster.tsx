@@ -14,7 +14,7 @@ export function Toaster() {
       offset={{ top: "max(0.75rem, var(--safe-top))" }}
       mobileOffset={{ top: "max(0.75rem, var(--safe-top))", left: "1rem", right: "1rem" }}
       icons={{
-        success: <Check className="size-3.5" strokeWidth={2.5} aria-hidden />,
+        success: <Check className="size-3.5" strokeWidth={1.6} aria-hidden />,
         error: <CircleAlert className="size-4" strokeWidth={1.6} aria-hidden />,
         info: <Sparkles className="size-3.5" strokeWidth={1.6} aria-hidden />,
       }}

@@ -45,7 +45,7 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={cn("relative flex w-full rounded-[14px] bg-fill p-1", size === "lg" ? "h-12" : "h-10", className)}
+      className={cn("relative flex w-full rounded-control bg-fill p-1", size === "lg" ? "h-12" : "h-10", className)}
     >
       {options.map((option) => {
         const selected = option.value === value;

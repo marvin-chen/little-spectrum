@@ -43,9 +43,9 @@ export function Slider({ label, value, onChange, leftLabel, rightLabel, disabled
           className={cn(
             "absolute inset-x-0 top-7 m-0 h-11 w-full cursor-pointer appearance-none bg-transparent outline-none",
             "[&::-webkit-slider-runnable-track]:h-11 [&::-webkit-slider-runnable-track]:bg-transparent",
-            "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_2px_8px_rgba(20,18,33,0.25),inset_0_0_0_4px_rgba(255,255,255,1),inset_0_0_0_6px_#e2552f]",
+            "[&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-surface [&::-webkit-slider-thumb]:shadow-[0_1px_2px_rgba(20,18,33,0.08),0_4px_12px_-2px_rgba(20,18,33,0.22),inset_0_0_0_4px_var(--color-surface),inset_0_0_0_6px_var(--color-coral-deep)]",
             "[&::-moz-range-track]:h-11 [&::-moz-range-track]:bg-transparent",
-            "[&::-moz-range-thumb]:size-10 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-[0_2px_8px_rgba(20,18,33,0.25),inset_0_0_0_4px_rgba(255,255,255,1),inset_0_0_0_6px_#e2552f]",
+            "[&::-moz-range-thumb]:size-10 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-surface [&::-moz-range-thumb]:shadow-[0_1px_2px_rgba(20,18,33,0.08),0_4px_12px_-2px_rgba(20,18,33,0.22),inset_0_0_0_4px_var(--color-surface),inset_0_0_0_6px_var(--color-coral-deep)]",
             "focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-tint/50",
             "disabled:cursor-default disabled:opacity-60",
           )}

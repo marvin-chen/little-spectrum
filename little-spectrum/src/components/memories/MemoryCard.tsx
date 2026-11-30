@@ -98,7 +98,7 @@ export function MemoryCard({
           size="xs"
           max={4}
         />
-        <ChevronRight className="size-5 shrink-0 text-ink-3" aria-hidden />
+        <ChevronRight className="size-5 shrink-0 text-ink-3" strokeWidth={1.6} aria-hidden />
       </Link>
       <GameReveal session={session} userId={userId} compact />
       <Card className="p-4">

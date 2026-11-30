@@ -40,7 +40,7 @@ export default async function GardenLayout({
         action={{
           href: `/g/${gardenId}/games`,
           label: "Start a game",
-          icon: <Plus className="size-6" strokeWidth={2.5} aria-hidden />,
+          icon: <Plus className="size-6" strokeWidth={1.6} aria-hidden />,
         }}
         sidebarExtra={<GardenSwitcher gardens={gardens} currentId={gardenId} variant="sidebar" />}
       >

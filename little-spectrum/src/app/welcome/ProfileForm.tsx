@@ -65,7 +65,7 @@ export function ProfileForm({ next, initialName, initialAvatar, submitLabel }: P
                     : "bg-surface text-ink-2 shadow-hairline",
                 )}
               >
-                <Icon className="size-6" aria-hidden strokeWidth={2.25} />
+                <Icon className="size-6" strokeWidth={1.6} aria-hidden />
               </button>
             );
           })}

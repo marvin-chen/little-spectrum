@@ -89,13 +89,13 @@ export function ComponentExamples() {
         }
       >
         <div className="flex flex-wrap items-center gap-3">
-          <Button icon={<Check className="size-4" aria-hidden />}>Ready</Button>
+          <Button icon={<Check className="size-4" strokeWidth={1.6} aria-hidden />}>Ready</Button>
           <Button loading>Saving</Button>
           <Button disabled>Unavailable</Button>
           <IconButton
             label="Garden settings"
             variant="glass"
-            icon={<Settings className="size-5" aria-hidden />}
+            icon={<Settings className="size-5" strokeWidth={1.6} aria-hidden />}
             onClick={() => {
               setConfirmationError(undefined);
               setOpen(true);

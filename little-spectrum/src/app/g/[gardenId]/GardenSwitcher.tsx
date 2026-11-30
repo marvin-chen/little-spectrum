@@ -27,7 +27,7 @@ export function GardenSwitcher({ gardens, currentId, variant }: Props) {
         )}
       >
         {variant === "sidebar" ? <span className="truncate">{current?.name ?? "Gardens"}</span> : null}
-        <ChevronsUpDown className="size-[18px] shrink-0" aria-hidden />
+        <ChevronsUpDown className="size-[18px] shrink-0" strokeWidth={1.6} aria-hidden />
       </button>
       <Sheet
         open={open}
@@ -49,19 +49,19 @@ export function GardenSwitcher({ gardens, currentId, variant }: Props) {
                   {g.memberCount} of {g.capacity}
                 </span>
               </span>
-              {g.id === currentId ? <Check className="size-5 text-tint" aria-hidden /> : null}
+              {g.id === currentId ? <Check className="size-5 text-tint" strokeWidth={1.6} aria-hidden /> : null}
             </Link>
           ))}
         </Group>
         <Group className="mt-3">
           <RowLink
             href="/start"
-            icon={<Plus className="size-5 text-ink-2" aria-hidden />}
+            icon={<Plus className="size-5 text-ink-2" strokeWidth={1.6} aria-hidden />}
             label="Plant another garden"
           />
           <RowLink
             href={`/g/${currentId}/settings`}
-            icon={<Settings className="size-5 text-ink-2" aria-hidden />}
+            icon={<Settings className="size-5 text-ink-2" strokeWidth={1.6} aria-hidden />}
             label="Garden settings"
           />
         </Group>

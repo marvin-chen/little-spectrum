@@ -79,9 +79,9 @@ export function StyleguideClient() {
                     <span className={cn("block text-footnote font-semibold", colors.ink)}>{game.descriptor}</span>
                   </span>
                   <span className="flex items-center gap-1" aria-hidden>
-                    <span className={cn("size-6 rounded-[8px]", colors.bg)} />
-                    <span className={cn("size-6 rounded-[8px]", colors.bgDeep)} />
-                    <span className={cn("size-6 rounded-[8px]", colors.soft)} />
+                    <span className={cn("size-6 rounded-capsule", colors.bg)} />
+                    <span className={cn("size-6 rounded-capsule", colors.bgDeep)} />
+                    <span className={cn("size-6 rounded-capsule", colors.soft)} />
                   </span>
                   <Badge tone={game.color}>{COLOR_NAMES[game.color]}</Badge>
                 </li>
@@ -152,7 +152,7 @@ export function StyleguideClient() {
               Large
             </Button>
             <IconButton variant="glass" label="Share" icon={<Share className="size-4" aria-hidden />} />
-            <IconButton label="Start a game" icon={<Plus className="size-5" strokeWidth={2.5} aria-hidden />} />
+            <IconButton label="Start a game" icon={<Plus className="size-5" strokeWidth={1.6} aria-hidden />} />
           </div>
           <div className="flex items-center gap-3">
             <ToolbarGroup>

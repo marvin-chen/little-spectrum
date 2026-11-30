@@ -18,7 +18,7 @@ export default function DemoLayout({ children }: { children: ReactNode }) {
       action={{
         href: "/demo/games",
         label: "Browse games",
-        icon: <Plus className="size-6" strokeWidth={2.5} aria-hidden />,
+        icon: <Plus className="size-6" strokeWidth={1.6} aria-hidden />,
       }}
     >
       <div

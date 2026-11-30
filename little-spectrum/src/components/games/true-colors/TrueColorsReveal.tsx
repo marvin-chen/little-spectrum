@@ -96,13 +96,13 @@ function PredictionBadge({ correct }: { correct: boolean | null }) {
   if (correct === null) return <Badge>Unscored</Badge>;
   if (correct) {
     return (
-      <Badge tone="green" icon={<Check className="size-3" strokeWidth={3} aria-hidden />}>
+      <Badge tone="green" icon={<Check className="size-3" strokeWidth={1.6} aria-hidden />}>
         Called it
       </Badge>
     );
   }
   return (
-    <Badge tone="coral" icon={<X className="size-3" strokeWidth={3} aria-hidden />}>
+    <Badge tone="coral" icon={<X className="size-3" strokeWidth={1.6} aria-hidden />}>
       Not quite
     </Badge>
   );

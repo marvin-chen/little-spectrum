@@ -49,7 +49,7 @@ export function SessionCardRow({
         size="xs"
         max={3}
       />
-      <ChevronRight className="size-5 shrink-0 text-ink-3/70" aria-hidden />
+      <ChevronRight className="size-5 shrink-0 text-ink-3/70" strokeWidth={1.6} aria-hidden />
     </Link>
   );
 }

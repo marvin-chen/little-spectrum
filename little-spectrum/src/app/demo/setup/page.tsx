@@ -74,7 +74,7 @@ export default function DemoSetupPage() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-body font-semibold text-ink">{step.title}</p>
-                <p className="mt-1 text-footnote text-ink-2 [&_code]:whitespace-nowrap [&_code]:rounded-md [&_code]:bg-fill [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8em] [&_code]:text-ink">
+                <p className="mt-1 text-footnote text-ink-2 [&_code]:whitespace-nowrap [&_code]:rounded-capsule [&_code]:bg-fill [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.8em] [&_code]:text-ink">
                   {step.body}
                 </p>
               </div>

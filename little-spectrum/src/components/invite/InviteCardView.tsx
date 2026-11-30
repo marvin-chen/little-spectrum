@@ -49,7 +49,13 @@ export function InviteCardView({ data, className }: { data: InviteCardData; clas
     ) : null;
 
   const sticker =
-    card.sticker !== "none" ? <GameMotif game={card.sticker} size={44} className="drop-shadow-md" /> : null;
+    card.sticker !== "none" ? (
+      <GameMotif
+        game={card.sticker}
+        size={44}
+        className="drop-shadow-[0_1px_2px_rgba(20,18,33,0.08)] drop-shadow-[0_6px_12px_rgba(20,18,33,0.14)]"
+      />
+    ) : null;
 
   if (card.layout === "ticket") {
     return (
