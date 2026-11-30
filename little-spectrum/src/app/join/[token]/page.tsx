@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ token: st
     openGraph: {
       title: info.card.headline,
       description,
-      siteName: "Huelet",
+      siteName: "huelet",
       images: [{ url: image, width: 1200, height: 630 }],
     },
     twitter: { card: "summary_large_image", title: info.card.headline, description, images: [image] },

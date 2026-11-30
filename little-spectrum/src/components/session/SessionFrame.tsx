@@ -41,7 +41,7 @@ export function SessionFrame({
           <ViewTransition name={`session-${session.id}`} share="morph" default="none">
             <GameMotif game={session.game} size={24} />
           </ViewTransition>
-          <span className="truncate">{game.name}</span>
+          <span className="truncate lowercase">{game.name}</span>
         </div>
         <div className="flex w-10 justify-end sm:w-auto">
           {active && session.isCreator ? (

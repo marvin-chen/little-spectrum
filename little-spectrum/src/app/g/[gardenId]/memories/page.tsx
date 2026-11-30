@@ -17,7 +17,8 @@ import { formatRevealedDate } from "@/lib/week";
 
 export const metadata = { title: "Memories" };
 
-const CHIP = "pressable flex h-9 shrink-0 items-center gap-1.5 rounded-capsule px-3.5 text-footnote font-semibold";
+const CHIP =
+  "pressable flex h-9 shrink-0 items-center gap-1.5 rounded-capsule px-3.5 text-footnote font-semibold lowercase";
 
 export default async function MemoriesPage({
   params,

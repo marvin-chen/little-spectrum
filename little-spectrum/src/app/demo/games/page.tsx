@@ -61,7 +61,7 @@ export default async function DemoGamesPage({
                   <GameIcon game={key} size="lg" />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
-                      <span className="text-title-3 font-semibold text-ink">{game.name}</span>
+                      <span className="text-title-3 font-semibold lowercase text-ink">{game.name}</span>
                       <Badge tone={game.color}>{game.colorLabel}</Badge>
                     </span>
                     <span className="block text-footnote font-semibold text-ink-2">{game.descriptor}</span>

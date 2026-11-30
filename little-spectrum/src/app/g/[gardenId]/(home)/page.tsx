@@ -162,7 +162,9 @@ export default async function HomePage({
                 <GameMotif game={hero.game} size={64} />
               </ViewTransition>
               <span className="min-w-0 flex-1">
-                <span className="block text-title-3 font-semibold text-ink">{GAMES[hero.game].name}</span>
+                <span className="block font-display text-title-3 font-semibold lowercase text-ink">
+                  {GAMES[hero.game].name}
+                </span>
                 <span className={cn("block text-callout font-medium", COLOR_CLASSES[GAMES[hero.game].color].ink)}>
                   {hero.turn.line}
                 </span>

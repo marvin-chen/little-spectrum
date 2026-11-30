@@ -80,7 +80,7 @@ export function InviteCardView({ data, className }: { data: InviteCardData; clas
           <span aria-hidden className="absolute -top-2.5 -left-2.5 size-5 rounded-full bg-canvas" />
           <span aria-hidden className="absolute -top-2.5 -right-2.5 size-5 rounded-full bg-canvas" />
           <p className="flex items-center gap-2 text-caption font-semibold text-ink-3">
-            <BrandMark size={16} /> From {data.creatorName} on Huelet
+            <BrandMark size={16} /> From {data.creatorName} on huelet
           </p>
         </div>
       </div>
