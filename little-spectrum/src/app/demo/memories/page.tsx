@@ -64,7 +64,7 @@ export default function DemoMemoriesPage() {
   return (
     <>
       <PageTitle title="Memories" subtitle="Every reveal, kept. Only the people who played can see it." />
-      <div className="flex flex-col gap-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
         {DEMO_RESULTS.map((entry) => {
           const game = GAMES[entry.game];
           const people = entry.session.participants.map((p) => ({ id: p.userId, name: p.name, avatar: p.avatar }));

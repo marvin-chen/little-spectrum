@@ -59,7 +59,7 @@ export function GardenView({
       {items.length > 0 ? (
         <section className="mt-6">
           <SectionLabel muted>Keepsakes</SectionLabel>
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
             {items.map((item, i) => {
               const itemDef = getGardenItem(item.itemKey);
               if (!itemDef) return null;

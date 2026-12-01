@@ -83,7 +83,7 @@ export default async function MemoriesPage({
           />
         </Card>
       ) : (
-        <div className="flex flex-col gap-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
           {memories.map((memory) => (
             <MemoryCard
               key={memory.session.id}

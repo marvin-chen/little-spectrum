@@ -5,7 +5,7 @@ import { Check, ChevronRight, Users } from "lucide-react";
 import { GameMotif, GameStageArt } from "@/components/games/motifs/GameMotif";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
-import { Group, SectionLabel } from "@/components/ui/Card";
+import { SectionLabel } from "@/components/ui/Card";
 import { Sheet } from "@/components/ui/Sheet";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { cn } from "@/lib/cn";
@@ -106,9 +106,9 @@ export function GamesCatalog({
           >
             <GameStageArt
               game={featured}
-              className="pointer-events-none absolute -top-2 right-0 h-32 w-auto opacity-90"
+              className="pointer-events-none absolute -top-2 right-0 h-32 w-auto opacity-90 lg:h-44"
             />
-            <span className="relative flex flex-col gap-4 p-6">
+            <span className="relative flex flex-col gap-4 p-6 lg:p-8">
               <GameMotif game={featured} size={72} />
               <span>
                 <span className="block font-display text-title-2 font-bold lowercase text-ink">{featuredDef.name}</span>
@@ -130,7 +130,7 @@ export function GamesCatalog({
       {rest.length > 0 ? (
         <section>
           <SectionLabel muted>{showFeatured ? "More games" : "Games"}</SectionLabel>
-          <Group>
+          <div className="overflow-hidden rounded-group bg-surface shadow-card ring-1 ring-line lg:grid lg:grid-cols-2 lg:gap-4 lg:overflow-visible lg:rounded-none lg:bg-transparent lg:shadow-none lg:ring-0">
             {rest.map((key, i) => {
               const game = GAMES[key];
               return (
@@ -139,7 +139,7 @@ export function GamesCatalog({
                   type="button"
                   disabled={!availability[key]}
                   onClick={() => setSelected(key)}
-                  className="pressable anim-rise flex min-h-[72px] w-full items-center gap-4 px-4 py-3 text-left not-last:border-b not-last:border-line hover:bg-fill disabled:opacity-60"
+                  className="pressable anim-rise flex min-h-[72px] w-full items-center gap-4 px-4 py-3 text-left not-last:border-b not-last:border-line hover:bg-fill disabled:opacity-60 lg:rounded-card lg:border-b-0 lg:bg-surface lg:p-4 lg:shadow-card lg:ring-1 lg:ring-line lg:hover:bg-surface-2"
                   style={{ "--i": i } as React.CSSProperties}
                 >
                   <GameMotif game={key} size={52} />
@@ -154,7 +154,7 @@ export function GamesCatalog({
                 </button>
               );
             })}
-          </Group>
+          </div>
         </section>
       ) : null}
 
