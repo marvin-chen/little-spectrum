@@ -167,7 +167,7 @@ function BlossomSvg({ kind, color, size }: { kind: "flower" | "petal"; color: st
 
 export function LandingPetals() {
   return (
-    <div data-testid="landing-petals" aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div data-testid="landing-petals" aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {BLOSSOMS.map((b, i) => (
         <span
           key={i}
@@ -179,7 +179,7 @@ export function LandingPetals() {
               "--delay": b.delay,
               "--dx": b.dx,
               "--rot": b.rot,
-              "--op": b.op,
+              "--op": Math.min(0.68, b.op + 0.18),
             } as CSSProperties
           }
         >

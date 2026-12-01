@@ -31,14 +31,14 @@ export default async function LandingPage() {
     <PlainShell wide>
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[46vh]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[46vh]"
         style={{
           background:
             "linear-gradient(180deg, color-mix(in srgb, var(--color-blue-soft) 70%, transparent) 0%, transparent 100%)",
         }}
       />
       <LandingPetals />
-      <div className="flex flex-1 flex-col justify-between gap-12 py-6 lg:py-10">
+      <div className="relative z-10 flex flex-1 flex-col justify-between gap-12 py-6 lg:py-10">
         <header className="flex items-center justify-between">
           <Wordmark />
           {configured ? (
