@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/cn";
 
 export const inputClass =
-  "disabled:opacity-45 disabled:cursor-not-allowed aria-invalid:ring-2 aria-invalid:ring-danger h-12 w-full rounded-control bg-surface px-4 text-body text-ink shadow-hairline outline-none placeholder:text-ink-3/70 transition-shadow focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-tint)_45%,var(--color-surface))]";
+  "disabled:opacity-45 disabled:cursor-not-allowed aria-invalid:ring-2 aria-invalid:ring-danger h-12 w-full rounded-control bg-surface-2 px-4 text-body text-ink ring-1 ring-line-strong outline-none placeholder:text-ink-3/80 transition-[box-shadow,background-color] hover:ring-ink/25 focus-visible:bg-surface focus-visible:ring-tint focus-visible:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-tint)_35%,var(--color-surface))]";
 
 type FieldControlProps = Pick<InputHTMLAttributes<HTMLInputElement>, "id" | "aria-describedby" | "aria-invalid">;
 
