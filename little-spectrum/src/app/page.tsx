@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Flower2, Images, Sparkles } from "lucide-react";
-import { LandingGardenPreview } from "@/components/garden/LandingGardenPreview";
+import { LandingGardenPreview, LandingPetals } from "@/components/garden/LandingGardenPreview";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PlainShell } from "@/components/shell/AppShell";
@@ -37,6 +37,7 @@ export default async function LandingPage() {
             "linear-gradient(180deg, color-mix(in srgb, var(--color-blue-soft) 70%, transparent) 0%, transparent 100%)",
         }}
       />
+      <LandingPetals />
       <div className="flex flex-1 flex-col justify-between gap-12 py-6 lg:py-10">
         <header className="flex items-center justify-between">
           <Wordmark />

@@ -329,10 +329,9 @@
   .anim-count {
     animation: fade-in 260ms var(--ease-out-soft) both;
   }
-  /* Landing-only exception to the 300ms budget (DESIGN.md): the element stays still while a
-     circle uncovers it. `backwards` drops the clip when done so the card shadow is not cut. */
-  .anim-mask-circle {
-    animation: mask-circle 700ms var(--ease-out-soft) backwards;
+  .anim-petal-fall {
+    animation: petal-fall var(--dur, 14s) linear infinite;
+    animation-delay: var(--delay, 0s);
   }
   .sway {
     transform-origin: 50% 100%;
@@ -431,13 +430,20 @@
     opacity: 0;
   }
 }
-@keyframes mask-circle {
-  from {
-    clip-path: circle(0% at 50% 50%);
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
   }
-  to {
-    /* 71% of the reference radius reaches the corners of any rectangle. */
-    clip-path: circle(71% at 50% 50%);
+  10% {
+    opacity: var(--op, 0.5);
+  }
+  88% {
+    opacity: var(--op, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--dx, 48px), 112vh, 0) rotate(var(--rot, 210deg));
+    opacity: 0;
   }
 }
 @keyframes sway {
@@ -474,11 +480,11 @@ dialog::backdrop {
     transform: none;
   }
   .anim-drift-down,
-  .anim-drift-up {
+  .anim-drift-up,
+  .anim-petal-fall {
     display: none;
   }
-  .sway,
-  .anim-mask-circle {
+  .sway {
     animation: none;
   }
 }
