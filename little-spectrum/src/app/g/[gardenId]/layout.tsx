@@ -37,6 +37,7 @@ export default async function GardenLayout({
     >
       <AppShell
         base={`/g/${gardenId}`}
+        wide
         action={{
           href: `/g/${gardenId}/games`,
           label: "Start a game",

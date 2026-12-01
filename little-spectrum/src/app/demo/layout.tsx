@@ -15,6 +15,7 @@ export default function DemoLayout({ children }: { children: ReactNode }) {
   return (
     <AppShell
       base="/demo"
+      wide
       action={{
         href: "/demo/games",
         label: "Browse games",

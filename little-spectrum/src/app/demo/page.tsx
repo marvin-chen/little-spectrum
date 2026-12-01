@@ -47,64 +47,81 @@ export default function DemoHomePage() {
         </p>
       </div>
 
-      <section className="mb-6">
-        <Link href="/demo/garden" className="pressable block overflow-hidden rounded-card shadow-card ring-1 ring-line">
-          <GardenScene theme={DEMO_GARDEN.theme} items={DEMO_GROWTH.rewards} compact className="block h-40 w-full" />
-        </Link>
-        <WeeklyProgress growth={DEMO_GROWTH} />
-      </section>
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-8">
+        <div className="min-w-0">
+          <section className="mb-6">
+            <Link
+              href="/demo/garden"
+              className="pressable block overflow-hidden rounded-group shadow-card ring-1 ring-line"
+            >
+              <GardenScene
+                theme={DEMO_GARDEN.theme}
+                items={DEMO_GROWTH.rewards}
+                compact
+                className="block h-44 w-full lg:h-64"
+              />
+            </Link>
+            <WeeklyProgress growth={DEMO_GROWTH} />
+          </section>
 
-      {yourTurn.length > 0 ? (
-        <section className="mb-6">
-          <SectionLabel>Your turn</SectionLabel>
-          <Group>
-            {yourTurn.map((card) => (
-              <DemoSessionRow key={card.id} card={card} emphasize />
-            ))}
-          </Group>
-        </section>
-      ) : null}
+          {yourTurn.length > 0 ? (
+            <section className="mb-6">
+              <SectionLabel>Your turn</SectionLabel>
+              <Group>
+                {yourTurn.map((card) => (
+                  <DemoSessionRow key={card.id} card={card} emphasize />
+                ))}
+              </Group>
+            </section>
+          ) : null}
 
-      <section className="mb-6">
-        <ButtonLink
-          href="/demo/games"
-          variant="tinted"
-          accent="coral"
-          icon={<Sparkles className="size-4" aria-hidden />}
-        >
-          Browse the games
-        </ButtonLink>
-      </section>
+          <section className="mb-6 lg:mb-0">
+            <ButtonLink
+              href="/demo/games"
+              variant="tinted"
+              accent="coral"
+              icon={<Sparkles className="size-4" strokeWidth={1.6} aria-hidden />}
+            >
+              Browse the games
+            </ButtonLink>
+          </section>
+        </div>
 
-      {waiting.length > 0 ? (
-        <section className="mb-6">
-          <SectionLabel>Waiting on friends</SectionLabel>
-          <Group>
-            {waiting.map((card) => (
-              <DemoSessionRow key={card.id} card={card} />
-            ))}
-          </Group>
-        </section>
-      ) : null}
+        <div className="min-w-0">
+          {waiting.length > 0 ? (
+            <section className="mb-6">
+              <SectionLabel>Waiting on friends</SectionLabel>
+              <Group>
+                {waiting.map((card) => (
+                  <DemoSessionRow key={card.id} card={card} />
+                ))}
+              </Group>
+            </section>
+          ) : null}
 
-      {recent.length > 0 ? (
-        <section className="mb-6">
-          <SectionLabel
-            action={
-              <Link href="/demo/memories" className="flex items-center gap-1 text-footnote font-semibold text-blue-ink">
-                All memories <ArrowRight className="size-3.5" aria-hidden />
-              </Link>
-            }
-          >
-            Recently revealed
-          </SectionLabel>
-          <Group>
-            {recent.map((card) => (
-              <DemoSessionRow key={card.id} card={card} />
-            ))}
-          </Group>
-        </section>
-      ) : null}
+          {recent.length > 0 ? (
+            <section className="mb-6">
+              <SectionLabel
+                action={
+                  <Link
+                    href="/demo/memories"
+                    className="flex items-center gap-1 text-footnote font-semibold text-blue-ink"
+                  >
+                    All memories <ArrowRight className="size-3.5" strokeWidth={1.6} aria-hidden />
+                  </Link>
+                }
+              >
+                Recently revealed
+              </SectionLabel>
+              <Group>
+                {recent.map((card) => (
+                  <DemoSessionRow key={card.id} card={card} />
+                ))}
+              </Group>
+            </section>
+          ) : null}
+        </div>
+      </div>
     </>
   );
 }

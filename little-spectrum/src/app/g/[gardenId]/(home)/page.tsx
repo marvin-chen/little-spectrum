@@ -108,151 +108,157 @@ export default async function HomePage({
         </p>
       ) : null}
 
-      {/* The garden, edge to edge, with the weekly indicator resting on the ground. */}
-      <section className="relative -mx-4 mb-6 md:mx-0">
-        <Link
-          href={`/g/${gardenId}/garden`}
-          aria-label="Open the garden"
-          transitionTypes={["nav-forward"]}
-          className="block overflow-hidden md:rounded-group"
-        >
-          <ViewTransition name="garden-scene" share="morph" default="none">
-            <GardenScene
-              theme={garden.theme}
-              items={growth.rewards}
-              compact
-              className="block h-56 w-full md:h-64"
-              animate
-              hour={hour}
-            />
-          </ViewTransition>
-        </Link>
-        <div className="glass mx-4 -mt-4 rounded-row px-4 py-3 md:mx-4">
-          <WeeklyProgress growth={growth} />
-        </div>
-      </section>
-
-      {solo && inviteUrl ? (
-        <section className="anim-rise mb-6 rounded-group bg-surface p-6 shadow-card ring-1 ring-line">
-          <p className="text-title-3 font-semibold">Invite a friend or play Turn 1 first</p>
-          <p className="mt-1 mb-3 text-callout text-ink-2">
-            Lock in a clue or answer now—your friend joins in ten seconds and lands straight on your round.
-          </p>
-          <p className="mb-3 break-all rounded-row bg-fill px-3 py-2 text-footnote text-ink-2 select-all">
-            {inviteUrl}
-          </p>
-          <div className="flex flex-col gap-2">
-            <ShareButton url={inviteUrl} size="lg" full />
-            <ButtonLink href={`/g/${gardenId}/games`} variant="plain" size="md" full>
-              Play turn 1 first
-            </ButtonLink>
-          </div>
-        </section>
-      ) : null}
-
-      {hero ? (
-        <section className="mb-6">
-          <SectionLabel>Up next</SectionLabel>
-          <Link
-            href={`/g/${gardenId}/play/${hero.id}`}
-            transitionTypes={["nav-forward"]}
-            className={cn(
-              "pressable anim-rise block overflow-hidden rounded-group p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-current/12",
-              COLOR_CLASSES[GAMES[hero.game].color].soft,
-              COLOR_CLASSES[GAMES[hero.game].color].ink,
-            )}
-          >
-            <span className="flex items-center gap-4">
-              <ViewTransition name={`session-${hero.id}`} share="morph" default="none">
-                <GameMotif game={hero.game} size={64} />
+      <div className="lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-8">
+        <div className="min-w-0">
+          {/* The garden, edge to edge on mobile, rounded card on desktop, with the weekly indicator resting on the ground. */}
+          <section className="relative -mx-4 mb-6 md:mx-0">
+            <Link
+              href={`/g/${gardenId}/garden`}
+              aria-label="Open the garden"
+              transitionTypes={["nav-forward"]}
+              className="block overflow-hidden md:rounded-group"
+            >
+              <ViewTransition name="garden-scene" share="morph" default="none">
+                <GardenScene
+                  theme={garden.theme}
+                  items={growth.rewards}
+                  compact
+                  className="block h-56 w-full md:h-64 lg:h-72"
+                  animate
+                  hour={hour}
+                />
               </ViewTransition>
-              <span className="min-w-0 flex-1">
-                <span className="block font-display text-title-3 font-semibold lowercase text-ink">
-                  {GAMES[hero.game].name}
-                </span>
-                <span className={cn("block text-callout font-medium", COLOR_CLASSES[GAMES[hero.game].color].ink)}>
-                  {hero.turn.line}
-                </span>
-                <span className="mt-1 block truncate text-footnote text-ink-2">
-                  With{" "}
-                  {hero.participants
-                    .filter((p) => p.userId !== user.id)
-                    .map((p) => p.name)
-                    .join(", ")}
-                </span>
-              </span>
-              <span
-                className={cn(
-                  "lit flex size-11 shrink-0 items-center justify-center rounded-capsule text-white",
-                  COLOR_CLASSES[GAMES[hero.game].color].bgDeep,
-                )}
-                aria-hidden
-              >
-                <Play className="ml-0.5 size-5" fill="currentColor" />
-              </span>
-            </span>
-          </Link>
-          {moreTurns.length > 0 ? (
-            <Group className="mt-3">
-              {moreTurns.map((card, i) => (
-                <SessionCardRow key={card.id} card={card} gardenId={gardenId} emphasize index={i + 1} />
-              ))}
-            </Group>
-          ) : null}
-        </section>
-      ) : !solo ? (
-        <section className="anim-rise mb-6 flex items-center gap-4 rounded-group bg-surface p-6 shadow-card ring-1 ring-line">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-tile bg-amber-soft text-amber-ink">
-            <Sparkles className="size-6" strokeWidth={1.6} aria-hidden />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-headline font-semibold">
-              {waiting.length > 0 ? "You are all caught up" : "Nothing in play"}
-            </span>
-            <span className="block text-footnote text-ink-2">
-              {waiting.length > 0
-                ? "Your friends are up. Start another while you wait?"
-                : "Pick a game and your friends get a turn."}
-            </span>
-          </span>
-          <ButtonLink href={`/g/${gardenId}/games`} size="sm" variant="tinted" accent="coral">
-            Start
-          </ButtonLink>
-        </section>
-      ) : null}
+            </Link>
+            <div className="glass mx-4 -mt-4 rounded-row px-4 py-3 md:mx-4">
+              <WeeklyProgress growth={growth} />
+            </div>
+          </section>
 
-      {waiting.length > 0 ? (
-        <section className="mb-6">
-          <SectionLabel>Waiting on friends</SectionLabel>
-          <Group>
-            {waiting.map((card, i) => (
-              <SessionCardRow key={card.id} card={card} gardenId={gardenId} index={i} />
-            ))}
-          </Group>
-        </section>
-      ) : null}
-
-      {recent.length > 0 ? (
-        <section className="mb-6">
-          <SectionLabel
-            action={
+          {hero ? (
+            <section className="mb-6 lg:mb-0">
+              <SectionLabel>Up next</SectionLabel>
               <Link
-                href={`/g/${gardenId}/memories`}
-                className="flex items-center gap-1 text-footnote font-semibold text-tint"
+                href={`/g/${gardenId}/play/${hero.id}`}
+                transitionTypes={["nav-forward"]}
+                className={cn(
+                  "pressable anim-rise block overflow-hidden rounded-group p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] ring-1 ring-current/12",
+                  COLOR_CLASSES[GAMES[hero.game].color].soft,
+                  COLOR_CLASSES[GAMES[hero.game].color].ink,
+                )}
               >
-                Memories <ArrowRight className="size-3.5" strokeWidth={1.6} aria-hidden />
+                <span className="flex items-center gap-4">
+                  <ViewTransition name={`session-${hero.id}`} share="morph" default="none">
+                    <GameMotif game={hero.game} size={64} />
+                  </ViewTransition>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-title-3 font-semibold lowercase text-ink">
+                      {GAMES[hero.game].name}
+                    </span>
+                    <span className={cn("block text-callout font-medium", COLOR_CLASSES[GAMES[hero.game].color].ink)}>
+                      {hero.turn.line}
+                    </span>
+                    <span className="mt-1 block truncate text-footnote text-ink-2">
+                      With{" "}
+                      {hero.participants
+                        .filter((p) => p.userId !== user.id)
+                        .map((p) => p.name)
+                        .join(", ")}
+                    </span>
+                  </span>
+                  <span
+                    className={cn(
+                      "lit flex size-11 shrink-0 items-center justify-center rounded-capsule text-white",
+                      COLOR_CLASSES[GAMES[hero.game].color].bgDeep,
+                    )}
+                    aria-hidden
+                  >
+                    <Play className="ml-0.5 size-5" fill="currentColor" />
+                  </span>
+                </span>
               </Link>
-            }
-          >
-            Recently revealed
-          </SectionLabel>
-          <Group>
-            {recent.map((card, i) => (
-              <SessionCardRow key={card.id} card={card} gardenId={gardenId} index={i} />
-            ))}
-          </Group>
-        </section>
-      ) : null}
+              {moreTurns.length > 0 ? (
+                <Group className="mt-3">
+                  {moreTurns.map((card, i) => (
+                    <SessionCardRow key={card.id} card={card} gardenId={gardenId} emphasize index={i + 1} />
+                  ))}
+                </Group>
+              ) : null}
+            </section>
+          ) : null}
+        </div>
+
+        <div className="min-w-0">
+          {solo && inviteUrl ? (
+            <section className="anim-rise mb-6 rounded-group bg-surface p-6 shadow-card ring-1 ring-line">
+              <p className="text-title-3 font-semibold">Invite a friend or play Turn 1 first</p>
+              <p className="mt-1 mb-3 text-callout text-ink-2">
+                Lock in a clue or answer now—your friend joins in ten seconds and lands straight on your round.
+              </p>
+              <p className="mb-3 break-all rounded-row bg-fill px-3 py-2 text-footnote text-ink-2 select-all">
+                {inviteUrl}
+              </p>
+              <div className="flex flex-col gap-2">
+                <ShareButton url={inviteUrl} size="lg" full />
+                <ButtonLink href={`/g/${gardenId}/games`} variant="plain" size="md" full>
+                  Play turn 1 first
+                </ButtonLink>
+              </div>
+            </section>
+          ) : !hero ? (
+            <section className="anim-rise mb-6 flex items-center gap-4 rounded-group bg-surface p-6 shadow-card ring-1 ring-line">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-tile bg-amber-soft text-amber-ink">
+                <Sparkles className="size-6" strokeWidth={1.6} aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-headline font-semibold">
+                  {waiting.length > 0 ? "You are all caught up" : "Nothing in play"}
+                </span>
+                <span className="block text-footnote text-ink-2">
+                  {waiting.length > 0
+                    ? "Your friends are up. Start another while you wait?"
+                    : "Pick a game and your friends get a turn."}
+                </span>
+              </span>
+              <ButtonLink href={`/g/${gardenId}/games`} size="sm" variant="tinted" accent="coral">
+                Start
+              </ButtonLink>
+            </section>
+          ) : null}
+
+          {waiting.length > 0 ? (
+            <section className="mb-6">
+              <SectionLabel>Waiting on friends</SectionLabel>
+              <Group>
+                {waiting.map((card, i) => (
+                  <SessionCardRow key={card.id} card={card} gardenId={gardenId} index={i} />
+                ))}
+              </Group>
+            </section>
+          ) : null}
+
+          {recent.length > 0 ? (
+            <section className="mb-6">
+              <SectionLabel
+                action={
+                  <Link
+                    href={`/g/${gardenId}/memories`}
+                    className="flex items-center gap-1 text-footnote font-semibold text-tint"
+                  >
+                    Memories <ArrowRight className="size-3.5" strokeWidth={1.6} aria-hidden />
+                  </Link>
+                }
+              >
+                Recently revealed
+              </SectionLabel>
+              <Group>
+                {recent.map((card, i) => (
+                  <SessionCardRow key={card.id} card={card} gardenId={gardenId} index={i} />
+                ))}
+              </Group>
+            </section>
+          ) : null}
+        </div>
+      </div>
     </>
   );
 }
