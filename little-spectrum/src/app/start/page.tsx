@@ -40,18 +40,10 @@ export default async function StartPage({
           </p>
         ) : null}
 
-        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-x-14 lg:gap-y-6">
-          <div className="flex flex-col gap-6 lg:col-start-1">
-            <div>
-              <h1 className="font-display text-title-1 font-bold text-ink lg:text-large-title">
-                {gardens.length > 0 ? "Start another garden" : "Plant a garden"}
-              </h1>
-              <p className="mt-2 text-callout text-ink-2 lg:text-body">
-                A garden is a private space for the people in it. You can invite friends with a link right after.
-              </p>
-            </div>
-
-            {gardens.length > 0 ? (
+        <CreateGardenForm
+          hasGardens={gardens.length > 0}
+          existingGardens={
+            gardens.length > 0 ? (
               <section>
                 <SectionLabel>Your gardens</SectionLabel>
                 <Group>
@@ -66,17 +58,14 @@ export default async function StartPage({
                   ))}
                 </Group>
               </section>
-            ) : null}
-          </div>
-
-          <section className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:rounded-group lg:bg-surface lg:p-6 lg:shadow-card lg:ring-1 lg:ring-line">
-            <CreateGardenForm />
-          </section>
-
-          <p className="text-footnote text-ink-3 lg:col-start-1">
-            Have an invite link from a friend? Open it in your browser to join their garden instead.
-          </p>
-        </div>
+            ) : null
+          }
+          footer={
+            <p className="text-footnote text-ink-3">
+              Have an invite link from a friend? Open it in your browser to join their garden instead.
+            </p>
+          }
+        />
       </div>
     </PlainShell>
   );
