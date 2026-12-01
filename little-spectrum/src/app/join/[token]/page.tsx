@@ -68,62 +68,67 @@ export default async function JoinPage({ params }: { params: Promise<{ token: st
   const pendingGame = info.pendingTurn?.creatorSubmitted ? GAMES[info.pendingTurn.game] : null;
 
   return (
-    <PlainShell narrow>
+    <PlainShell wide>
       <div
         aria-hidden
         className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[40vh]"
         style={{ background: `linear-gradient(180deg, ${theme.skyTop} 0%, transparent 100%)` }}
       />
-      <div className="flex flex-1 flex-col justify-center gap-6 py-8">
+      <div className="flex flex-1 flex-col justify-center gap-8 py-8 lg:gap-10">
         <Wordmark />
         <h1 className="sr-only">{info.card.headline}</h1>
-        {pendingGame ? (
-          <p
-            role="status"
-            className={cn(
-              "anim-pop rounded-row px-4 py-3 text-callout font-medium",
-              COLOR_CLASSES[pendingGame.color].soft,
-              COLOR_CLASSES[pendingGame.color].ink,
-            )}
-          >
-            {info.creatorName} already locked in {pendingGame.kind === "clue" ? "a clue" : "a turn"} in{" "}
-            <span className="font-semibold lowercase">{pendingGame.name}</span> — tap to{" "}
-            {pendingGame.kind === "clue" ? "guess" : "play"}.
-          </p>
-        ) : null}
-        <div className="anim-pop">
-          <InviteCardView
-            data={{
-              gardenName: info.gardenName,
-              theme: info.theme,
-              timezone: info.timezone,
-              creatorName: info.creatorName,
-              members: info.members,
-              capacity: info.capacity,
-              card: info.card,
-            }}
-          />
-        </div>
+        <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-12">
+          <div className="anim-pop">
+            <InviteCardView
+              data={{
+                gardenName: info.gardenName,
+                theme: info.theme,
+                timezone: info.timezone,
+                creatorName: info.creatorName,
+                members: info.members,
+                capacity: info.capacity,
+                card: info.card,
+              }}
+            />
+          </div>
 
-        {info.status === "full" ? (
-          <div className="flex flex-col gap-3">
-            <p role="status" className="rounded-row bg-amber-soft px-4 py-3 text-callout text-amber-ink">
-              This garden is full. The creator can make room for more friends, or you can plant your own.
-            </p>
-            <ButtonLink href={user ? "/start" : "/welcome?next=%2Fstart"} variant="glass" full>
-              Start your own garden
-            </ButtonLink>
+          <div className="flex flex-col gap-4">
+            {pendingGame ? (
+              <p
+                role="status"
+                className={cn(
+                  "anim-pop rounded-row px-4 py-3 text-callout font-medium",
+                  COLOR_CLASSES[pendingGame.color].soft,
+                  COLOR_CLASSES[pendingGame.color].ink,
+                )}
+              >
+                {info.creatorName} already locked in {pendingGame.kind === "clue" ? "a clue" : "a turn"} in{" "}
+                <span className="font-semibold lowercase">{pendingGame.name}</span> — tap to{" "}
+                {pendingGame.kind === "clue" ? "guess" : "play"}.
+              </p>
+            ) : null}
+
+            {info.status === "full" ? (
+              <div className="flex flex-col gap-3">
+                <p role="status" className="rounded-row bg-amber-soft px-4 py-3 text-callout text-amber-ink">
+                  This garden is full. The creator can make room for more friends, or you can plant your own.
+                </p>
+                <ButtonLink href={user ? "/start" : "/welcome?next=%2Fstart"} variant="glass" full>
+                  Start your own garden
+                </ButtonLink>
+              </div>
+            ) : user ? (
+              <JoinForm token={token} gardenName={info.gardenName} />
+            ) : (
+              <div className="flex flex-col gap-3">
+                <ButtonLink href={`/welcome?next=${encodeURIComponent(`/join/${token}`)}`} size="lg" full>
+                  Pick a name to join
+                </ButtonLink>
+                <p className="text-center text-footnote text-ink-3">No email needed. Takes ten seconds.</p>
+              </div>
+            )}
           </div>
-        ) : user ? (
-          <JoinForm token={token} gardenName={info.gardenName} />
-        ) : (
-          <div className="flex flex-col gap-3">
-            <ButtonLink href={`/welcome?next=${encodeURIComponent(`/join/${token}`)}`} size="lg" full>
-              Pick a name to join
-            </ButtonLink>
-            <p className="text-center text-footnote text-ink-3">No email needed. Takes ten seconds.</p>
-          </div>
-        )}
+        </div>
       </div>
     </PlainShell>
   );
