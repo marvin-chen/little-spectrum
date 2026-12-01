@@ -71,8 +71,8 @@ export function GardenView({
                     onClick={() => setSelectedId(item.id)}
                     aria-pressed={selectedId === item.id}
                     className={cn(
-                      "pressable flex w-full flex-col items-center gap-2 rounded-tile bg-surface px-2 py-3 shadow-card ring-1 ring-line hover:bg-surface-2",
-                      selectedId === item.id && "ring-2 ring-ink",
+                      "pressable flex w-full flex-col items-center gap-2 rounded-tile bg-surface px-2 py-3 shadow-card hover:bg-surface-2",
+                      selectedId === item.id ? "ring-2 ring-ink ring-offset-2 ring-offset-canvas" : "ring-1 ring-line",
                     )}
                   >
                     <span className="block h-14 w-12">

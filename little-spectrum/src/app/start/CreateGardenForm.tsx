@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field, TextInput } from "@/components/ui/Field";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -67,8 +68,10 @@ export function CreateGardenForm() {
                 aria-checked={selected}
                 onClick={() => setTheme(t.key)}
                 className={cn(
-                  "pressable overflow-hidden rounded-tile bg-surface text-left shadow-card ring-1 ring-line",
-                  selected && "ring-2 ring-ink",
+                  "pressable relative overflow-hidden rounded-tile bg-surface text-left shadow-card",
+                  selected
+                    ? "ring-2 ring-ink ring-offset-2 ring-offset-canvas lg:ring-offset-surface"
+                    : "ring-1 ring-line",
                 )}
               >
                 <span
@@ -78,6 +81,14 @@ export function CreateGardenForm() {
                     background: `linear-gradient(180deg, ${t.skyTop} 0%, ${t.skyBottom} 55%, ${t.hillFront} 56%, ${t.ground} 100%)`,
                   }}
                 />
+                {selected ? (
+                  <span
+                    aria-hidden
+                    className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-ink text-canvas shadow-card"
+                  >
+                    <Check className="size-3.5" strokeWidth={2.2} />
+                  </span>
+                ) : null}
                 <span className="block px-3 py-2">
                   <span className="block text-callout font-semibold">{t.name}</span>
                   <span className="block text-caption text-ink-3">{t.blurb}</span>

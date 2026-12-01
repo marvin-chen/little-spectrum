@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Users } from "lucide-react";
+import { Users } from "lucide-react";
 import { PlainShell } from "@/components/shell/AppShell";
 import { Wordmark } from "@/components/shell/Brand";
 import { Avatar } from "@/components/ui/Avatar";
@@ -73,9 +73,8 @@ export default async function StartPage({
             <CreateGardenForm />
           </section>
 
-          <p className="flex items-center gap-1 text-footnote text-ink-3 lg:col-start-1">
-            Got an invite link? Just open it.
-            <ChevronRight className="size-4" strokeWidth={1.6} aria-hidden />
+          <p className="text-footnote text-ink-3 lg:col-start-1">
+            Have an invite link from a friend? Open it in your browser to join their garden instead.
           </p>
         </div>
       </div>
