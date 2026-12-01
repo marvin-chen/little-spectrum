@@ -107,7 +107,7 @@ Little Spectrum feels like a **warm paper sketchbook with tactile iOS 26 liquid-
   - `24px` (`gap-6` / `mb-6`) between distinct page sections.
   - `32px` (`gap-8` / `md:px-8`) for major layout regions and desktop gutters.
   - Prefer generous spacing to group related elements naturally instead of wrapping every sub-group in extra boxes or divider lines. Avoid off-scale half-steps (`p-5`, `mb-7`, `gap-1.5`, `px-3.5`) unless touch-target geometry requires them.
-- **Single-Column Mobile-First Reading Width**: `--content-max: 42rem` (`672px`), centered with `16px` (`px-4`) horizontal padding on mobile and `32px` (`md:px-8`) on desktop.
+- **Mobile-First Reading Width Expanding to Desktop Grids**: Narrow single-column surfaces default to `--content-max: 42rem` (`672px`), while primary app views (`AppShell wide`) and landing/onboarding/auth flows (`PlainShell wide`) expand to `max-w-5xl` (`1024px`) on desktop (`lg:`) with balanced two-column grids (`lg:grid-cols-2` or asymmetric `1.15fr / 0.85fr` splits) and `16px` (`px-4`) mobile / `32px` (`md:px-8`) desktop horizontal padding.
 - **Sky Header Bleed**: Garden pages project a `288px` (`h-72`) vertical gradient (`linear-gradient(180deg, sky.top 0%, transparent 100%)`) behind the top title that dissolves seamlessly into `--color-canvas`.
 - **Safe-Area & Floating TabBar Clearance**: Bottom padding reserves `--tabbar-space: calc(60px + 1.5rem + env(safe-area-inset-bottom))` so the floating glass `TabBar` never obscures the last interactive row or CTA.
 
@@ -154,7 +154,7 @@ Animations should feel like a physical extension of user input rather than disco
 
 ## 8. Responsive Behavior & Safe Artwork Replacement
 
-- **Breakpoints**: Mobile-first (`375px`–`430px` primary viewport), expanding cleanly to tablet/desktop (`md: 768px`) where the edge-to-edge garden scene gains `md:rounded-group` corners.
+- **Breakpoints**: Mobile-first (`375px`–`430px` primary viewport), expanding cleanly to tablet (`md: 768px`, where the sidebar replaces the floating tab bar and the garden scene gains `md:rounded-group` corners) and desktop (`lg: 1024px`, where Home, Games, Memories, Settings, and onboarding/auth flows open into balanced two-column `max-w-5xl` layouts without duplicating DOM nodes).
 - **Replacing Artwork Safely**:
   - Prefer SVG for symbols and vector illustrations. Preserve current `viewBox`, proportions, component props, and stable reward/avatar keys (`src/components/garden/items`, `src/lib/avatars.ts`).
   - Check `/styleguide` and run `pnpm test`, `pnpm lint`, and `pnpm typecheck` after any visual change. For visible UI updates with a local backend running, capture viewport screenshots via `pnpm shots <unique-label>`.
