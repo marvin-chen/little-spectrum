@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { RotateCcw } from "lucide-react";
 import { GardenScene, type PlacedItem } from "@/components/garden/GardenScene";
 import { GameMotif } from "@/components/games/motifs/GameMotif";
@@ -165,12 +165,57 @@ function BlossomSvg({ kind, color, size }: { kind: "flower" | "petal"; color: st
   );
 }
 
+const PETAL_COLORS = ["#f6a6b8", "#ff9e85", "#f9cf72", "#b7a3f5", "#8ad3ab", "#9ac5ff"] as const;
+
+function randomBetween(min: number, max: number): number {
+  return min + Math.random() * (max - min);
+}
+
+function makeRandomBlossom(withNegativeDelay: boolean): Blossom {
+  const kind = Math.random() < 0.55 ? "flower" : "petal";
+  const durSeconds = randomBetween(12, 20);
+  const dx = randomBetween(-75, 75);
+  const rotSign = Math.random() < 0.5 ? -1 : 1;
+  const rot = rotSign * Math.round(randomBetween(150, 300));
+  return {
+    left: `${randomBetween(3, 96).toFixed(1)}%`,
+    dur: `${durSeconds.toFixed(1)}s`,
+    delay: withNegativeDelay ? `-${randomBetween(0, durSeconds).toFixed(1)}s` : "0s",
+    dx: `${Math.round(dx)}px`,
+    rot: `${rot}deg`,
+    size: Math.round(kind === "flower" ? randomBetween(15, 22) : randomBetween(11, 16)),
+    op: Number(randomBetween(0.52, 0.68).toFixed(2)),
+    color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+    kind,
+  };
+}
+
 export function LandingPetals() {
+  const [blossoms, setBlossoms] = useState<Blossom[]>(BLOSSOMS);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setBlossoms(Array.from({ length: 12 }, () => makeRandomBlossom(true)));
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  function reroll(index: number) {
+    setBlossoms((prev) =>
+      prev.map((item, i) => {
+        if (i !== index) return item;
+        const next = makeRandomBlossom(false);
+        return { ...next, dur: item.dur, delay: item.delay };
+      }),
+    );
+  }
+
   return (
     <div data-testid="landing-petals" aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {BLOSSOMS.map((b, i) => (
+      {blossoms.map((b, i) => (
         <span
           key={i}
+          onAnimationIteration={() => reroll(i)}
           className="anim-petal-fall absolute top-0"
           style={
             {
@@ -179,7 +224,7 @@ export function LandingPetals() {
               "--delay": b.delay,
               "--dx": b.dx,
               "--rot": b.rot,
-              "--op": Math.min(0.68, b.op + 0.18),
+              "--op": b.op,
             } as CSSProperties
           }
         >
