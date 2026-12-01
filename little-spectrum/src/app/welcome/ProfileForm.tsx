@@ -44,7 +44,9 @@ export function ProfileForm({ next, initialName, initialAvatar, submitLabel, edi
     <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-x-12 lg:gap-y-6">
       <div className="anim-rise flex flex-col gap-6 lg:col-start-1">
         <div className="flex flex-col gap-3">
-          {!editing ? <OnboardingSteps current={1} /> : null}
+          {!editing || next === "/start" ? (
+            <OnboardingSteps current={1} step2Href={editing && next === "/start" ? "/start" : undefined} />
+          ) : null}
           <div>
             <h1 className="font-display text-title-1 font-bold text-ink lg:text-large-title">
               {editing ? "Update your look" : "Who's playing?"}

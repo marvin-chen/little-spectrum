@@ -44,7 +44,7 @@ export function CreateGardenForm({ hasGardens = false, existingGardens, footer }
     <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-x-12 lg:gap-y-6">
       <div className="anim-rise flex flex-col gap-6 lg:col-start-1">
         <div className="flex flex-col gap-3">
-          {!hasGardens ? <OnboardingSteps current={2} /> : null}
+          {!hasGardens ? <OnboardingSteps current={2} step1Href="/welcome?edit=1&next=%2Fstart" /> : null}
           <div>
             <h1 className="font-display text-title-1 font-bold text-ink lg:text-large-title">
               {hasGardens ? "Start another garden" : "Plant a garden"}
