@@ -122,6 +122,7 @@ type ButtonLinkProps = ButtonStyleProps & {
   icon?: ReactNode;
   replace?: boolean;
   prefetch?: boolean;
+  transitionTypes?: string[];
   "aria-label"?: string;
 };
 
@@ -137,6 +138,7 @@ export function ButtonLink({
   icon,
   replace,
   prefetch,
+  transitionTypes,
   ...rest
 }: ButtonLinkProps) {
   return (
@@ -144,6 +146,7 @@ export function ButtonLink({
       href={href}
       replace={replace}
       prefetch={prefetch}
+      transitionTypes={transitionTypes}
       className={cn(buttonClasses({ variant, size, accent, full, round }), className)}
       {...rest}
     >

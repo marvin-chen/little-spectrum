@@ -72,7 +72,7 @@ export function LandingGardenPreview({ theme, items }: { theme: string; items: P
   return (
     <div
       data-testid="landing-garden"
-      className="anim-mask-circle overflow-hidden rounded-group bg-surface shadow-card ring-1 ring-line lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:self-center"
+      className="anim-mask-circle overflow-hidden rounded-group bg-surface shadow-float ring-1 ring-line"
     >
       <div className="group relative overflow-hidden">
         <div

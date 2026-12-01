@@ -37,37 +37,56 @@ export default async function LandingPage() {
             "linear-gradient(180deg, color-mix(in srgb, var(--color-blue-soft) 70%, transparent) 0%, transparent 100%)",
         }}
       />
-      <div className="flex flex-1 flex-col justify-center gap-8 py-8 lg:gap-10">
-        <Wordmark />
-        <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-x-14 lg:gap-y-6">
-          <div className="anim-rise flex flex-col gap-6 lg:col-start-1">
+      <div className="flex flex-1 flex-col justify-between gap-12 py-6 lg:py-10">
+        <header className="flex items-center justify-between">
+          <Wordmark />
+          {configured ? (
+            <Link
+              href="/signin"
+              transitionTypes={["nav-forward"]}
+              className="pressable inline-flex h-10 items-center rounded-capsule px-4 text-callout font-semibold text-ink-2 hover:bg-fill hover:text-ink"
+            >
+              Sign in
+            </Link>
+          ) : null}
+        </header>
+
+        <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14">
+          <div className="anim-rise flex flex-col gap-6">
             <div>
-              <h1 className="font-display text-large-title font-bold lowercase text-ink">
+              <h1 className="font-display text-large-title font-bold lowercase text-ink lg:text-[3rem] lg:leading-[1.06] lg:tracking-[-0.03em]">
                 A little color. A little closer.
               </h1>
-              <p className="mt-3 text-body text-ink-2">
+              <p className="mt-4 max-w-md text-body text-ink-2">
                 A private place for far-apart friends to play short games, swap moments from the day, and grow a garden
                 together.
               </p>
             </div>
             {configured ? (
-              <div className="flex flex-col gap-3">
-                <ButtonLink href="/welcome" size="lg" full>
+              <div className="flex flex-col items-start gap-3">
+                <ButtonLink
+                  href="/welcome"
+                  size="lg"
+                  transitionTypes={["nav-forward"]}
+                  className="w-full sm:w-auto sm:px-8"
+                >
                   Get started
                 </ButtonLink>
-                <p className="text-center text-footnote text-ink-3">
+                <p className="text-footnote text-ink-3">
                   No email needed. Your gardens live in this browser until you save a recovery code.
                 </p>
-                <Link href="/signin" className="text-center text-footnote font-semibold text-tint">
-                  Been here before? Sign in
-                </Link>
               </div>
             ) : (
-              <div className="flex flex-col gap-3">
-                <ButtonLink href="/demo" size="lg" full>
+              <div className="flex flex-col items-start gap-4">
+                <ButtonLink
+                  href="/demo"
+                  size="lg"
+                  transitionTypes={["nav-forward"]}
+                  className="w-full sm:w-auto sm:px-8"
+                >
                   Explore the demo garden
                 </ButtonLink>
-                <Card className="p-4">
+                <Card className="w-full p-4">
                   <p className="text-callout font-semibold">Demo mode</p>
                   <p className="mt-1 text-footnote text-ink-2">
                     No backend is configured, so this copy runs as a read-only sample. Add Supabase keys to{" "}
@@ -77,25 +96,30 @@ export default async function LandingPage() {
               </div>
             )}
           </div>
+
           <LandingGardenPreview theme={DEMO_GARDEN.theme} items={DEMO_GROWTH.rewards} />
-          <ul className="anim-rise grid gap-4 pt-2 lg:col-start-1" style={{ "--i": 2 } as React.CSSProperties}>
-            {[
-              { Icon: Sparkles, title: "Six short games", body: "Play on your own time. Reveal together." },
-              { Icon: Flower2, title: "A garden that grows", body: "Three moments a week unlock something new." },
-              { Icon: Images, title: "Private memories", body: "Only the people in a round can see it." },
-            ].map(({ Icon, title, body }) => (
-              <li key={title} className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-fill text-ink-2">
-                  <Icon className="size-5" strokeWidth={1.6} aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-body font-semibold text-ink">{title}</span>
-                  <span className="block text-footnote text-ink-2">{body}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
+
+        <ul
+          className="anim-rise grid gap-6 border-t border-line pt-8 lg:grid-cols-3 lg:gap-8"
+          style={{ "--i": 2 } as React.CSSProperties}
+        >
+          {[
+            { Icon: Sparkles, title: "Six short games", body: "Play on your own time. Reveal together." },
+            { Icon: Flower2, title: "A garden that grows", body: "Three moments a week unlock something new." },
+            { Icon: Images, title: "Private memories", body: "Only the people in a round can see it." },
+          ].map(({ Icon, title, body }) => (
+            <li key={title} className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-control bg-fill text-ink-2">
+                <Icon className="size-5" strokeWidth={1.6} aria-hidden />
+              </span>
+              <span>
+                <span className="block text-body font-semibold text-ink">{title}</span>
+                <span className="mt-0.5 block text-footnote text-ink-2">{body}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </PlainShell>
   );
