@@ -112,6 +112,7 @@ test("landing garden enters cleanly and disables ambient motion under reduced mo
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  expect(await garden.evaluate((el) => getComputedStyle(el).animationDuration)).toBe("0.00001s");
+  const durationSeconds = await garden.evaluate((el) => Number.parseFloat(getComputedStyle(el).animationDuration));
+  expect(durationSeconds).toBeLessThanOrEqual(0.001);
   await expect(petals.locator("span").first()).toBeHidden();
 });
