@@ -150,6 +150,13 @@ Animations should feel like a physical extension of user input rather than disco
 - **Don't** mix ad-hoc icon `strokeWidth` values or raw Tailwind border radii (`rounded-md`, `rounded-[...]`) when a semantic token exists.
 - **Don't** introduce streak-loss guilt, countdown timers, or dark-pattern urgency copy.
 
+### Sharing
+- **Do** start sharing only from a person's own action, and keep a reveal card to text: the game name, the result, and the Huelet mark.
+- **Do** draw the card in the browser and hand it to the device's share sheet, or save it to the device.
+- **Do** point a card's link at the landing page with `ref=share` so visits can be counted.
+- **Don't** put names, anything a person typed (clues, guesses, notes), or photos on a card.
+- **Don't** post, upload, or store a card anywhere, and never link to a garden or an invite.
+
 ---
 
 ## 8. Responsive Behavior & Safe Artwork Replacement
