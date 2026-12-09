@@ -22,7 +22,7 @@ Email comes last because it needs a custom SMTP provider and a sending domain, a
 
 ```
 recovery:  0 -> 1 -> 2 -> 3
-sharing:   4 -> 5 -> 6        (alongside recovery)
+sharing:   4 -> 5 -> 5b -> 6  (alongside recovery)
 email:     7 -> 8 -> 9 -> 10 -> 11 -> 12   (after recovery, once SMTP exists)
 ```
 
@@ -41,8 +41,9 @@ Sizes follow the backlog scale: S is an afternoon, M is a day or two, L is a wee
 | 2 | Say plainly that a guest without a code or email cannot be recovered, across the copy and README | S | 1 |
 | 3 | Nudge guests to save a recovery code from Home, with a stronger prompt for creators | M | 1 |
 | 4 | Write the sharing privacy rule and build the text-only reveal card renderer | S | none |
-| 5 | Add Share to the Hue Knew? reveal and count visits from shared cards | S | 4 |
-| 6 | Extend the reveal card to the other games | S | 5 and evidence that sharing is used |
+| 5 | Add Share to the Hue Knew? reveal, with a share sheet and a download fallback | S | 4 |
+| 5b | Count visits from shared cards | S | 5 and a decision on where counts live |
+| 6 | Extend the reveal card to the other games | S | 5b and evidence that sharing is used |
 | 7 | Set up custom SMTP on the hosted project and add the code to the email templates | S | manual step, no code |
 | 8 | Share the keep-account sheet and return people to the page they started from | S | 0 (#9) and 7 |
 | 9 | Record when a reveal is seen and prepare notification storage | S | 3 and 8 |
@@ -62,7 +63,8 @@ Sizes follow the backlog scale: S is an afternoon, M is a day or two, L is a wee
 2. Update the guest copy on the welcome page, the landing page, Settings, and the sign-in error for unknown addresses, so each says a guest without a saved code or kept email cannot be restored. Replace "Keep a guest account from its Settings page first" with the recovery code wording. Cover the new copy in the existing account journey.
 3. Show a dismissible card on Home for guests after their first revealed round, and right after creating a garden for creators. Snooze for three days with a cookie. The card opens the same sheet as Settings. Cover appearance, dismissal across reloads, saving a code, and that a person who already saved one never sees it.
 4. Add the sharing rule to `DESIGN.md`: sharing is always started by the person, nothing is posted anywhere, no photos, and links go to the landing page, never an invite link. Build the card in the browser with canvas and unit test that it never includes a photo or an invite token.
-5. Add a Share action on the Hue Knew? reveal using the native share sheet with a download fallback, and a `ref=share` value on the landing page so shares can be counted. Prove in a browser test that sharing makes no upload.
+5. Add a Share action on the Hue Knew? reveal using the native share sheet with a download fallback. The card link already carries `ref=share`. Prove in a browser test that sharing makes no upload.
+   5b. Count landing visits that carry `ref=share`. This needs a place to store counts, either a table with a migration that must also run on the hosted project, or request logs that expire quickly, so decide that first.
 6. Reuse the renderer for the other five games, text only.
 7. Create a Resend or Brevo account, verify a sending domain, and enter the SMTP settings under Authentication. Add `{{ .Token }}` to the magic link and email change templates. Raise the emails-per-hour limit under Rate Limits. This needs a domain, so it is a manual step, documented in the README.
 8. Extract the keep-account sheet from the settings account section so Settings and Home share it. Let `attachEmailAction` accept a return path validated with `safeNextPath`, so the confirmation link lands where the person started.

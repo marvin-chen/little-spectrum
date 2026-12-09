@@ -1,5 +1,17 @@
 # Progress
 
+## November 29 Share on the Hue Knew? reveal (PR 5)
+
+- Added "Share this reveal" under the reveal on the play screen.
+ It draws the text card in the browser and hands the PNG to the native share sheet.
+ Where there is no share sheet, such as most desktop browsers, it downloads the file instead.
+ Cancelling the share sheet is silent, and a drawing failure shows a short error.
+- The Hue Knew? journey now proves the privacy promise.
+ The share sheet receives a 1080 by 1350 PNG named `huelet-hue-knew.png` with the landing link, the download fallback fires, and no request after the click leaves the site or carries image data.
+- Split counting visits from shared cards into its own PR (5b) because it needs a place to store counts.
+ A table needs a migration on the hosted project, and request logs expire quickly.
+- Checked the reveal at 390px with the new button (`screenshots/share-reveal/`).
+
 ## November 29 reveal card renderer (PR 4)
 
 - Wrote the sharing rule in `DESIGN.md`.
