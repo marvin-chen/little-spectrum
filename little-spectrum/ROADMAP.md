@@ -1,33 +1,30 @@
 # Roadmap
 
-## Next milestone: recovery, sharing, and email
+## Next milestone: close the return loop and validate with real groups
 
-Source: the founder evaluation of November 28, checked against `main`.
-Its five design items and the landing showcase already shipped.
-Custom SMTP is not set up on the hosted project, so recovery comes first and does not depend on email.
-The activation move is deferred until there are real users to measure, see "Later" below.
+Source: the founder reevaluation of December 29–30 (board: 3 FUND IF / 5.0 avg; competitor map; 20-buyer panel: 1 buy / 19 pass), checked against `main`.
+Recovery codes (PR 1), honest guest copy (PR 2), Solo Turn 1 activation, the `huelet` brand/game renames, and desktop/landing/onboarding polish have all shipped.
+The single biggest bottleneck is the **tab-close seam**: without out-of-band turn/reveal notifications or an effortless return path, async games stall in buried browser tabs.
 
 Guardrails for every PR here:
 
-- Free tiers only, with no paid domain, no paid APIs, and no scheduled jobs for gameplay.
+- Free tiers only for now: no paid domain yet, no paid APIs, and no scheduled jobs for gameplay. Custom SMTP email stays ready in its own lane once a domain is purchased.
 - The privacy promise stays intact: only the people in a round can see it.
 - Guests stay first class. Nothing forces an email or a code before someone can play.
+- **Freeze net-new games and secondary UI polish** until real-user retention is measured.
 
 ### Order of work
 
 Priority and dependency decide the order.
-Recovery comes first because a guest who loses their browser loses their gardens.
-Sharing has no dependency on recovery and can run alongside it.
-Email comes last because it needs a custom SMTP provider and a sending domain, and recovery codes already cover the gap.
+With no paid domain yet, **$0 return-loop work goes first** (chat-native turn nudges, recovery-code safety net, real-group measurement, and free VAPID web push over HTTPS).
+Organic reveal-card sharing runs next once the return loop holds.
+Email notifications stay in a separate lane, unblocked as soon as a custom domain is added.
 
 ```
-recovery:  0 -> 1 -> 2 -> 3
-sharing:   4 -> 5 -> 6        (alongside recovery)
-email:     7 -> 8 -> 9 -> 10 -> 11 -> 12   (after recovery, once SMTP exists)
+return loop ($0):  1 -> 2 -> 3 -> 4
+sharing:           5 -> 6 -> 7            (after return loop holds)
+email (domain):    8 -> 9 -> 10 -> 11 -> 12  (when custom SMTP + domain exist)
 ```
-
-Within each lane, merge in order.
-Across lanes, recovery goes first, with sharing slotted in whenever review capacity allows.
 
 ### PR sequence
 
@@ -36,57 +33,44 @@ Sizes follow the backlog scale: S is an afternoon, M is a day or two, L is a wee
 
 | # | Pull request | Size | Depends on |
 |---|---|---|---|
-| 0 | Merge the open fixes: #9 sign-in redirect, #10 growth at scale, #11 memories paging, #12 creator rule tests | S | #9 first, the rest in any order |
-| 1 | Add recovery codes: create, rotate, and restore a guest account on another device | M | none |
-| 2 | Say plainly that a guest without a code or email cannot be recovered, across the copy and README | S | 1 |
-| 3 | Nudge guests to save a recovery code from Home, with a stronger prompt for creators | M | 1 |
-| 4 | Write the sharing privacy rule and build the text-only reveal card renderer | S | none |
-| 5 | Add Share to the Hue Knew? reveal and count visits from shared cards | S | 4 |
-| 6 | Extend the reveal card to the other games | S | 5 and evidence that sharing is used |
-| 7 | Set up custom SMTP on the hosted project and add the code to the email templates | S | manual step, no code |
-| 8 | Share the keep-account sheet and return people to the page they started from | S | 0 (#9) and 7 |
-| 9 | Record when a reveal is seen and prepare notification storage | S | 3 and 8 |
-| 10 | Add reveal email preferences and a one-click unsubscribe | S | 9 |
-| 11 | Email a reveal notice to kept accounts | M | 10 |
-| 12 | Add web push for installed apps and Android browsers | L | 11 |
+| 1 | Add 1-tap post-turn Share / Nudge (Web Share API + `sms:` fallback) after submitting a turn | S | none |
+| 2 | Nudge guests to save a recovery code from Home, with a stronger prompt for creators (old PR 3) | M | none |
+| 3 | Instrument lightweight retention & per-game replay queries (SQL baseline in `PROGRESS.md`) and run 15–20 real friend groups | S | 1 and 2 |
+| 4 | Add PWA install + Web Push with free VAPID keys, prompted only after a user's first completed reveal | L | 1 |
+| 5 | Write the sharing privacy rule and build the text-only reveal card renderer | S | none |
+| 6 | Add Share to the top-replayed game's reveal (starting with Hue Knew?) and count visits (`ref=share`) | S | 5 |
+| 7 | Extend the reveal card to the other games | S | 6 and evidence that sharing is used |
+| 8 | Set up custom SMTP on the hosted project (requires custom domain) and add the code to email templates | S | manual step, domain |
+| 9 | Share the keep-account sheet and return people to the page they started from | S | 8 |
+| 10 | Record when a reveal is seen and prepare notification storage | S | 2 and 9 |
+| 11 | Add reveal email preferences and a one-click unsubscribe | S | 10 |
+| 12 | Email turn and reveal notices to kept accounts | M | 11 |
 
 ### What each PR contains
 
-1. Add a `recovery_codes` table keyed by user, storing only a hash of the code, with row level security on and no policies, so only the service role can read it.
- Generate a 16-character random code (about 80 bits), show it once in Settings, and let the person rotate it, which invalidates the old one.
- Restore on the sign-in page by entering the code.
- Supabase needs an identity for the user before it can create a session, so spike first to confirm which placeholder email keeps an anonymous account anonymous and hidden in the UI.
- Restore then signs in server side through `generateLink` and `verifyOtp`, which does not send mail, so it works with or without SMTP.
- Throttle restore attempts per IP.
- Tests: database tests for the table policies, unit tests for code normalization and hashing, and an e2e journey that saves a code, clears cookies, restores on a fresh browser to the same garden, rejects a wrong code, and shows that rotation invalidates the old code.
-2. Update the guest copy on the welcome page, the landing page, Settings, and the sign-in error for unknown addresses, so each says a guest without a saved code or kept email cannot be restored. Replace "Keep a guest account from its Settings page first" with the recovery code wording. Cover the new copy in the existing account journey.
-3. Show a dismissible card on Home for guests after their first revealed round, and right after creating a garden for creators. Snooze for three days with a cookie. The card opens the same sheet as Settings. Cover appearance, dismissal across reloads, saving a code, and that a person who already saved one never sees it.
-4. Add the sharing rule to `DESIGN.md`: sharing is always started by the person, nothing is posted anywhere, no photos, and links go to the landing page, never an invite link. Build the card in the browser with canvas and unit test that it never includes a photo or an invite token.
-5. Add a Share action on the Hue Knew? reveal using the native share sheet with a download fallback, and a `ref=share` value on the landing page so shares can be counted. Prove in a browser test that sharing makes no upload.
-6. Reuse the renderer for the other five games, text only.
-7. Create a Resend or Brevo account, verify a sending domain, and enter the SMTP settings under Authentication. Add `{{ .Token }}` to the magic link and email change templates. Raise the emails-per-hour limit under Rate Limits. This needs a domain, so it is a manual step, documented in the README.
-8. Extract the keep-account sheet from the settings account section so Settings and Home share it. Let `attachEmailAction` accept a return path validated with `safeNextPath`, so the confirmation link lands where the person started.
-9. Add a `reveal_seen` signal and a `notifications` table with a unique key on person, kind, and session so sends are idempotent. Add the preference column, off by default.
-10. Add the Settings toggle and an unsubscribe route that works without signing in. Pre-check the box in the keep-account sheet so new kept accounts opt in at the moment they give an email.
-11. Send from the reveal transition, never from a timer. Send at most one email per person per day and skip quiet hours in the garden timezone. The body names no clue, guess, or photo. Cover idempotence, the daily cap, quiet hours, and the unsubscribe link through Mailpit.
-12. Add a service worker, free VAPID keys, and a subscription table. Ask only after an explicit install step. This is the existing "Install as an app" stretch goal.
+1. Right after a player submits a clue, guess, ranking, or photo (and when a round reveals), surface a calm 1-tap **Nudge your friend** action using the native Web Share API with an `sms:` / copy-link fallback and a short prefilled message pointing back to the session (no clues, answers, or secrets in the message). Meets friends inside iMessage/WhatsApp at $0 with zero domain or SMS provider.
+2. Show a dismissible card on Home for guests after their first revealed round, and right after creating a garden for creators. Snooze for three days with a cookie. The card opens the same recovery-code sheet as Settings. Cover appearance, dismissal across reloads, saving a code, and that a person who already saved one never sees it.
+3. Add documented SQL queries (no paid analytics) to measure the core funnel: invite opened → Turn 1 → friend joined → Round 1 reveal → 3 rounds (Plant #1) → Week 2 / Week 4 active gardens, plus per-game replay rates. Recruit 15–20 real friend groups and record the baseline in `PROGRESS.md`. Also document/mitigate the 7-day Supabase Free inactivity pause during active testing.
+4. Add a service worker, free VAPID keys, and a `push_subscriptions` table (works over HTTPS on `*.vercel.app` at $0). Ask for install / notification permission *only* after a user experiences their first completed reveal, never during onboarding. Trigger quiet "your turn" and "reveal ready" pushes from session transitions (no clue/answer/photo in the payload).
+5. Add the sharing rule to `DESIGN.md`: sharing is always started by the person, nothing is posted anywhere, no photos, and links go to the landing page, never an invite link. Build the card in the browser with canvas and unit test that it never includes a photo or an invite token.
+6. Add a Share action on the Hue Knew? reveal using the native share sheet with a download fallback, and a `ref=share` value on the landing page so shares can be counted. Prove in a browser test that sharing makes no upload.
+7. Reuse the renderer for the other five games, text only.
+8. Create a Resend or Brevo account, verify a sending domain, and enter the SMTP settings under Authentication. Add `{{ .Token }}` to the magic link and email change templates. Raise the emails-per-hour limit under Rate Limits. Manual step, documented in the README.
+9. Extract the keep-account sheet from the settings account section so Settings and Home share it. Let `attachEmailAction` accept a return path validated with `safeNextPath`, so the confirmation link lands where the person started.
+10. Add a `reveal_seen` signal and a `notifications` table with a unique key on person, kind, and session so sends are idempotent. Add the preference column, off by default.
+11. Add the Settings toggle and an unsubscribe route that works without signing in. Pre-check the box in the keep-account sheet so new kept accounts opt in at the moment they give an email.
+12. Send from the turn/reveal transition, never from a timer. Send at most one email per person per day and skip quiet hours in the garden timezone. The body names no clue, guess, or photo. Cover idempotence, the daily cap, quiet hours, and the unsubscribe link through Mailpit.
 
 ### Gates and manual steps
 
-- Run the SQL from PR 0 (#10) on the hosted project before deploying it.
-- Custom SMTP (PR 7) is required before any email feature ships. It is not set up on the hosted project as of November 28, so the email options (keeping an account and signing in by email) stay hidden behind `EMAIL_SIGN_IN_ENABLED` until then.
-- Success measures need no analytics service. Kept accounts come from `auth.users.is_anonymous`, recovery code saves from the `recovery_codes` table, share visits from the `ref` value, and seen reveals from the PR 9 signal.
-
-### Later, after real users
-
-Deferred until there is real play data to decide from.
-
-- Activation: store a creator's first turn as a draft that is claimed when a friend joins, relax the "Invite a friend first" guard for that first turn only, and show the waiting turn on the join page. This adds a `pending_turns` table with row level security and no policies, claimed inside the join transaction so a retry cannot create a second session.
-- Baseline gate before starting activation: the time from garden creation to the first joiner, taken from `gardens.created_at` and `memberships.joined_at`, plus the count of gardens that never get a joiner. Record the result in `PROGRESS.md` and build only if the wait is long enough to matter.
+- **Real-user validation gate (before native app or monetization):** Run 15–20 real friend groups through the live deployment. Target: ≥50% of invited friends finish Turn 1, ≥30% of started gardens unlock Plant #1 within 14 days, and ≥30% remain active in Week 4. Use per-game replay data to decide whether to cut or demote weak games.
+- **Native app gate (deferred):** Do **not** pivot to iOS / React Native / Expo until the validation gate passes and retained groups still hit Safari PWA / push friction. When earned, build a thin native shell specifically for reliable push + a Home/Lock Screen garden widget while keeping the web link as the zero-install entry door.
+- **Custom SMTP (PR 8):** Required before any email feature ships. Until a custom domain is set up, email options stay hidden behind `EMAIL_SIGN_IN_ENABLED`.
+- Success measures need no analytics service. Kept accounts come from `auth.users.is_anonymous`, recovery code saves from `recovery_codes`, push opt-ins from `push_subscriptions`, share visits from `ref=share`, and funnel/retention from `gardens`, `memberships`, and `sessions`.
 
 ### Deferred from the evaluation
 
-- The $24 Garden Pass conflicts with "Not planned: payments" and the free-tier rule, and the model assumes 150 paid gardens a month with no demand evidence. Revisit after PRs 3, 5, and the activation data produce real numbers.
+- The $24–$39/yr group-sponsored Garden Pass conflicts with "Not planned: payments" and the free-tier rule, and has no real-world retention baseline yet. Revisit only after the real-user validation gate passes.
 - Moving sharing to a server-rendered image with a public URL. It would give chat link previews but breaks the privacy promise, so it needs a separate decision.
 
 ## Current milestone: game contributor foundation
@@ -125,7 +109,11 @@ Sizes are rough: S is an afternoon, M is a day or two, L is a week.
 - Invite cards: creator-designed card (poster, postcard, ticket, headline, note, sticker, accent) shown on the join page and as the link preview image, with a screenshot archive command.
 - Quality checks: `check` on every push and pull request; `check:full` on pull requests, pushes to `main`, manual dispatches, and a weekly drift run.
 - Design polish from the founder evaluation: dark-mode glass hover and focus ring fix, specular edges on pastel cards, softer secondary heading weights, a live garden and game motif showcase on the landing page, and `DESIGN.md` in the nine-section format.
-- Tooling and hardening: oxfmt formatting with pre-commit and pre-push hooks, Next.js 16.4.6, Node 24 Actions runtimes, a single Fast checks run per pull request, atomic photo delete, and garden-timezone reveal dates.
+- Tooling and hardening: oxfmt formatting with pre-commit and pre-push hooks, Next.js 16.4.6, Node 24 Actions runtimes, a single Fast checks run per pull request, `@critical` PR browser journeys, `require-tests` PR workflow, atomic photo delete, and garden-timezone reveal dates.
+- Brand & game renames: adopted `huelet` (6-petal bloom logo, Bricolage Grotesque + DM Sans, fine-line tab icons, lowercase chrome) and renamed Same Wavelength to Deja Hue and Color Quest to Point of Hue.
+- Recovery codes & honest guest copy: create, rotate, and restore guest accounts across devices without email (PR 1 & PR 2); email forms hidden behind `EMAIL_SIGN_IN_ENABLED` until SMTP exists.
+- Solo Turn 1 activation: creators can play Turn 1 of 5 games immediately before a friend joins, with auto-enroll on invite join (`20261129000000_solo_turn_one.sql`).
+- Desktop, landing, and onboarding polish: two-column desktop layouts across all main routes, animated botanical landing page with falling flowers, live interactive onboarding previews with clickable breadcrumbs, Sonner glass toasts, velocity-aware sheet dismiss, and anchored desktop garden switcher.
 
 ## Decisions made
 
@@ -136,8 +124,8 @@ Sizes are rough: S is an afternoon, M is a day or two, L is a week.
 ## Decisions pending
 
 - Games filter: replace the color filter with play-style groups (All, Clue games, Everyone answers, Photos) or remove the row. The six game colors stay fixed as identities either way.
-- Email provider for reveal notices (PR 9 and onward): Resend or Brevo, called from the server. Both need a sending domain you control, so this waits until a domain exists.
-- Reveal card rendering (PRs 4 and 5): the plan renders in the browser so no public URL exists. Confirm that before PR 4, since it replaces the server-side card in Refinement 1.
+- Email provider for reveal notices (PR 8 and onward): Resend or Brevo, called from the server. Both need a sending domain you control, so this waits until a domain exists.
+- Reveal card rendering (PRs 5 and 6): the plan renders in the browser so no public URL exists. Confirm that before PR 5, since it replaces the server-side card in Refinement 1.
 - Garden Pass pricing: deferred, see the next milestone.
 
 ## Refinements
@@ -156,8 +144,8 @@ Polish that makes what already exists feel more finished.
 
 Capabilities that change what the product can do. All stay within free tiers.
 
-- Install as an app (M). Service worker, offline shell, and optional web push with free VAPID keys for "your turn" nudges. Web push is PR 12 in the next milestone, after email notices.
-- Nudge a friend (S). A one-tap "your move" that becomes a push once the app is installable, and a quiet in-app badge until then.
+- Install as an app (M). Service worker, offline shell, and optional web push with free VAPID keys for "your turn" nudges. Promoted to PR 4 in the next milestone (works over HTTPS on `*.vercel.app` at $0).
+- Nudge a friend (S). A one-tap post-turn Share/Nudge (`Web Share API` + `sms:` fallback) promoted to PR 1 in the next milestone, upgrading to push once installed.
 - Text invites (S). An `sms:` link on the invite screen opens the inviter's own messaging app with the invite prefilled.
   It needs no provider, phone collection, or stored contacts.
   Picking a friend from device contacts on Android Chrome is a later step.

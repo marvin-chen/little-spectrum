@@ -1,5 +1,25 @@
 # Progress
 
+## December 30 founder reevaluation, shipped-work reconciliation, and roadmap reorder
+
+- Reconciled `PROGRESS.md` and `ROADMAP.md` with work shipped on `main` since November 29:
+  - **Brand & game renames:** renamed the brand to `huelet` (6-petal bloom logo, Bricolage Grotesque + DM Sans, fine-line tab icons, lowercase UI chrome) and renamed *Same Wavelength* → **Deja Hue** and *Color Quest* → **Point of Hue**.
+  - **Solo Turn 1 activation:** shipped `20261129000000_solo_turn_one.sql`, enabling a creator to play Turn 1 of 5 games immediately with auto-enroll when an invited friend joins.
+  - **Recovery & CI PRs:** PR 1 (recovery codes), PR 2 (honest guest copy & hiding email forms behind `EMAIL_SIGN_IN_ENABLED`), `@critical` PR browser journeys, and `require-tests` workflow are all on `main`.
+  - **Desktop, landing, and onboarding polish:** widened `AppShell` with two-column desktop layouts across Home, Games, Garden, Memories, Settings, onboarding, and auth; added animated botanical landing growth + falling flowers; added live interactive onboarding previews and clickable step breadcrumbs; added Sonner glass toasts, velocity-aware sheet dismiss, and anchored desktop garden switcher.
+- Ran a strategic founder reevaluation (`founder-board`, `founder-competitors`, and `founder-consumer --quick` with 20 simulated buyers):
+  - Board vote: **3 FUND IF · 0 PASS (5.0 / 10 avg)** — unanimous **no native rewrite yet** and **freeze net-new games/features** until real-user retention is proven.
+  - Competitor gap is real (calm, ad-free, zero-guilt async ritual for 2–8 friends), but 8 of 9 competitors use push notifications or Home Screen widgets.
+  - Consumer panel: **1 buy · 19 pass (5%)** — 18/19 passes cited the missing turn-notification loop (browser tab gets buried; manual texting feels like homework), and over half flagged 16-character recovery codes as intimidating.
+- Reordered `ROADMAP.md` around a **$0-first return loop** (since a custom domain / SMTP is on hold for now):
+  - PR 1: 1-tap post-turn Share / Nudge (`Web Share API` + `sms:` fallback) — **next up**.
+  - PR 2: Home recovery-code nudge (old PR 3).
+  - PR 3: Lightweight retention & per-game replay SQL queries + 15–20 real friend groups test.
+  - PR 4: PWA install + free VAPID Web Push (works over HTTPS on `*.vercel.app` at $0; prompted only after first reveal).
+  - PRs 5–7: Browser-rendered reveal cards (after return loop holds).
+  - PRs 8–12: Custom SMTP & email turn/reveal notices (ready whenever a domain is purchased).
+- Documentation only, so no screenshots and no application behavior changed.
+
 ## November 29 tests required on feature pull requests
 
 - Added a `require-tests` workflow that fails a pull request when it changes application code or a migration and adds or changes no test.
@@ -213,16 +233,16 @@ These describe setup for a new environment; they do not establish whether this c
 
 ## Known limitations
 
-- Guest accounts live in one browser. Until recovery codes ship, a guest who loses the browser cannot get the account back.
-- Custom SMTP is not set up on the hosted project. The built-in sender only delivers to project team addresses, so "Keep this account" by email should fail for friends. Verify before relying on it.
-- Realtime updates and presence use polling as a fallback. There are no notifications when the tab is closed.
+- Guest accounts live in one browser unless backed up. Recovery codes are live in Settings, but the Home nudge to save one (PR 2) is not shipped yet.
+- Custom SMTP is not set up on the hosted project (no custom domain yet). Email sign-in and email turn/reveal notices stay hidden behind `EMAIL_SIGN_IN_ENABLED` until a domain is configured.
+- Realtime updates and presence use polling as a fallback. There are no out-of-band notifications when the tab is closed yet (1-tap post-turn Share/Nudge and free VAPID Web Push are next in `ROADMAP.md`).
+- Supabase Free projects pause after ~7 days of inactivity (~1 minute wake-up).
 - In-memory throttling per server instance.
 - Appearance follows the device’s light or dark setting; there is no manual switch.
 - A memories spec step was observed to flake once when a note was saved while a reaction request was still in flight. The test now waits for the network to settle. Not reproduced since.
 
 ## Next steps
 
-- Deploy: create the Supabase project, apply all migrations in filename order, set the variables on Vercel with Root Directory `little-spectrum`, and play a round from two phones.
-- Work the next milestone in `ROADMAP.md` in pull request order, starting once #9 is merged.
-- Follow `ROADMAP.md` for refinements and future capabilities, including member management and a manual appearance switch.
+- Work the $0 return-loop lane in `ROADMAP.md` in order: PR 1 (1-tap post-turn Share/Nudge), PR 2 (Home recovery-code nudge), PR 3 (retention & per-game replay SQL queries + 15–20 real friend groups), PR 4 (PWA install + free VAPID Web Push prompted post-reveal).
+- Hold off on native app work, net-new games, and broad social promotion until the real-user validation gate in `ROADMAP.md` passes.
 
